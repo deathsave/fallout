@@ -288,11 +288,11 @@ switches:
     s_right_sling:
         number: 3208-9
     s_right_ramp:
-        number: 3208-14
+        number: 3208-15
     s_left_ramp:
         number: 0804-7
     s_center_ramp:
-        number: 3208-15
+        number: 3208-14
     s_stand_up1:
         number: 3208-11
     s_stand_up2:
