@@ -35,9 +35,9 @@ vertical_alignment = 1
 
 [node name="CapsLabel" type="Label" parent="."]
 layout_mode = 0
-offset_left = 160.0
+offset_left = 60.0
 offset_top = 260.0
-offset_right = 1760.0
+offset_right = 940.0
 offset_bottom = 360.0
 theme_override_colors/font_color = Color(0, 0.6, 0, 1)
 theme_override_fonts/font = ExtResource("2")
@@ -48,9 +48,9 @@ vertical_alignment = 1
 
 [node name="Caps" type="Label" parent="."]
 layout_mode = 0
-offset_left = 160.0
+offset_left = 60.0
 offset_top = 360.0
-offset_right = 1760.0
+offset_right = 940.0
 offset_bottom = 620.0
 theme_override_colors/font_color = Color(0.2, 1, 0.2, 1)
 theme_override_fonts/font = ExtResource("2")
@@ -60,6 +60,35 @@ horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("3")
 variable_name = "caps_collected"
+initialize_empty = false
+
+[node name="LoopsLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 980.0
+offset_top = 260.0
+offset_right = 1860.0
+offset_bottom = 360.0
+theme_override_colors/font_color = Color(0, 0.6, 0, 1)
+theme_override_fonts/font = ExtResource("2")
+theme_override_font_sizes/font_size = 60
+text = "LOOPS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Loops" type="Label" parent="."]
+layout_mode = 0
+offset_left = 980.0
+offset_top = 360.0
+offset_right = 1860.0
+offset_bottom = 620.0
+theme_override_colors/font_color = Color(0.2, 1, 0.2, 1)
+theme_override_fonts/font = ExtResource("2")
+theme_override_font_sizes/font_size = 220
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("3")
+variable_name = "loops"
 initialize_empty = false
 
 [node name="DimV" type="Label" parent="."]
