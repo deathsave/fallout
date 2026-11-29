@@ -31,13 +31,27 @@ class TestMutationJackpot(test_mutation_multiball.TestMutationMultiball):
         self.assertModeNotRunning('mutation_jackpot')
         self.assertLightColor('cross4', 'off')
 
-    def test_center_ramp_crosshair_flashes(self):
-        self.start_mutation_multiball()
+    def cross4_colors(self):
         seen = set()
         for _ in range(8):
             self.advance_time_and_run(.1)
             seen.add(str(self.machine.lights['cross4'].get_color()))
-        self.assertEqual({'(255, 0, 0)', '(0, 0, 0)'}, seen)
+        return seen
+
+    def test_crosshair_flashes_only_with_a_jackpot(self):
+        self.start_mutation_multiball()
+        # nothing built yet: dark
+        self.assertEqual({'(0, 0, 0)'}, self.cross4_colors())
+        self.spin(1)
+        self.assertEqual({'(255, 0, 0)', '(0, 0, 0)'}, self.cross4_colors())
+        # keeps flashing as it builds
+        self.spin(3)
+        self.assertEqual({'(255, 0, 0)', '(0, 0, 0)'}, self.cross4_colors())
+        # collected: dark until the spinner builds it again
+        self.hit_and_release_switch('s_center_ramp')
+        self.assertEqual({'(0, 0, 0)'}, self.cross4_colors())
+        self.spin(1)
+        self.assertEqual({'(255, 0, 0)', '(0, 0, 0)'}, self.cross4_colors())
         for light in ('cross1', 'cross2', 'cross3', 'cross5', 'cross6',
                       'cross7'):
             self.assertLightColor(light, 'off')

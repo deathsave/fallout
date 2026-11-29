@@ -5,19 +5,24 @@
 # right (rad) spinner adds 500 to the jackpot; only the center ramp collects
 # it, and then it starts again from 0 and has to be built back up with the
 # right spinner before the center ramp pays again. The center ramp crosshair
-# flashes red to show the jackpot shot.
+# flashes red while there's a jackpot to collect.
 
 mode:
     start_events: multiball_mutation_multiball_started, multiball_mutation_vault_multiball_started
     stop_events: multiball_mutation_multiball_ended, multiball_mutation_vault_multiball_ended
     priority: 150
 
-# The center ramp crosshair flashes red the whole mode: shoot it to collect.
-# The show belongs to this mode, so it stops when the multiball ends.
+# The center ramp crosshair flashes red only while there's a jackpot to
+# collect: it starts on the first spin that builds it from 0 and stops when
+# it's collected (back to 0). The show belongs to this mode, so it also stops
+# when the multiball ends.
 show_player:
-    mode_mutation_jackpot_started:
+    player_mutation_jackpot{value>0 and prev_value==0}:
         jackpot_crosshair_flash:
             loops: -1
+    player_mutation_jackpot{value==0}:
+        jackpot_crosshair_flash:
+            action: stop
 
 shows:
     jackpot_crosshair_flash:
