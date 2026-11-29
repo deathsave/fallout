@@ -325,7 +325,7 @@ switches:
     s_lock3:
         number: 0804-6
         type: 'NC'
-    # caps are collected on the spinners (see shots in modes/base)
+    # caps: 1 per 5 spinner spins, 5 per lit cap insert (see modes/base)
     s_v:
         number: 3208-31
     s_a:

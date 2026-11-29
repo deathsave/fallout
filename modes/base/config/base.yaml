@@ -67,7 +67,7 @@ light_player:
     mode_base_started:
         rads: green
         meds: off
-        caps: on
+        caps: off               # the cap shots light them (shot_profiles)
         vlock: off
         vend: off
         big_rad: off
@@ -176,6 +176,17 @@ variable_player:
             int: 0
     logicblock_caps_counter_complete:
         caps_collected: 1
+    # a lit cap shot is worth 5 caps (the shot is disabled once collected)
+    cap_left_hit:
+        caps_collected: 5
+    cap_center_hit:
+        caps_collected: 5
+    cap_right_hit:
+        caps_collected: 5
+    capin_left_hit:
+        caps_collected: 5
+    capin_right_hit:
+        caps_collected: 5
     drop_target_a_down:
         vats_letter_a:
             action: set
@@ -244,6 +255,23 @@ variable_player:
         score: 300
 
 
+# Cap inserts: all five lit white when base starts. Hitting a lit cap shot
+# collects 5 caps, then that insert goes out and the shot stops collecting.
+# Each stand-up hit relights one unlit cap (in the order of cap_relight in
+# event_player below). The spinners still give 1 cap per 5 spins as well
+# (caps_counter).
+# Switches: cap_center is the center spinner, the inlane caps the inlane
+# switches. TODO: cap_left and cap_right aren't decided yet, so those shots
+# have none.
+shot_profiles:
+    cap:
+        states:
+            - name: lit
+              show: cap_lit
+              priority: 1         # above base's caps: off
+        advance_on_hit: false
+        show_when_disabled: false
+
 shots:
     rad_spin:
         switch: s_rspinner
@@ -287,13 +315,39 @@ shots:
         switch: s_t
     s:
         switch: s_s
-    # caps are collected on the spinners
     cap_left:
-        switch: s_lspinner
+        profile: cap
+        enable_events: mode_base_started, cap_relight_cap_left
+        disable_events: cap_left_hit
+        show_tokens:
+            light: cap_left
     cap_center:
-        switch: s_cspinner
+        switch: s_cspinner      # first spin collects; the rest of the spin is ignored once it's out
+        profile: cap
+        enable_events: mode_base_started, cap_relight_cap_center
+        disable_events: cap_center_hit
+        show_tokens:
+            light: cap_center
     cap_right:
-        switch: s_rspinner
+        profile: cap
+        enable_events: mode_base_started, cap_relight_cap_right
+        disable_events: cap_right_hit
+        show_tokens:
+            light: cap_right
+    capin_left:
+        switch: s_left_cap
+        profile: cap
+        enable_events: mode_base_started, cap_relight_capin_left
+        disable_events: capin_left_hit
+        show_tokens:
+            light: capin_left
+    capin_right:
+        switch: s_right_cap
+        profile: cap
+        enable_events: mode_base_started, cap_relight_capin_right
+        disable_events: capin_right_hit
+        show_tokens:
+            light: capin_right
     3b1:
         switch: s_3b1
     3b2:
@@ -670,6 +724,9 @@ sequences:
             - med_spin_hit
             - med_spin_hit
 shows:
+    cap_lit:
+        - lights:
+              (light): white
 #you can just list these shows out here since they're so simple.
     rad_level0_show:
         - time: "+100ms"
@@ -973,6 +1030,17 @@ shows:
                   color: FF5500
                   fade: 100ms
 
+
+# Each stand-up hit relights the first unlit cap, in this order
+event_player:
+    stand_up1_hit: cap_relight
+    stand_up2_hit: cap_relight
+    stand_up3_hit: cap_relight
+    cap_relight{not device.shots.cap_left.enabled}: cap_relight_cap_left
+    cap_relight{device.shots.cap_left.enabled and not device.shots.cap_center.enabled}: cap_relight_cap_center
+    cap_relight{device.shots.cap_left.enabled and device.shots.cap_center.enabled and not device.shots.cap_right.enabled}: cap_relight_cap_right
+    cap_relight{device.shots.cap_left.enabled and device.shots.cap_center.enabled and device.shots.cap_right.enabled and not device.shots.capin_left.enabled}: cap_relight_capin_left
+    cap_relight{device.shots.cap_left.enabled and device.shots.cap_center.enabled and device.shots.cap_right.enabled and device.shots.capin_left.enabled and not device.shots.capin_right.enabled}: cap_relight_capin_right
 
 show_player:
     multiball_mutation_multiball_started:
