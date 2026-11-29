@@ -3,7 +3,7 @@ Loops
 
 `modes/loops` (priority 100) runs every ball and counts loops in the
 `loops` player variable, a running total for the whole game. Display 2 shows
-it, and the end-of-ball bonus (not written yet) will score it.
+it, and the [end-of-ball bonus](bonus.md) scores it.
 
 How a Loop Counts
 -----------------

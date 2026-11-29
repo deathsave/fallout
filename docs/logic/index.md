@@ -41,7 +41,8 @@ graph TD
   BASE == "100 caps" ==> VENDING[/"Vending (scoop open)"/]
   VENDING == "ball in scoop" ==> STORE[/"Vending Store"/]
   BASE == "left/right spinner within 2s" ==> LOOPS[/"Loops"/]
-  BASE == "game over" ==> HIGH_SCORE[/"High Score"/]
+  BASE == "ball ends" ==> BONUS[/"Bonus (loops, caps)"/]
+  BONUS == "game over" ==> HIGH_SCORE[/"High Score"/]
 ```
 
 Modes
@@ -55,5 +56,6 @@ Modes
 | vending_store | 300 | while a ball is held in the scoop |
 | [vats](modes/vats.md) | 200 | when the V-A-T-S drop targets are all down |
 | [mutation_jackpot](modes/mutation-multiball.md) | 150 | during mutation multiball |
+| [bonus](modes/bonus.md) | 500 | at the end of every ball |
 | high_score | 500 | at game end |
 | attract | 10 | between games (built into MPF) |

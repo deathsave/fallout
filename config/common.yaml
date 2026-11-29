@@ -554,7 +554,7 @@ modes:
     - vending
     - vending_store
     - loops
-#    - bonus
+    - bonus
     - high_score
     - attract
 #    - stim_pack_save

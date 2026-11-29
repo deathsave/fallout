@@ -1,17 +1,31 @@
 #config_version=6
+##! mode: bonus
+#
+# End-of-ball bonus. This is MPF's built-in bonus mode (it starts on
+# ball_ending): each entry below is shown on display 1 in turn, then the
+# total is added to the score. An entry worth 0 is skipped.
+#
+# Scoring is a placeholder until the real values are decided:
+#   - loops: 1,000 per loop (current_player.loops, a running total for the game)
+#   - caps: 100 per cap (current_player.caps_collected, the caps on hand)
 mode_settings:
     display_delay_ms: 2000
     bonus_entries:
-    - event: bonus_caps
-      score: (current_player.slurm_caps_total * 25 * (1 + current_player.fry_level))
-    - event: bonus_hypnotoad_saves
-      score: (current_player.hypnotoad_saves * 250)
-    - event: bonus_dark_matter
-      score: (current_player.dark_matter * 200 * (1 + current_player.nibbler_level))
+        - entry: loops
+          text: LOOPS
+          player_score_entry: loops
+          score: 1000
+        - entry: caps
+          text: CAPS COLLECTED
+          player_score_entry: caps_collected
+          score: 100
 
+# One slide for the whole bonus. Each bonus_entry event (entry, text, score)
+# updates it; it goes when the mode stops.
 slide_player:
-    mode_bonus_started: bonus_start_slide
-    bonus_caps: slurm_bonus
-    bonus_hypnotoad_saves: hypnotoad_bonus
-    bonus_dark_matter: dark_matter_bonus
-    bonus_total: bonus_total_slide
+    bonus_start:
+        bonus_slide:
+            action: play
+    bonus_entry:
+        bonus_slide:
+            action: update

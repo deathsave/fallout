@@ -96,8 +96,19 @@ Shoot one side spinner and then the other **within 2 seconds** (left then
 right, or right then left) for a **loop**. Your loop total is on the second
 monitor and carries through the whole game.
 
+End-of-Ball Bonus
+-----------------
+
+At the end of every ball the bonus counts up on the main monitor:
+
+- **Loops** - 1,000 per loop
+- **Caps collected** - 100 per cap you're holding
+
+Loops and caps are running totals, so they keep counting in the bonus on
+every ball. A tilted ball gets no bonus.
+
 !!! note
-    Loops will score in the end-of-ball bonus, which isn't written yet.
+    The bonus values are placeholders until the real ones are decided.
 
 Scoring
 -------

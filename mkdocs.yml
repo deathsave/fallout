@@ -28,6 +28,7 @@ nav:
           - Vault Multiball: logic/modes/vault-multiball.md
           - Vending Machine: logic/modes/vending.md
           - Loops: logic/modes/loops.md
+          - Bonus: logic/modes/bonus.md
   - Build:
       - Overview: build/index.md
       - Switches: build/switches.md

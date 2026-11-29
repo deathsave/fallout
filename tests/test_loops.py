@@ -108,7 +108,7 @@ class TestLoops(BallHelpers):
         self.assertEqual(1, self.loops())
         self.advance_time_and_run(15)       # past the ball start ball save
         self.drain_ball()
-        self.advance_time_and_run(5)
+        self.advance_time_and_run(15)       # the end-of-ball bonus runs first
         self.assertEqual(2, self.machine.game.player.ball)
         self.assertEqual(1, self.loops())
         self.release_switch_and_run('s_shooter_lane', 5)
