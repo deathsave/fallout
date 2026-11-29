@@ -1,0 +1,59 @@
+Overview
+========
+
+Running the Game
+----------------
+
+- **Development** - `bin/dev` runs MPF and Godot (the displays and sound) with
+  the smart virtual platform, plus `mpf monitor` so you can play from the
+  playfield picture. Set `GODOT_BIN` to your Godot executable.
+- **Production** - `bin/run` runs on the cabinet with the real FAST hardware.
+- **Test** - `bin/test tests.test_loops` runs one test module, or `bin/test`
+  runs everything in `./tests`.
+- **Docs** - `bin/docs` serves these docs at <http://localhost:8000> and
+  rebuilds them as you edit `docs/`, `mkdocs.yml` or the config.
+
+Where Things Live
+-----------------
+
+- `config/common.yaml` - the machine: switches, coils, lights, ball devices,
+  player variables and the list of modes.
+- `config/production/ubuntu.yaml` - the FAST hardware platform (cabinet only).
+- `modes/<mode>/config/<mode>.yaml` - each mode, with mode code in
+  `modes/<mode>/code/` where YAML isn't enough.
+- `window.tscn`, `slides/`, `widgets/` - Godot scenes for the two displays.
+- `sounds/`, `default_bus_layout.tres`, `gmc.cfg` - sound and keyboard
+  mappings.
+
+Flowchart
+---------
+
+```mermaid
+graph TD
+  ATTRACT[/"Attract"/] == press start ==> BASE[/"Base (every ball)"/]
+  BASE == "V-A-T-S drops down" ==> VATS[/"V.A.T.S."/]
+  VATS == "4 crosshair hits" ==> VATS_DONE["200,000"]
+  VATS == "30s timer runs out" ==> BASE
+  BASE == "rad meter full (100 right spins)" ==> MUTATION[/"Mutation Multiball"/]
+  MUTATION --> JACKPOT[/"Mutation Jackpot"/]
+  BASE == "3rd ball locked" ==> VAULT[/"Vault Multiball"/]
+  BASE == "med meter full (75 left spins)" ==> STIM["Stim pack ready"]
+  BASE == "100 caps" ==> VENDING[/"Vending (scoop open)"/]
+  VENDING == "ball in scoop" ==> STORE[/"Vending Store"/]
+  BASE == "left/right spinner within 2s" ==> LOOPS[/"Loops"/]
+  BASE == "game over" ==> HIGH_SCORE[/"High Score"/]
+```
+
+Modes
+-----
+
+| Mode | Priority | Runs |
+| --- | --- | --- |
+| [base](modes/base.md) | 100 | every ball |
+| [loops](modes/loops.md) | 100 | every ball |
+| [vending](modes/vending.md) | 110 | every ball |
+| vending_store | 300 | while a ball is held in the scoop |
+| [vats](modes/vats.md) | 200 | when the V-A-T-S drop targets are all down |
+| [mutation_jackpot](modes/mutation-multiball.md) | 150 | during mutation multiball |
+| high_score | 500 | at game end |
+| attract | 10 | between games (built into MPF) |

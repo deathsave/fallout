@@ -32,5 +32,6 @@ Running the Game
 - Production: `bin/run`
 - Development: `bin/dev`
 - Test Suite: `bin/test`
+- Docs: `bin/docs` (serves the [MkDocs](https://www.mkdocs.org) site in `docs/` at http://localhost:8000)
 
 ![fallout pinball](https://github.com/deathsave/fallout/raw/main/monitor/playfield.jpg)

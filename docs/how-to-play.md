@@ -1,0 +1,116 @@
+How to Play
+===========
+
+War. War never changes. But your score can.
+
+Collect bottle caps, fill your rad meter until you mutate, patch yourself up
+with stim packs and line up V.A.T.S. crosshairs for the big points. It's a
+3-ball game.
+
+The Displays
+------------
+
+- **Main monitor** - your score, ball and player.
+- **Second monitor** - your status: caps collected, loops, and the V-A-T-S
+  letters you've knocked down. V.A.T.S. and mutation multiball take this screen
+  over while they run.
+
+Starting a Ball
+---------------
+
+Every ball starts with a **10 second ball save** once the ball leaves the
+shooter lane.
+
+Bottle Caps
+-----------
+
+Caps are your money in the wasteland.
+
+- Every **5 spins** on any spinner collects 1 cap.
+- All five **cap inserts** are lit at the start of every ball. A lit cap shot
+  is worth **5 caps**, then that insert goes out. The left and right cap
+  switches each collect two inserts, so a hit with both lit pays 10.
+- Each **stand-up target** hit relights one unlit cap insert.
+
+### Vending Machine
+
+Once you have **100 caps**, the vending insert lights and the **scoop** is
+open for business. Shoot the scoop and the ball is held while the store opens:
+
+- **Left / right flipper** - browse the items
+- **Start** - buy the selected item
+- **Hold both flippers** for 2 seconds - leave without buying
+
+The store is closed during V.A.T.S. and multiballs.
+
+!!! note
+    The store's items are placeholders for now. Real items and prices are
+    coming.
+
+Rads and Mutation Multiball
+---------------------------
+
+The **right spinner** is radioactive. Every **10 spins** adds a level to your
+**rad meter**. Fill all **10 levels** and you mutate: **Mutation Multiball**
+starts with 3 balls.
+
+During Mutation Multiball every right spinner spin adds **500** to the
+**mutation jackpot**. Shoot the **center ramp** to collect it; the center
+crosshair flashes red while there's a jackpot waiting. After you collect it,
+build it back up with the right spinner before the ramp pays again.
+
+Meds and Stim Packs
+-------------------
+
+The **left spinner** fills your **med meter**: one level every **15 spins**.
+Fill all **5 levels** and a **stim pack** is ready (both stim inserts light).
+The stim pack saves the next ball that would end your turn, then the meter
+starts over.
+
+Vault Multiball
+---------------
+
+Lock balls in the **vault**. The vault lights show how many are locked, and
+locked balls stay put from ball to ball. Lock the **3rd ball** to start
+**Vault Multiball** with 3 balls.
+
+V.A.T.S.
+--------
+
+Knock down all four **V-A-T-S drop targets** to enter V.A.T.S.
+
+- One of the seven **crosshair shots** lights red, at random. You have
+  **30 seconds** to hit it.
+- Each hit scores **10,000**, resets the timer and lights a different
+  crosshair.
+- Make **4 hits** to complete V.A.T.S. for **200,000**.
+- Run out of time and V.A.T.S. ends.
+- **Every drain is saved** while V.A.T.S. runs.
+
+The drop targets reset when V.A.T.S. ends.
+
+Loops
+-----
+
+Shoot one side spinner and then the other **within 2 seconds** (left then
+right, or right then left) for a **loop**. Your loop total is on the second
+monitor and carries through the whole game.
+
+!!! note
+    Loops will score in the end-of-ball bonus, which isn't written yet.
+
+Scoring
+-------
+
+| Target | Points |
+| --- | --- |
+| Any spinner spin | 100 |
+| Left ramp, scoop, vault lock | 1,000 |
+| Stand-ups, left stand-up | 500 |
+| Three bank targets | 300 |
+| Slingshots | 250 |
+| V-A-T-S drop targets | 200 |
+| Outlanes | 150 |
+| V.A.T.S. crosshair hit | 10,000 |
+| V.A.T.S. complete | 200,000 |
+| Mutation jackpot | 500 per right spinner spin, collected on the center ramp |

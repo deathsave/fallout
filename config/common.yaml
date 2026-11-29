@@ -26,6 +26,7 @@ slide_player:
 
 light_settings:
     default_fade_ms: 40
+# --8<-- [start:lights]
 lights:
     rads1:
         number: playfield-1-1
@@ -225,6 +226,7 @@ lights:
     r_dial11:
         number: playfield-4-11
         tags: inserts, r_dial11, r_dial
+# --8<-- [end:lights]
 
 
 light_player:
@@ -246,6 +248,7 @@ light_player:
         crosshairs: white
         r_dial: red
 
+# --8<-- [start:switches]
 switches:
     s_left_flipper:
         number: 3208-0
@@ -341,11 +344,13 @@ switches:
         number: 3208-5
     s_3b3:
         number: 3208-6
+# --8<-- [end:switches]
 spinners:
     basic_spinner:
        switch: s_rspinner, s_lspinner, s_cspinner
        active_ms: 1000
 
+# --8<-- [start:coils]
 coils:
     c_flipper_left_main:
         number: 3208-0
@@ -395,6 +400,7 @@ coils:
         default_pulse_ms: 25
         max_pulse_power: 1
         max_pulse_ms: 1000
+# --8<-- [end:coils]
 
 ball_devices:
     bd_trough:

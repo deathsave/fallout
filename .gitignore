@@ -10,3 +10,6 @@ data/*
 .godot/
 *.translation
 export_presets.cfg
+
+# mkdocs build output
+site

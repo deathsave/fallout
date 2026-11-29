@@ -1,0 +1,91 @@
+/* Pip-Boy terminal: phosphor green on near-black */
+:root {
+  --md-primary-fg-color: #1aff5a;
+  --md-primary-fg-color--light: #6dff94;
+  --md-primary-fg-color--dark: #0f9e37;
+  --md-primary-bg-color: #031407;
+  --md-accent-fg-color: #ffd84a;
+  --md-default-bg-color: #020c04;
+  --md-default-fg-color: #b6ffc8;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-default-bg-color: #020c04;
+  --md-default-fg-color--light: #8fd9a2;
+  --md-typeset-color: #b6ffc8;
+  --md-code-bg-color: #06200c;
+  --md-footer-bg-color: #010803;
+}
+
+/* only shown on GitHub (README), hidden on the docs site */
+.gh-only { display: none !important; }
+
+h1, h2, h3 {
+  color: #1aff5a;
+  text-shadow: 0 0 8px #1aff5a88, 0 0 18px #1aff5a44;
+}
+
+h4, h5, h6 {
+  color: #ffd84a;
+  text-shadow: 0 0 6px #ffd84a66;
+}
+
+.md-typeset a, .md-typeset a:visited {
+  color: #ffd84a;
+}
+
+.md-typeset a:hover {
+  color: #1aff5a;
+  text-shadow: 0 0 6px #1aff5a88;
+}
+
+.md-nav__link--active,
+.md-nav__link:hover {
+  color: #1aff5a !important;
+}
+
+.md-header {
+  background: linear-gradient(135deg, #06200c 0%, #020c04 100%);
+  color: #1aff5a;
+  border-bottom: 1px solid #1aff5a44;
+  box-shadow: 0 2px 20px #1aff5a22;
+}
+
+.md-tabs {
+  background: #031407;
+}
+
+.md-footer {
+  background: #010803;
+  border-top: 1px solid #1aff5a33;
+}
+
+.md-typeset code {
+  color: #6dff94;
+  background: #06200c;
+}
+
+.md-typeset pre > code {
+  background: #041a09;
+  border-left: 3px solid #1aff5a;
+}
+
+.md-typeset table:not([class]) th {
+  background: #06200c;
+  color: #1aff5a;
+}
+
+.md-nav {
+  background: #020c04;
+}
+
+/* faint CRT scanlines */
+body::after {
+  content: "";
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom, transparent 0, transparent 2px, #00000022 3px);
+  z-index: 10;
+}

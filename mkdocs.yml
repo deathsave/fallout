@@ -1,0 +1,46 @@
+site_name: Fallout Pinball
+site_description: Homebrew Fallout-themed pinball machine running the Mission Pinball Framework
+repo_url: https://github.com/deathsave/fallout
+repo_name: deathsave/fallout
+
+theme:
+  name: material
+  palette:
+    scheme: slate
+    primary: green
+    accent: lime
+  font:
+    text: Share Tech Mono
+    code: JetBrains Mono
+
+extra_css:
+  - stylesheets/mkdocs.css
+
+nav:
+  - Home: index.md
+  - How to Play: how-to-play.md
+  - Logic:
+      - Overview: logic/index.md
+      - Modes:
+          - Base: logic/modes/base.md
+          - VATS: logic/modes/vats.md
+          - Mutation Multiball: logic/modes/mutation-multiball.md
+          - Vault Multiball: logic/modes/vault-multiball.md
+          - Vending Machine: logic/modes/vending.md
+          - Loops: logic/modes/loops.md
+  - Build:
+      - Overview: build/index.md
+      - Switches: build/switches.md
+      - Coils: build/coils.md
+      - Lights: build/lights.md
+
+markdown_extensions:
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.snippets
+  - attr_list
+  - tables
+  - admonition
