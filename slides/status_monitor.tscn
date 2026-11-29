@@ -1,0 +1,188 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="1"]
+[ext_resource type="FontFile" path="res://fonts/Wideg.ttf" id="2"]
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_variable.gd" id="3"]
+
+[node name="status_monitor" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.01, 0.05, 0.02, 1)
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 160.0
+offset_top = 40.0
+offset_right = 1760.0
+offset_bottom = 200.0
+theme_override_colors/font_color = Color(0, 0.45, 0, 1)
+theme_override_fonts/font = ExtResource("2")
+theme_override_font_sizes/font_size = 110
+text = "STATUS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CapsLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 160.0
+offset_top = 260.0
+offset_right = 1760.0
+offset_bottom = 360.0
+theme_override_colors/font_color = Color(0, 0.6, 0, 1)
+theme_override_fonts/font = ExtResource("2")
+theme_override_font_sizes/font_size = 60
+text = "CAPS COLLECTED"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Caps" type="Label" parent="."]
+layout_mode = 0
+offset_left = 160.0
+offset_top = 360.0
+offset_right = 1760.0
+offset_bottom = 620.0
+theme_override_colors/font_color = Color(0.2, 1, 0.2, 1)
+theme_override_fonts/font = ExtResource("2")
+theme_override_font_sizes/font_size = 220
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("3")
+variable_name = "caps_collected"
+initialize_empty = false
+
+[node name="VatsLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 160.0
+offset_top = 720.0
+offset_right = 1760.0
+offset_bottom = 800.0
+theme_override_colors/font_color = Color(0, 0.45, 0, 1)
+theme_override_fonts/font = ExtResource("2")
+theme_override_font_sizes/font_size = 40
+text = "V.A.T.S."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DimV" type="Label" parent="."]
+layout_mode = 0
+offset_left = 420.0
+offset_top = 820.0
+offset_right = 660.0
+offset_bottom = 1040.0
+theme_override_fonts/font = ExtResource("2")
+theme_override_font_sizes/font_size = 180
+theme_override_colors/font_color = Color(0, 0.18, 0.04, 1)
+text = "V"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HitV" type="Label" parent="."]
+layout_mode = 0
+offset_left = 420.0
+offset_top = 820.0
+offset_right = 660.0
+offset_bottom = 1040.0
+theme_override_fonts/font = ExtResource("2")
+theme_override_font_sizes/font_size = 180
+theme_override_colors/font_color = Color(0.2, 1, 0.2, 1)
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("3")
+variable_name = "vats_letter_v"
+
+[node name="DimA" type="Label" parent="."]
+layout_mode = 0
+offset_left = 700.0
+offset_top = 820.0
+offset_right = 940.0
+offset_bottom = 1040.0
+theme_override_fonts/font = ExtResource("2")
+theme_override_font_sizes/font_size = 180
+theme_override_colors/font_color = Color(0, 0.18, 0.04, 1)
+text = "A"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HitA" type="Label" parent="."]
+layout_mode = 0
+offset_left = 700.0
+offset_top = 820.0
+offset_right = 940.0
+offset_bottom = 1040.0
+theme_override_fonts/font = ExtResource("2")
+theme_override_font_sizes/font_size = 180
+theme_override_colors/font_color = Color(0.2, 1, 0.2, 1)
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("3")
+variable_name = "vats_letter_a"
+
+[node name="DimT" type="Label" parent="."]
+layout_mode = 0
+offset_left = 980.0
+offset_top = 820.0
+offset_right = 1220.0
+offset_bottom = 1040.0
+theme_override_fonts/font = ExtResource("2")
+theme_override_font_sizes/font_size = 180
+theme_override_colors/font_color = Color(0, 0.18, 0.04, 1)
+text = "T"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HitT" type="Label" parent="."]
+layout_mode = 0
+offset_left = 980.0
+offset_top = 820.0
+offset_right = 1220.0
+offset_bottom = 1040.0
+theme_override_fonts/font = ExtResource("2")
+theme_override_font_sizes/font_size = 180
+theme_override_colors/font_color = Color(0.2, 1, 0.2, 1)
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("3")
+variable_name = "vats_letter_t"
+
+[node name="DimS" type="Label" parent="."]
+layout_mode = 0
+offset_left = 1260.0
+offset_top = 820.0
+offset_right = 1500.0
+offset_bottom = 1040.0
+theme_override_fonts/font = ExtResource("2")
+theme_override_font_sizes/font_size = 180
+theme_override_colors/font_color = Color(0, 0.18, 0.04, 1)
+text = "S"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HitS" type="Label" parent="."]
+layout_mode = 0
+offset_left = 1260.0
+offset_top = 820.0
+offset_right = 1500.0
+offset_bottom = 1040.0
+theme_override_fonts/font = ExtResource("2")
+theme_override_font_sizes/font_size = 180
+theme_override_colors/font_color = Color(0.2, 1, 0.2, 1)
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("3")
+variable_name = "vats_letter_s"
