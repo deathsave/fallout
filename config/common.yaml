@@ -278,14 +278,14 @@ switches:
         number: 3208-2
         tags: start
     s_r_outlane:
-        number: 3208-20
+        number: 3208-18
     s_l_outlane:
         number: 3208-19
     # inlanes
     s_left_cap:
         number: 3208-21
     s_right_cap:
-        number: 3208-16
+        number: 3208-20
     s_left_sling:
         number: 3208-8
     s_right_sling:
