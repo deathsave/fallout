@@ -101,7 +101,7 @@ class TestLoops(BallHelpers):
         self.spin('s_lspinner', 5)
         self.assertEqual(2, self.loops())
 
-    def test_loops_reset_each_ball(self):
+    def test_loops_carry_over_to_next_ball(self):
         self.start_game_and_plunge()
         self.spin('s_lspinner')
         self.spin('s_rspinner')
@@ -110,4 +110,8 @@ class TestLoops(BallHelpers):
         self.drain_ball()
         self.advance_time_and_run(5)
         self.assertEqual(2, self.machine.game.player.ball)
-        self.assertEqual(0, self.loops())
+        self.assertEqual(1, self.loops())
+        self.release_switch_and_run('s_shooter_lane', 5)
+        self.spin('s_rspinner')
+        self.spin('s_lspinner')
+        self.assertEqual(2, self.loops())

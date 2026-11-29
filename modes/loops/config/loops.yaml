@@ -3,7 +3,7 @@
 #
 # Loops: the first hit of a pass on one side spinner (left or right), then the
 # first hit of a pass on the other within 2 seconds, counts one loop
-# (current_player.loops, counted per ball for the bonus). A spinner registers
+# (current_player.loops, a running total for the game). A spinner registers
 # many hits per pass, and only a pass's first hit starts or completes a loop.
 # The timing is in code/loops.py.
 mode:
@@ -12,9 +12,5 @@ mode:
     code: loops.Loops
 
 variable_player:
-    mode_loops_started:
-        loops:
-            action: set
-            int: 0
     loop_completed:
         loops: 1
