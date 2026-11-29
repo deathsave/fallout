@@ -68,16 +68,31 @@ class TestCapShots(BallHelpers):
         self.collect('cap_center')          # unlit: collects nothing
         self.assertEqual(5, self.caps())
 
-    def test_inlane_switches_collect(self):
+    def hit(self, switch):
+        self.hit_and_release_switch(switch)
+        self.advance_time_and_run(.1)
+
+    def test_cap_switches_collect_both_sides(self):
         self.start_game_and_plunge()
-        self.hit_and_release_switch('s_left_cap')
-        self.advance_time_and_run(.1)
-        self.assertEqual(5, self.caps())
+        self.hit('s_left_cap')
+        self.assertEqual(10, self.caps())       # cap_left + capin_left
+        self.assertLightColor('cap_left', 'off')
         self.assertLightColor('capin_left', 'off')
-        self.hit_and_release_switch('s_right_cap')
-        self.advance_time_and_run(.1)
-        self.assertEqual(10, self.caps())
+        self.hit('s_right_cap')
+        self.assertEqual(20, self.caps())       # cap_right + capin_right
+        self.assertLightColor('cap_right', 'off')
         self.assertLightColor('capin_right', 'off')
+        self.hit('s_left_cap')                  # nothing lit on the left
+        self.assertEqual(20, self.caps())
+
+    def test_cap_switch_with_one_lit_pays_five(self):
+        self.start_game_and_plunge()
+        self.hit('s_left_cap')
+        self.stand_up(1)                        # relights cap_left only
+        self.assertLightColor('cap_left', 'white')
+        self.assertLightColor('capin_left', 'off')
+        self.hit('s_left_cap')
+        self.assertEqual(15, self.caps())
 
     def test_spinners_still_give_a_cap_per_five_spins(self):
         self.start_game_and_plunge()

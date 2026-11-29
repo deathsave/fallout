@@ -260,9 +260,9 @@ variable_player:
 # Each stand-up hit relights one unlit cap (in the order of cap_relight in
 # event_player below). The spinners still give 1 cap per 5 spins as well
 # (caps_counter).
-# Switches: cap_center is the center spinner, the inlane caps the inlane
-# switches. TODO: cap_left and cap_right aren't decided yet, so those shots
-# have none.
+# Switches: cap_center is the center spinner. s_left_cap collects both
+# cap_left and capin_left, s_right_cap both cap_right and capin_right, so a
+# hit with both lit pays 10.
 shot_profiles:
     cap:
         states:
@@ -316,6 +316,7 @@ shots:
     s:
         switch: s_s
     cap_left:
+        switch: s_left_cap
         profile: cap
         enable_events: mode_base_started, cap_relight_cap_left
         disable_events: cap_left_hit
@@ -329,6 +330,7 @@ shots:
         show_tokens:
             light: cap_center
     cap_right:
+        switch: s_right_cap
         profile: cap
         enable_events: mode_base_started, cap_relight_cap_right
         disable_events: cap_right_hit
