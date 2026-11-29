@@ -4,6 +4,7 @@
 [ext_resource type="FontFile" path="res://fonts/Wideg.ttf" id="2"]
 [ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_variable.gd" id="3"]
 [ext_resource type="Texture2D" path="res://videos/mutation_multiball/fo76_mutated.webp" id="4"]
+[ext_resource type="Script" path="res://scripts/sway_glow.gd" id="5"]
 
 [node name="mutation_jackpot" type="Control"]
 layout_mode = 3
@@ -38,3 +39,4 @@ offset_bottom = 650.0
 texture = ExtResource("4")
 expand_mode = 1
 stretch_mode = 5
+script = ExtResource("5")
