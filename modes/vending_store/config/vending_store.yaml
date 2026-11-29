@@ -6,7 +6,7 @@
 #   - left / right flipper: previous / next item
 #   - start: buy the selected item (takes its price off caps_collected) and
 #     close the store; with too few caps the store stays open
-#   - both flippers held 2 seconds: close the store with no purchase
+#   - both flippers held half a second: close the store with no purchase
 # When it closes the ball is released (vending_hold in modes/vending).
 # Items and prices are in code/vending_store.py.
 
@@ -20,7 +20,7 @@ combo_switches:
     vending_store_exit_combo:
         switches_1: s_left_flipper
         switches_2: s_right_flipper
-        hold_time: 2s
+        hold_time: 500ms
         events_when_both: vending_store_exit
 
 slide_player:

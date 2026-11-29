@@ -110,9 +110,9 @@ class TestVending(BallHelpers):
         self.open_store()
         self.mock_event('vending_purchased')
         self.hit_switch_and_run('s_left_flipper', .1)
-        self.hit_switch_and_run('s_right_flipper', 1.5)
+        self.hit_switch_and_run('s_right_flipper', .3)
         self.assertModeRunning('vending_store')    # not held long enough yet
-        self.advance_time_and_run(1)
+        self.advance_time_and_run(.3)
         self.assertModeNotRunning('vending_store')
         self.release_switch_and_run('s_left_flipper', .1)
         self.release_switch_and_run('s_right_flipper', 2)

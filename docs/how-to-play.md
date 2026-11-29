@@ -39,7 +39,7 @@ open for business. Shoot the scoop and the ball is held while the store opens:
 
 - **Left / right flipper** - browse the items
 - **Start** - buy the selected item
-- **Hold both flippers** for 2 seconds - leave without buying
+- **Hold both flippers** for half a second - leave without buying
 
 The store is closed during V.A.T.S. and multiballs.
 

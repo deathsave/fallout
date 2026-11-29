@@ -29,7 +29,7 @@ ball is held. Its code is in `modes/vending_store/code/vending_store.py`.
   posts `vending_purchased_<item>` and `vending_purchased`, and the store
   closes. With too few caps the store stays open and shows
   `NOT ENOUGH CAPS`.
-- Both flippers held for 2 seconds: close with no purchase.
+- Both flippers held for half a second: close with no purchase.
 - When the store closes, the ball is released from the scoop.
 
 Items are in the `ITEMS` list in `vending_store.py`. What an item does goes in
