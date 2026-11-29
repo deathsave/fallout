@@ -24,6 +24,10 @@ Where Things Live
 - `window.tscn`, `slides/`, `widgets/` - Godot scenes for the two displays.
 - `sounds/`, `default_bus_layout.tres`, `gmc.cfg` - sound and keyboard
   mappings.
+- `modes/attract/shows/attract_display_show.yaml` - the attract loop on
+  display 1. A gameplay tip (`slides/attract_tip.tscn`) shows after each
+  attract slide; each tip's title and text are the `tip_title` and
+  `tip_text` tokens in that show.
 
 Flowchart
 ---------

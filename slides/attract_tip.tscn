@@ -1,0 +1,75 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="1"]
+[ext_resource type="FontFile" path="res://fonts/ShareTechMono-Regular.ttf" id="2"]
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_variable.gd" id="3"]
+
+[node name="attract_tip" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.01, 0.05, 0.02, 1)
+
+[node name="Frame" type="ReferenceRect" parent="."]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 80.0
+offset_right = 1820.0
+offset_bottom = 1000.0
+border_color = Color(0, 0.45, 0, 1)
+border_width = 4.0
+editor_only = false
+
+[node name="Header" type="Label" parent="."]
+layout_mode = 0
+offset_left = 160.0
+offset_top = 120.0
+offset_right = 1760.0
+offset_bottom = 230.0
+theme_override_colors/font_color = Color(0, 0.45, 0, 1)
+theme_override_fonts/font = ExtResource("2")
+theme_override_font_sizes/font_size = 70
+text = "VAULT-TEC TIP"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 160.0
+offset_top = 270.0
+offset_right = 1760.0
+offset_bottom = 430.0
+theme_override_colors/font_color = Color(0.2, 1, 0.2, 1)
+theme_override_fonts/font = ExtResource("2")
+theme_override_font_sizes/font_size = 130
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("3")
+variable_type = 1
+variable_name = "tip_title"
+
+[node name="Text" type="Label" parent="."]
+layout_mode = 0
+offset_left = 200.0
+offset_top = 480.0
+offset_right = 1720.0
+offset_bottom = 940.0
+theme_override_colors/font_color = Color(0, 0.75, 0.1, 1)
+theme_override_fonts/font = ExtResource("2")
+theme_override_font_sizes/font_size = 72
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+script = ExtResource("3")
+variable_type = 1
+variable_name = "tip_text"

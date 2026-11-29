@@ -80,11 +80,29 @@ class TestAttractSlides(FalloutMachineTestCase):
     def test_slides_restart_when_show_loops(self):
         show = self.machine.shows['attract_display_show']
         show.play(priority=300, loops=-1)
-        self.advance_time_and_run(34)            # a little over one loop
+        self.advance_time_and_run(64)            # a little over one loop
         first = list(self.on_screen)
-        self.advance_time_and_run(33)
-        expected = ['attract_slide1', 'dspc_animation_slide',
-                    'show_final_scores', 'attract_slide2',
-                    'show_high_scores', 'attract_slide3']
-        self.assertEqual(expected, first[:6])
-        self.assertEqual(expected * 2, self.on_screen[:12])
+        self.advance_time_and_run(62)
+        slides = ['attract_slide1', 'dspc_animation_slide',
+                  'show_final_scores', 'attract_slide2',
+                  'show_high_scores', 'attract_slide3']
+        # a gameplay tip after every attract slide
+        expected = [name for slide in slides for name in (slide, 'attract_tip')]
+        self.assertEqual(expected, first[:12])
+        self.assertEqual(expected * 2, self.on_screen[:24])
+
+    def test_every_tip_shows_once_per_loop(self):
+        tips = []
+        player = self.machine.show_controller.show_players['slides']
+        play = player.play
+
+        def record(settings, context, calling_context, priority=0, **kwargs):
+            entry = settings.get('attract_tip', {})
+            if entry.get('action', 'play') == 'play' and entry.get('tokens'):
+                tips.append(entry['tokens']['tip_title'])
+            return play(settings, context, calling_context, priority, **kwargs)
+        player.play = record
+        self.assertModeRunning('attract')       # attract plays the show itself
+        self.advance_time_and_run(62)
+        self.assertEqual(['RADIATION', 'V.A.T.S.', 'THE VAULT', 'STIM PACKS',
+                          'BOTTLE CAPS', 'LOOPS'], tips)
