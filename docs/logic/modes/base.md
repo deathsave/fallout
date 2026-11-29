@@ -45,8 +45,11 @@ money for the [vending machine](vending.md).
 - `caps_counter` collects 1 cap per 5 spins on any spinner.
 - The five cap inserts (`cap_left`, `cap_center`, `cap_right`, `capin_left`,
   `capin_right`) are shots with the `cap` profile: lit white at the start of
-  every ball, 5 caps on a lit hit, then out and disabled. `s_left_cap` collects
-  `cap_left` and `capin_left` together, `s_right_cap` the right pair.
+  every ball, 5 caps on a lit hit, then out and disabled. `cap_left`,
+  `cap_center` and `cap_right` are the left, center and right spinners: the
+  first spin of a lit one collects, and the rest of that spin is ignored.
+  `capin_left` and `capin_right` are the inlanes (`s_left_cap`,
+  `s_right_cap`).
 - Each stand-up hit posts `cap_relight`, which relights the first unlit cap in
   order (left, center, right, left inlane, right inlane).
 

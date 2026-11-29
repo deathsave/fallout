@@ -27,9 +27,9 @@ Bottle Caps
 Caps are your money in the wasteland.
 
 - Every **5 spins** on any spinner collects 1 cap.
-- All five **cap inserts** are lit at the start of every ball. A lit cap shot
-  is worth **5 caps**, then that insert goes out. The left and right cap
-  switches each collect two inserts, so a hit with both lit pays 10.
+- All five **cap inserts** are lit at the start of every ball: one on each
+  spinner and one on each inlane. A lit cap is worth **5 caps** on its first
+  spin or hit, then that insert goes out.
 - Each **stand-up target** hit relights one unlit cap insert.
 
 ### Vending Machine

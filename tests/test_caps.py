@@ -20,19 +20,19 @@ class TestCaps(BallHelpers):
     def test_five_spins_collect_a_cap(self):
         self.start_game_and_plunge()
         self.spin('s_rspinner', 4)
-        self.assertEqual(0, self.caps())
+        self.assertEqual(5, self.caps())        # the lit cap_right on the first spin
         self.spin('s_rspinner')
-        self.assertEqual(1, self.caps())
+        self.assertEqual(6, self.caps())
         self.spin('s_rspinner', 10)
-        self.assertEqual(3, self.caps())
+        self.assertEqual(8, self.caps())
 
     def test_any_spinner_counts(self):
         self.start_game_and_plunge()
         self.spin('s_lspinner', 2)
         self.spin('s_cspinner', 2)
         self.spin('s_rspinner')
-        # 1 for five spins, plus 5 for the lit center cap (s_cspinner)
-        self.assertEqual(6, self.caps())
+        # 1 for five spins, plus 5 for each spinner's lit cap
+        self.assertEqual(16, self.caps())
 
 
 class TestCapShots(BallHelpers):
@@ -72,36 +72,53 @@ class TestCapShots(BallHelpers):
         self.hit_and_release_switch(switch)
         self.advance_time_and_run(.1)
 
-    def test_cap_switches_collect_both_sides(self):
+    def test_inlanes_collect_their_inlane_caps(self):
         self.start_game_and_plunge()
         self.hit('s_left_cap')
-        self.assertEqual(10, self.caps())       # cap_left + capin_left
-        self.assertLightColor('cap_left', 'off')
+        self.assertEqual(5, self.caps())
         self.assertLightColor('capin_left', 'off')
+        self.assertLightColor('cap_left', 'white')   # that's the left spinner's
+        self.hit('s_left_cap')                  # out: nothing more
+        self.assertEqual(5, self.caps())
         self.hit('s_right_cap')
-        self.assertEqual(20, self.caps())       # cap_right + capin_right
-        self.assertLightColor('cap_right', 'off')
+        self.assertEqual(10, self.caps())
         self.assertLightColor('capin_right', 'off')
-        self.hit('s_left_cap')                  # nothing lit on the left
-        self.assertEqual(20, self.caps())
-
-    def test_cap_switch_with_one_lit_pays_five(self):
-        self.start_game_and_plunge()
-        self.hit('s_left_cap')
-        self.stand_up(1)                        # relights cap_left only
-        self.assertLightColor('cap_left', 'white')
-        self.assertLightColor('capin_left', 'off')
-        self.hit('s_left_cap')
-        self.assertEqual(15, self.caps())
+        self.assertLightColor('cap_right', 'white')
 
     def test_spinners_still_give_a_cap_per_five_spins(self):
         self.start_game_and_plunge()
         for _ in range(5):
             self.hit_and_release_switch('s_lspinner')
             self.advance_time_and_run(.1)
-        self.assertEqual(1, self.caps())
-        for cap in self.CAPS:
+        self.assertEqual(6, self.caps())        # 5 for cap_left, 1 for five spins
+        for cap in ('cap_center', 'cap_right', 'capin_left', 'capin_right'):
             self.assertLightColor(cap, 'white')
+
+    def check_side_spinner(self, switch, cap):
+        self.start_game_and_plunge()
+        self.hit_and_release_switch(switch)
+        self.advance_time_and_run(.1)
+        self.assertEqual(5, self.caps())
+        self.assertLightColor(cap, 'off')
+        self.assertFalse(self.shot(cap).enabled)
+        # the rest of the spin only counts toward the 5-spins cap
+        for _ in range(4):
+            self.hit_and_release_switch(switch)
+            self.advance_time_and_run(.1)
+        self.assertEqual(6, self.caps())
+        # relit by a stand-up (the only cap out), the next spin collects again
+        self.stand_up(1)
+        self.assertLightColor(cap, 'white')
+        self.hit_and_release_switch(switch)
+        self.advance_time_and_run(.1)
+        self.assertEqual(11, self.caps())
+        self.assertLightColor(cap, 'off')
+
+    def test_left_spinner_collects_once_until_relit(self):
+        self.check_side_spinner('s_lspinner', 'cap_left')
+
+    def test_right_spinner_collects_once_until_relit(self):
+        self.check_side_spinner('s_rspinner', 'cap_right')
 
     def test_center_spinner_collects_cap_center(self):
         self.start_game_and_plunge()

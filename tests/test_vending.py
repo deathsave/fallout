@@ -36,7 +36,8 @@ class TestVending(BallHelpers):
         for _ in range(5):
             self.hit_and_release_switch('s_rspinner')
             self.advance_time_and_run(.1)
-        self.assertEqual(100, self.machine.game.player.caps_collected)
+        # 5 for the lit cap_right on the first spin, 1 for five spins
+        self.assertEqual(105, self.machine.game.player.caps_collected)
         self.assertLightColor('vend1', 'sandybrown')
 
     def test_scoop_without_caps_does_not_open_store(self):
