@@ -2,20 +2,31 @@
 ##! mode: mutation_jackpot
 #
 # Mutation jackpot - runs for as long as mutation multiball does. Every spin of the
-# right (rad) spinner adds 500 to the jackpot; any ramp (left, center or
-# right) collects it and starts it again from 0. The three ramp crosshairs
-# are lit red to show the jackpot shots.
+# right (rad) spinner adds 500 to the jackpot; only the center ramp collects
+# it, and then it starts again from 0 and has to be built back up with the
+# right spinner before the center ramp pays again. The center ramp crosshair
+# flashes red to show the jackpot shot.
 
 mode:
     start_events: multiball_mutation_multiball_started, multiball_mutation_vault_multiball_started
     stop_events: multiball_mutation_multiball_ended, multiball_mutation_vault_multiball_ended
     priority: 150
 
-light_player:
+# The center ramp crosshair flashes red the whole mode: shoot it to collect.
+# The show belongs to this mode, so it stops when the multiball ends.
+show_player:
     mode_mutation_jackpot_started:
-        cross2: red             # left ramp
-        cross4: red             # center ramp
-        cross6: red             # right ramp
+        jackpot_crosshair_flash:
+            loops: -1
+
+shows:
+    jackpot_crosshair_flash:
+        - duration: 250ms
+          lights:
+              cross4: red       # center ramp
+        - duration: 250ms
+          lights:
+              cross4: off
 
 # The live jackpot on display 1 too (monitor 2's slide has its own). The
 # widget belongs to this mode, so it goes when the multiball ends.
@@ -24,12 +35,11 @@ widget_player:
         mutation_jackpot:
             slide: base_slide
 
-# A ramp hit collects, then the jackpot resets. Posted in that order, so the
-# score is added before the value goes back to 0.
+# A center ramp hit collects, then the jackpot resets. Posted in that order,
+# so the score is added before the value goes back to 0. Nothing to collect
+# (0) until the right spinner builds it again.
 event_player:
-    left_ramp_hit: mutation_jackpot_collect, mutation_jackpot_reset
-    center_ramp_hit: mutation_jackpot_collect, mutation_jackpot_reset
-    right_ramp_hit: mutation_jackpot_collect, mutation_jackpot_reset
+    center_ramp_hit{current_player.mutation_jackpot>0}: mutation_jackpot_collect, mutation_jackpot_reset
 
 # Fallout game stings: quest start when the jackpot lights, objective
 # completed when it is collected

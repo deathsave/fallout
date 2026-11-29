@@ -29,13 +29,17 @@ class TestMutationJackpot(test_mutation_multiball.TestMutationMultiball):
     def test_not_running_outside_multiball(self):
         self.start_game_and_plunge()
         self.assertModeNotRunning('mutation_jackpot')
-        self.assertLightColor('cross2', 'off')
+        self.assertLightColor('cross4', 'off')
 
-    def test_ramps_lit_red(self):
+    def test_center_ramp_crosshair_flashes(self):
         self.start_mutation_multiball()
-        for light in ('cross2', 'cross4', 'cross6'):
-            self.assertLightColor(light, 'red')
-        for light in ('cross1', 'cross3', 'cross5', 'cross7'):
+        seen = set()
+        for _ in range(8):
+            self.advance_time_and_run(.1)
+            seen.add(str(self.machine.lights['cross4'].get_color()))
+        self.assertEqual({'(255, 0, 0)', '(0, 0, 0)'}, seen)
+        for light in ('cross1', 'cross2', 'cross3', 'cross5', 'cross6',
+                      'cross7'):
             self.assertLightColor(light, 'off')
 
     def test_spins_build_jackpot(self):
@@ -44,22 +48,42 @@ class TestMutationJackpot(test_mutation_multiball.TestMutationMultiball):
         self.spin(5)
         self.assertEqual(2500, self.jackpot())
 
-    def test_each_ramp_collects(self):
+    def ramp(self, switch):
+        score = self.machine.game.player.score
+        self.hit_and_release_switch(switch)
+        self.advance_time_and_run(.1)
+        return self.machine.game.player.score - score
+
+    def test_center_ramp_collects_and_resets(self):
         self.start_mutation_multiball()
-        for ramp in ('s_left_ramp', 's_center_ramp', 's_right_ramp'):
-            self.spin(3)
-            score = self.machine.game.player.score
-            self.hit_and_release_switch(ramp)
-            self.advance_time_and_run(.1)
-            gained = self.machine.game.player.score - score
-            self.assertGreaterEqual(gained, 1500, ramp)
-            self.assertEqual(0, self.jackpot(), "jackpot resets after " + ramp)
-        self.assertEqual(3, self.machine.game.player.mutation_jackpots_collected)
+        self.spin(3)
+        self.assertGreaterEqual(self.ramp('s_center_ramp'), 1500)
+        self.assertEqual(0, self.jackpot())
+        self.assertEqual(1, self.machine.game.player.mutation_jackpots_collected)
+
+    def test_side_ramps_do_not_collect(self):
+        self.start_mutation_multiball()
+        self.spin(3)
+        for ramp in ('s_left_ramp', 's_right_ramp'):
+            self.ramp(ramp)
+            self.assertEqual(1500, self.jackpot(), ramp)
+        self.assertEqual(0, self.machine.game.player.mutation_jackpots_collected)
+
+    def test_must_rebuild_before_collecting_again(self):
+        self.start_mutation_multiball()
+        self.spin(2)
+        self.ramp('s_center_ramp')
+        # nothing built since: the center ramp pays no jackpot
+        self.assertLess(self.ramp('s_center_ramp'), 1000)
+        self.assertEqual(1, self.machine.game.player.mutation_jackpots_collected)
+        self.spin(4)
+        self.assertGreaterEqual(self.ramp('s_center_ramp'), 2000)
+        self.assertEqual(2, self.machine.game.player.mutation_jackpots_collected)
 
     def test_ramp_without_multiball_collects_nothing(self):
         self.start_game_and_plunge()
         self.spin(3)
-        self.hit_and_release_switch('s_left_ramp')
+        self.hit_and_release_switch('s_center_ramp')
         self.advance_time_and_run(.1)
         self.assertEqual(0, self.machine.game.player.mutation_jackpots_collected)
 
@@ -70,4 +94,4 @@ class TestMutationJackpot(test_mutation_multiball.TestMutationMultiball):
         self.drain_ball()
         self.assertEqual(1, self.machine.game.balls_in_play)
         self.assertModeNotRunning('mutation_jackpot')
-        self.assertLightColor('cross2', 'off')
+        self.assertLightColor('cross4', 'off')
