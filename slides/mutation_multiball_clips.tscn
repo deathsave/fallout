@@ -34,29 +34,11 @@ text = "MUTATION MULTIBALL"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Jackpot" type="Label" parent="."]
-layout_mode = 0
-offset_left = 60.0
-offset_top = 170.0
-offset_right = 1860.0
-offset_bottom = 320.0
-theme_override_colors/font_color = Color(1, 1, 0, 1)
-theme_override_fonts/font = ExtResource("3")
-theme_override_font_sizes/font_size = 110
-text = "JACKPOT 0"
-horizontal_alignment = 1
-vertical_alignment = 1
-script = ExtResource("4")
-variable_name = "mutation_jackpot"
-template_string = "JACKPOT %s"
-comma_separate = true
-initialize_empty = false
-
 [node name="Still" type="TextureRect" parent="."]
 visible = false
 layout_mode = 0
 offset_left = 60.0
-offset_top = 330.0
+offset_top = 190.0
 offset_right = 1860.0
 offset_bottom = 830.0
 expand_mode = 1
@@ -65,7 +47,7 @@ stretch_mode = 5
 [node name="Clips" type="VideoStreamPlayer" parent="."]
 layout_mode = 0
 offset_left = 60.0
-offset_top = 330.0
+offset_top = 190.0
 offset_right = 1860.0
 offset_bottom = 830.0
 expand = true
@@ -97,3 +79,23 @@ theme_override_font_sizes/font_size = 40
 text = "SHOOT ANY RAMP TO COLLECT"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Jackpot" type="Label" parent="."]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 465.0
+offset_right = 1860.0
+offset_bottom = 615.0
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 22
+theme_override_fonts/font = ExtResource("3")
+theme_override_font_sizes/font_size = 110
+text = "JACKPOT 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("4")
+variable_name = "mutation_jackpot"
+template_string = "JACKPOT %s"
+comma_separate = true
+initialize_empty = false
