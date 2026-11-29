@@ -1,0 +1,13 @@
+#config_version=6
+
+# Store test: every player starts with 100 caps, so the vending light is on
+# from ball 1 and the scoop opens the vending store right away. Add it after
+# the normal config, e.g. on the cabinet:
+#     mpf both -c production_linux,store_test -G godot
+# or on the dev Mac:
+#     mpf both -X -a -c development,store_test -G godot
+# Not part of any normal launch (bin/run, bin/dev, tests).
+
+player_vars:
+    caps_collected:
+        initial_value: 100

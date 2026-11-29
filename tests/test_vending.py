@@ -50,7 +50,9 @@ class TestVending(BallHelpers):
     def open_store(self, caps=100):
         self.start_game_and_plunge()
         self.set_caps(caps)
-        self.scoop()
+        self.machine.default_platform.add_ball_to_device(
+            self.machine.ball_devices.bd_scoop)
+        self.advance_time_and_run(1)
         self.assertModeRunning('vending_store')
 
     def press(self, switch):
@@ -132,5 +134,35 @@ class TestVending(BallHelpers):
         self.advance_time_and_run(4)
         self.assertEqual(2, self.machine.game.player.ball)
         self.assertLightColor('vend1', 'sandybrown')
-        self.scoop()
+        self.machine.default_platform.add_ball_to_device(
+            self.machine.ball_devices.bd_scoop)
+        self.advance_time_and_run(1)
+        self.assertModeRunning('vending_store')
+
+
+class TestStoreTestConfig(BallHelpers):
+
+    """config/store_test.yaml (added on top of the normal config) starts
+    every player at 100 caps, with the vending light on."""
+
+    def get_config_file(self):
+        return 'store_test_check.yaml'
+
+    def setUp(self):
+        import os
+        config_dir = os.path.join(self.get_machine_path(), 'config')
+        self._check = os.path.join(config_dir, 'store_test_check.yaml')
+        with open(self._check, 'w') as f:
+            f.write('#config_version=6\nconfig:\n- config.yaml\n'
+                    '- store_test.yaml\n')
+        self.addCleanup(os.remove, self._check)
+        super().setUp()
+
+    def test_starts_with_100_caps_and_store_open(self):
+        self.start_game_and_plunge()
+        self.assertEqual(100, self.machine.game.player.caps_collected)
+        self.assertLightColor('vend1', 'sandybrown')
+        self.machine.default_platform.add_ball_to_device(
+            self.machine.ball_devices.bd_scoop)
+        self.advance_time_and_run(1)
         self.assertModeRunning('vending_store')
