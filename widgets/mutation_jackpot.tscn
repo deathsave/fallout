@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_widget.gd" id="1"]
 [ext_resource type="FontFile" path="res://fonts/Wideg.ttf" id="2"]
 [ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_variable.gd" id="3"]
+[ext_resource type="Texture2D" path="res://videos/mutation_multiball/fo76_mutated.webp" id="4"]
 
 [node name="mutation_jackpot" type="Control"]
 layout_mode = 3
@@ -27,3 +28,13 @@ variable_name = "mutation_jackpot"
 template_string = "JACKPOT %s"
 comma_separate = true
 initialize_empty = false
+
+[node name="Mutant" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 760.0
+offset_top = 330.0
+offset_right = 1160.0
+offset_bottom = 650.0
+texture = ExtResource("4")
+expand_mode = 1
+stretch_mode = 5
