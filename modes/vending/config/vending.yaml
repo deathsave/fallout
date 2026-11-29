@@ -1,0 +1,52 @@
+#config_version=6
+##! mode: vending
+#
+# Vending machine - runs every ball. Caps (caps_collected, collected on the
+# spinners) are the player's money. Once a player has at least 100 caps the
+# vending insert lights and the scoop is open: a ball in the scoop is held
+# and the store (vending_store mode) opens on display 1. The store closes
+# when its timer runs out and the ball is kicked back out.
+#
+# The store is closed while VATS or any multiball runs (VATS uses the scoop
+# as a shot, and a held ball would stall a multiball).
+
+mode:
+    start_events: ball_started
+    priority: 110
+
+# The vending insert under the scoop (vend1 + vedn2). Base turns it off at
+# the start of every ball; this mode's higher priority lights it over that.
+light_player:
+    mode_vending_started{current_player.caps_collected>=100}:
+        vend: sandybrown
+    player_caps_collected{value>=100}:
+        vend: sandybrown
+    # spending caps (coming with the items) can drop the player below 100
+    player_caps_collected{value<100}:
+        vend: off
+
+# dev keyboard (gmc.cfg) "g": +100 caps, to get to the store quickly.
+# Nothing posts dev_add_caps on the cabinet.
+variable_player:
+    dev_add_caps:
+        caps_collected: 100
+
+ball_holds:
+    vending_hold:
+        hold_devices: bd_scoop
+        balls_to_hold: 1
+        enable_events:
+            - mode_vending_started{current_player.caps_collected>=100}
+            - player_caps_collected{value>=100 and not mode.vats.active and game.balls_in_play==1}
+            - mode_vats_stopped{current_player.caps_collected>=100 and game.balls_in_play==1}
+            - multiball_vault_multiball_ended{current_player.caps_collected>=100 and not mode.vats.active}
+            - multiball_mutation_multiball_ended{current_player.caps_collected>=100 and not mode.vats.active}
+            - multiball_mutation_vault_multiball_ended{current_player.caps_collected>=100 and not mode.vats.active}
+        disable_events:
+            - player_caps_collected{value<100}
+            - mode_vats_started
+            - multiball_vault_multiball_started
+            - multiball_mutation_multiball_started
+            - multiball_mutation_vault_multiball_started
+            - ball_will_end
+        release_all_events: mode_vending_store_stopped

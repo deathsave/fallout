@@ -524,11 +524,26 @@ player_vars:
     # shown on display 2's status monitor (status_monitor slide)
     caps_collected:
         initial_value: 0
+    # the vending store's selected item (vending_store slide)
+    vending_item_name:
+        initial_value: ""
+        value_type: str
+    vending_item_price:
+        initial_value: ""
+        value_type: str
+    vending_item_position:
+        initial_value: ""
+        value_type: str
+    vending_message:
+        initial_value: ""
+        value_type: str
 
 modes:
     - base
     - vats
     - mutation_jackpot
+    - vending
+    - vending_store
 #    - bonus
     - high_score
     - attract

@@ -1,0 +1,38 @@
+#config_version=6
+##! mode: vending_store
+#
+# The vending machine store, open while the vending mode holds a ball in the
+# scoop. It stays up until the player chooses:
+#   - left / right flipper: previous / next item
+#   - start: buy the selected item (takes its price off caps_collected) and
+#     close the store; with too few caps the store stays open
+#   - both flippers held 2 seconds: close the store with no purchase
+# When it closes the ball is released (vending_hold in modes/vending).
+# Items and prices are in code/vending_store.py.
+
+mode:
+    start_events: ball_hold_vending_hold_held_ball
+    stop_events: vending_store_exit, ball_will_end
+    priority: 300
+    code: vending_store.VendingStore
+
+combo_switches:
+    vending_store_exit_combo:
+        switches_1: s_left_flipper
+        switches_2: s_right_flipper
+        hold_time: 2s
+        events_when_both: vending_store_exit
+
+slide_player:
+    mode_vending_store_started:
+        vending_store: {}
+
+sound_player:
+    mode_vending_store_started:
+        cap_collect:
+            action: play
+            bus: sfx
+    vending_purchased:
+        caps:
+            action: play
+            bus: sfx
