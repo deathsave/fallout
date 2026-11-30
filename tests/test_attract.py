@@ -167,3 +167,57 @@ class TestAttractTips(FalloutMachineTestCase):
         self.advance_time_and_run(60)
         self.assertEqual([], [s for s in self.stacks['display1']
                               if 'tip' in s])
+
+    def showing(self):
+        """The tip (or title card) on top of display 2."""
+        top = self.on_screen[-1]
+        return self.tips[-1] if top in ('attract_tip', 'attract_tip_b') else top
+
+    def flip(self, switch):
+        self.hit_and_release_switch(switch)
+        self.advance_time_and_run(.1)
+
+    def test_right_flipper_advances(self):
+        self.advance_time_and_run(1)
+        self.assertEqual('attract_tips_title', self.showing())
+        self.flip('s_right_flipper')
+        self.assertEqual('RADIATION', self.showing())
+        self.flip('s_right_flipper')
+        self.assertEqual('V.A.T.S.', self.showing())
+
+    def test_left_flipper_goes_back(self):
+        self.advance_time_and_run(14)           # on V.A.T.S.
+        self.assertEqual('V.A.T.S.', self.showing())
+        self.flip('s_left_flipper')
+        self.assertEqual('RADIATION', self.showing())
+        self.flip('s_left_flipper')
+        self.assertEqual('attract_tips_title', self.showing())
+        self.flip('s_left_flipper')             # wraps around to the last tip
+        self.assertEqual('LOOPS', self.showing())
+        self.flip('s_right_flipper')            # and forward to the title
+        self.assertEqual('attract_tips_title', self.showing())
+
+    def test_paging_keeps_one_slide_up(self):
+        for switch in ['s_right_flipper'] * 9 + ['s_left_flipper'] * 9:
+            self.flip(switch)
+            up = [n for n in self.stacks['display2'] if n != 'display2_idle']
+            self.assertEqual(1, len(up), up)
+
+    def test_page_gets_its_full_time(self):
+        self.advance_time_and_run(12)           # RADIATION, 1s from the end
+        self.flip('s_left_flipper')
+        self.assertEqual('attract_tips_title', self.showing())
+        self.advance_time_and_run(4.5)
+        self.assertEqual('attract_tips_title', self.showing())
+        self.advance_time_and_run(.6)
+        self.assertEqual('RADIATION', self.showing())
+
+    def test_flippers_do_nothing_to_tips_in_a_game(self):
+        self.hit_and_release_switch('s_start')
+        self.advance_time_and_run(4)
+        self.assertModeRunning('base')
+        before = (list(self.tips), list(self.stacks['display2']))
+        self.flip('s_right_flipper')
+        self.flip('s_left_flipper')
+        self.assertEqual(before, (self.tips, self.stacks['display2']))
+

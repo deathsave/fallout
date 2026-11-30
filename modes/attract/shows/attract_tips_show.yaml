@@ -1,18 +1,23 @@
 #show_version=6
 ##! show: attract_tips_show
 # The display 2 attract loop: a title card, then each gameplay tip for
-# 8 seconds.
+# 8 seconds. The flippers page through it (attract.yaml): right advances,
+# left steps back.
 #
 # Each tip's title and text are the tip_title and tip_text tokens; edit
 # them here. GMC ignores "play" for a slide already on the stack, so the
-# tips alternate between attract_tip and attract_tip_b (the same slide):
-# each step plays one and removes the one before it. Removes need
-# target: display2 too, or GMC looks for the slide on display 1.
+# tips alternate between attract_tip and attract_tip_b (the same slide).
+# Each step plays one slide and removes the other two, so stepping back
+# leaves the right one up too. Removes need target: display2, or GMC looks
+# for the slide on display 1.
 - duration: 5
   slides:
     attract_tips_title:
       target: display2
-    attract_tip_b:          # left over from the previous loop
+    attract_tip:
+      action: remove
+      target: display2
+    attract_tip_b:
       action: remove
       target: display2
 - duration: 8
@@ -25,6 +30,9 @@
     attract_tips_title:
       action: remove
       target: display2
+    attract_tip_b:
+      action: remove
+      target: display2
 - duration: 8
   slides:
     attract_tip_b:
@@ -32,6 +40,9 @@
       tokens:
         tip_title: "V.A.T.S."
         tip_text: "Knock down all four V-A-T-S drop targets, then hit 4 red crosshairs before time runs out for 200,000."
+    attract_tips_title:
+      action: remove
+      target: display2
     attract_tip:
       action: remove
       target: display2
@@ -42,6 +53,9 @@
       tokens:
         tip_title: "THE VAULT"
         tip_text: "Lock 3 balls in the vault for Vault Multiball. Locked balls stay put from ball to ball."
+    attract_tips_title:
+      action: remove
+      target: display2
     attract_tip_b:
       action: remove
       target: display2
@@ -52,6 +66,9 @@
       tokens:
         tip_title: "STIM PACKS"
         tip_text: "The left spinner fills your med meter. Fill it to earn a stim pack that saves your next drain."
+    attract_tips_title:
+      action: remove
+      target: display2
     attract_tip:
       action: remove
       target: display2
@@ -62,6 +79,9 @@
       tokens:
         tip_title: "BOTTLE CAPS"
         tip_text: "Lit cap inserts pay 5 caps. Stand-up targets relight them. Get 100 caps, then shoot the scoop to shop."
+    attract_tips_title:
+      action: remove
+      target: display2
     attract_tip_b:
       action: remove
       target: display2
@@ -72,6 +92,9 @@
       tokens:
         tip_title: "LOOPS"
         tip_text: "Shoot one side spinner, then the other within 2 seconds. Every loop pays in the end-of-ball bonus."
+    attract_tips_title:
+      action: remove
+      target: display2
     attract_tip:
       action: remove
       target: display2

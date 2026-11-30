@@ -28,7 +28,8 @@ Where Things Live
   display 1.
 - `modes/attract/shows/attract_tips_show.yaml` - the attract loop on
   display 2: a title card (`slides/attract_tips_title.tscn`), then each
-  gameplay tip (`slides/attract_tip.tscn`) for 8 seconds. Each tip's title
+  gameplay tip (`slides/attract_tip.tscn`) for 8 seconds. The right
+  flipper advances a page and the left flipper goes back. Each tip's title
   and text are the `tip_title` and `tip_text` tokens in that show.
   `attract_tip_b.tscn` is an inherited copy of the tip slide, so one tip
   can replace the next in a single step.

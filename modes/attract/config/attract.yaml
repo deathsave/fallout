@@ -14,6 +14,15 @@ show_player:
             priority: 300
             loops: -1
 
+    # the flippers page through the display 2 tips; the tip they land on
+    # gets its full 8 seconds before the loop carries on
+    s_right_flipper_active:
+        attract_tips_show:
+            action: advance
+    s_left_flipper_active:
+        attract_tips_show:
+            action: step_back
+
     mode_attract_stopping:
         attract_light_show:
             action: stop
