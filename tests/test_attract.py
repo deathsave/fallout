@@ -87,14 +87,15 @@ class TestAttractSlides(FalloutMachineTestCase):
     def test_slides_restart_when_show_loops(self):
         show = self.machine.shows['attract_display_show']
         show.play(priority=300, loops=-1)
-        self.advance_time_and_run(34)            # a little over one loop
+        self.advance_time_and_run(50)            # a little over one loop
         first = list(self.on_screen)
-        self.advance_time_and_run(33)
-        expected = ['attract_slide1', 'dspc_animation_slide',
-                    'show_final_scores', 'attract_slide2',
+        self.advance_time_and_run(48)
+        expected = ['attract_slide1', 'fo1_logo_slide', 'fo1_get_ready_slide',
+                    'dspc_animation_slide', 'show_final_scores',
+                    'attract_slide2', 'fo2_logo_slide', 'fo2_get_ready_slide',
                     'show_high_scores', 'attract_slide3']
-        self.assertEqual(expected, first[:6])
-        self.assertEqual(expected * 2, self.on_screen[:12])
+        self.assertEqual(expected, first[:10])
+        self.assertEqual(expected * 2, self.on_screen[:20])
 
 
 class TestAttractTips(FalloutMachineTestCase):

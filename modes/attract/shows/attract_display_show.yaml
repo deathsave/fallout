@@ -7,6 +7,9 @@
 # steps don't take their slides away, so each step removes the slide
 # before it. Without that, nothing changes when the show loops back to
 # attract_slide1 and attract_slide3 stays up forever.
+#
+# The fo1_/fo2_ slides show the Fallout 1 and 2 logos and "Get Ready"
+# loading screens from images/attract/.
     - time: "+.3"
       slides:
         attract_slide1:
@@ -15,9 +18,21 @@
           action: remove
     - time: "+5"
       slides:
-        dspc_animation_slide:
+        fo1_logo_slide:
           action: play
         attract_slide1:
+          action: remove
+    - time: "+4"
+      slides:
+        fo1_get_ready_slide:
+          action: play
+        fo1_logo_slide:
+          action: remove
+    - time: "+4"
+      slides:
+        dspc_animation_slide:
+          action: play
+        fo1_get_ready_slide:
           action: remove
     - time: "+7"
       slides:
@@ -33,9 +48,21 @@
           action: remove
     - time: "+5"
       slides:
-        show_high_scores:
+        fo2_logo_slide:
           action: play
         attract_slide2:
+          action: remove
+    - time: "+4"
+      slides:
+        fo2_get_ready_slide:
+          action: play
+        fo2_logo_slide:
+          action: remove
+    - time: "+4"
+      slides:
+        show_high_scores:
+          action: play
+        fo2_get_ready_slide:
           action: remove
     - time: "+5"
       slides:

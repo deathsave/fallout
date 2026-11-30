@@ -25,7 +25,8 @@ Where Things Live
 - `sounds/`, `default_bus_layout.tres`, `gmc.cfg` - sound and keyboard
   mappings.
 - `modes/attract/shows/attract_display_show.yaml` - the attract loop on
-  display 1.
+  display 1, including the Fallout 1 and 2 logo and "Get Ready" slides
+  (`slides/fo*_slide.tscn`, images in `images/attract/`).
 - `modes/attract/shows/attract_tips_show.yaml` - the attract loop on
   display 2: a title card (`slides/attract_tips_title.tscn`), then each
   gameplay tip (`slides/attract_tip.tscn`) for 8 seconds. The right
