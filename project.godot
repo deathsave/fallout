@@ -14,6 +14,7 @@ config/features=PackedStringArray("4.7", "GL Compatibility")
 [autoload]
 
 MPF="*res://addons/mpf-gmc/mpf_gmc.gd"
+HideCursor="*res://scripts/hide_cursor.gd"
 
 [display]
 
