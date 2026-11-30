@@ -73,25 +73,25 @@ class TestVats(BallHelpers):
     def letter(self, l):
         return self.machine.game.player['vats_letter_' + l]
 
-    def test_vats_inserts_white_up_green_down(self):
+    def test_vats_inserts_white_up_red_down(self):
         self.start_game_and_plunge()
         for l in 'vats':
             self.assertLightColor(l, 'white')
             self.assertEqual('', self.letter(l) or '')
         self.drop('v')
-        self.assertLightColor('v', 'green')
+        self.assertLightColor('v', 'red')
         self.assertEqual('V', self.letter('v'))
         for l in 'ats':
             self.assertLightColor(l, 'white')
         self.drop('a')
         self.drop('t')
-        self.assertLightColor('a', 'green')
-        self.assertLightColor('t', 'green')
+        self.assertLightColor('a', 'red')
+        self.assertLightColor('t', 'red')
         self.assertEqual('T', self.letter('t'))
         self.assertLightColor('s', 'white')
         self.drop('s')                    # VATS starts
         for l in 'vats':
-            self.assertLightColor(l, 'green')
+            self.assertLightColor(l, 'red')
             self.assertEqual(l.upper(), self.letter(l))
         self.advance_time_and_run(31)     # VATS ends: bank resets
         self.assertModeNotRunning('vats')

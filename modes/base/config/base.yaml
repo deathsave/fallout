@@ -78,21 +78,21 @@ light_player:
         vats: white             # V-A-T-S drop targets up
         crosshairs: off
 
-    # each V-A-T-S insert turns green while its drop target is down
+    # each V-A-T-S insert turns red while its drop target is down
     drop_target_v_down:
-        v: green
+        v: red
     drop_target_v_up:
         v: white
     drop_target_a_down:
-        a: green
+        a: red
     drop_target_a_up:
         a: white
     drop_target_t_down:
-        t: green
+        t: red
     drop_target_t_up:
         t: white
     drop_target_s_down:
-        s: green
+        s: red
     drop_target_s_up:
         s: white
 
