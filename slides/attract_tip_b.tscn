@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://slides/attract_tip.tscn" id="1"]
+
+; A second copy of attract_tip, so the display 2 tips show can play one tip
+; and remove the other in the same step (GMC won't replay a slide that is
+; already up). Edit attract_tip.tscn; this one inherits everything from it.
+[node name="attract_tip_b" instance=ExtResource("1")]

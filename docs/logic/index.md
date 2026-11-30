@@ -26,10 +26,12 @@ Where Things Live
   mappings.
 - `modes/attract/shows/attract_display_show.yaml` - the attract loop on
   display 1.
-- `modes/attract/shows/attract_tips_show.yaml` - gameplay tips
-  (`slides/attract_tip.tscn`) on display 2 during attract, 8 seconds each
-  with the V.A.T.S. standby screen between them. Each tip's title and text
-  are the `tip_title` and `tip_text` tokens in that show.
+- `modes/attract/shows/attract_tips_show.yaml` - the attract loop on
+  display 2: a title card (`slides/attract_tips_title.tscn`), then each
+  gameplay tip (`slides/attract_tip.tscn`) for 8 seconds. Each tip's title
+  and text are the `tip_title` and `tip_text` tokens in that show.
+  `attract_tip_b.tscn` is an inherited copy of the tip slide, so one tip
+  can replace the next in a single step.
 
 Flowchart
 ---------

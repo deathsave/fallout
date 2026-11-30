@@ -99,23 +99,41 @@ class TestAttractSlides(FalloutMachineTestCase):
 
 class TestAttractTips(FalloutMachineTestCase):
 
-    """The gameplay tips show on display 2 while attract runs."""
+    """The display 2 attract loop: a title card, then the gameplay tips.
+
+    Models each display's GMC stack (by priority, display2_idle is under
+    the tips show): a slide action without a target goes
+    to display 1, so a remove that forgets target: display2 leaves the
+    slide up on display 2.
+    """
+
+    TIPS = ['RADIATION', 'V.A.T.S.', 'THE VAULT', 'STIM PACKS',
+            'BOTTLE CAPS', 'LOOPS']
 
     def setUp(self):
         super().setUp()
+        self.stacks = {'display1': [], 'display2': []}
+        self.on_screen = []         # (slide, tip title) on display 2
         self.tips = []
-        self.removed = 0
         player = self.machine.show_controller.show_players['slides']
         play = player.play
 
         def record(settings, context, calling_context, priority=0, **kwargs):
-            entry = settings.get('attract_tip')
-            if entry:
-                if entry.get('action', 'play') == 'play':
-                    self.tips.append((entry['tokens']['tip_title'],
-                                      entry.get('target')))
-                elif entry['action'] == 'remove':
-                    self.removed += 1
+            for name, entry in settings.items():
+                stack = self.stacks[entry.get('target') or 'display1']
+                action = entry.get('action', 'play')
+                if action == 'play' and name not in stack:
+                    stack.append(name)
+                    title = (entry.get('tokens') or {}).get('tip_title')
+                    if title:
+                        self.tips.append(title)
+                elif action == 'remove' and name in stack:
+                    stack.remove(name)
+            # the tips show (priority 300) is above display2_idle
+            up = [n for n in self.stacks['display2'] if n != 'display2_idle']
+            top = up[-1] if up else 'display2_idle'
+            if not self.on_screen or self.on_screen[-1] != top:
+                self.on_screen.append(top)
             return play(settings, context, calling_context, priority, **kwargs)
         player.play = record
         # attract (and its tips show) started before the hook; start it over
@@ -124,24 +142,28 @@ class TestAttractTips(FalloutMachineTestCase):
         self.machine.modes['attract'].start()
         self.advance_time_and_run(.01)
 
-    def test_every_tip_shows_once_per_loop_on_display2(self):
-        self.assertModeRunning('attract')       # attract plays the show itself
-        self.advance_time_and_run(59)
-        self.assertEqual([(title, 'display2') for title in (
-            'RADIATION', 'V.A.T.S.', 'THE VAULT', 'STIM PACKS',
-            'BOTTLE CAPS', 'LOOPS')], self.tips)
-        self.advance_time_and_run(2)            # the loop starts over
-        self.assertEqual('RADIATION', self.tips[-1][0])
-        self.assertEqual(7, len(self.tips))
+    def test_title_then_every_tip(self):
+        self.advance_time_and_run(50)
+        self.assertEqual(self.TIPS, self.tips)
+        self.assertEqual(['attract_tips_title', 'attract_tip',
+                          'attract_tip_b', 'attract_tip', 'attract_tip_b',
+                          'attract_tip', 'attract_tip_b'], self.on_screen)
 
-    def test_each_tip_is_removed_before_the_next(self):
-        self.assertModeRunning('attract')
-        self.advance_time_and_run(9)
-        self.assertEqual((1, 1), (len(self.tips), self.removed))
-        self.advance_time_and_run(2)
-        self.assertEqual((2, 1), (len(self.tips), self.removed))
+    def test_loop_starts_over_with_the_title(self):
+        self.advance_time_and_run(54)
+        self.assertEqual('attract_tips_title', self.on_screen[-1])
+        self.assertEqual({'display2_idle', 'attract_tips_title'},
+                         set(self.stacks['display2']))
+        self.advance_time_and_run(5)
+        self.assertEqual(self.TIPS + ['RADIATION'], self.tips)
+
+    def test_one_tip_at_a_time(self):
+        for _ in range(110):
+            self.advance_time_and_run(1)
+            up = [s for s in self.stacks['display2'] if s != 'display2_idle']
+            self.assertEqual(1, len(up), up)
 
     def test_display1_shows_no_tips(self):
-        show = self.machine.shows['attract_display_show']
-        for step in show.show_steps:
-            self.assertNotIn('attract_tip', step.get('slides', {}))
+        self.advance_time_and_run(60)
+        self.assertEqual([], [s for s in self.stacks['display1']
+                              if 'tip' in s])
