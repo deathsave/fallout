@@ -58,7 +58,7 @@ V-A-T-S Drop Targets
 
 Each drop target sets a player variable (`vats_letter_v` etc.) to its letter
 while it's down, so display 2 shows which letters are left. Each insert turns
-red while its target is down. With all four down the
+green while its target is down. With all four down the
 `drop_target_bank_vats_down` event starts [V.A.T.S.](vats.md).
 
 Display 2
