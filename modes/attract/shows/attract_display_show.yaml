@@ -6,101 +6,42 @@
 # GMC ignores "play" for a slide that is already on the stack, and show
 # steps don't take their slides away, so each step removes the slide
 # before it. Without that, nothing changes when the show loops back to
-# attract_slide1 and the last slide stays up forever.
-#
-# Gameplay tips: after each attract slide, the attract_tip slide shows a
-# tip for 5 seconds. Its tokens are the tip's title (tip_title) and text
-# (tip_text); edit them here. The same slide shows every tip, which works
-# because each step removes it again before the next tip plays it.
+# attract_slide1 and attract_slide3 stays up forever.
     - time: "+.3"
       slides:
         attract_slide1:
           action: play
-        attract_tip:          # left over from the previous loop
-          action: remove
-    - time: "+5"
-      slides:
-        attract_tip:
-          action: play
-          tokens:
-            tip_title: "RADIATION"
-            tip_text: "Every 10 right spinner spins adds a rad level. Fill all 10 levels to start Mutation Multiball."
-        attract_slide1:
+        attract_slide3:          # left over from the previous loop
           action: remove
     - time: "+5"
       slides:
         dspc_animation_slide:
           action: play
-        attract_tip:
+        attract_slide1:
           action: remove
     - time: "+7"
       slides:
-        attract_tip:
+        show_final_scores:
           action: play
-          tokens:
-            tip_title: "V.A.T.S."
-            tip_text: "Knock down all four V-A-T-S drop targets, then hit 4 red crosshairs before time runs out for 200,000."
         dspc_animation_slide:
           action: remove
     - time: "+5"
       slides:
-        show_final_scores:
-          action: play
-        attract_tip:
-          action: remove
-    - time: "+5"
-      slides:
-        attract_tip:
-          action: play
-          tokens:
-            tip_title: "THE VAULT"
-            tip_text: "Lock 3 balls in the vault for Vault Multiball. Locked balls stay put from ball to ball."
-        show_final_scores:
-          action: remove
-    - time: "+5"
-      slides:
         attract_slide2:
           action: play
-        attract_tip:
-          action: remove
-    - time: "+5"
-      slides:
-        attract_tip:
-          action: play
-          tokens:
-            tip_title: "STIM PACKS"
-            tip_text: "The left spinner fills your med meter. Fill it to earn a stim pack that saves your next drain."
-        attract_slide2:
+        show_final_scores:
           action: remove
     - time: "+5"
       slides:
         show_high_scores:
           action: play
-        attract_tip:
+        attract_slide2:
           action: remove
     - time: "+5"
       slides:
-        attract_tip:
+        attract_slide3:
           action: play
-          tokens:
-            tip_title: "BOTTLE CAPS"
-            tip_text: "Lit cap inserts pay 5 caps. Stand-up targets relight them. Get 100 caps, then shoot the scoop to shop."
         show_high_scores:
-          action: remove
-    - time: "+5"
-      slides:
-        attract_slide3:
-          action: play
-        attract_tip:
-          action: remove
-    - time: "+5"
-      slides:
-        attract_tip:
-          action: play
-          tokens:
-            tip_title: "LOOPS"
-            tip_text: "Shoot one side spinner, then the other within 2 seconds. Every loop pays in the end-of-ball bonus."
-        attract_slide3:
           action: remove
     - time: "+5"
       lights:

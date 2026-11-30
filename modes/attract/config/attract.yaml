@@ -10,6 +10,9 @@ show_player:
         attract_display_show:
             priority: 300
             loops: -1
+        attract_tips_show:      # gameplay tips on display 2
+            priority: 300
+            loops: -1
 
     mode_attract_stopping:
         attract_light_show:
