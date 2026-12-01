@@ -74,6 +74,8 @@ class TestMutationJackpot(test_mutation_multiball.TestMutationMultiball):
         self.assertGreaterEqual(self.ramp('s_center_ramp'), 1500)
         self.assertEqual(0, self.jackpot())
         self.assertEqual(1, self.machine.game.player.mutation_jackpots_collected)
+        # the JACKPOT! burst shows what was collected
+        self.assertEqual(1500, self.machine.game.player.last_mutation_jackpot)
 
     def test_side_ramps_do_not_collect(self):
         self.start_mutation_multiball()

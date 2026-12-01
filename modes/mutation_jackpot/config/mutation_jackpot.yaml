@@ -39,6 +39,12 @@ widget_player:
     mode_mutation_jackpot_started:
         mutation_jackpot:
             slide: base_slide
+    # JACKPOT! burst over display 1, with the amount just collected
+    mutation_jackpot_collect:
+        mutation_jackpot_collected:
+            slide: base_slide
+            priority: 10
+            expire: 3s
 
 # A center ramp hit collects, then the jackpot resets. Posted in that order,
 # so the score is added before the value goes back to 0. Nothing to collect
@@ -69,6 +75,11 @@ variable_player:
         score:
             int: current_player.mutation_jackpot
         mutation_jackpots_collected: 1
+        # what the JACKPOT! burst shows, since mutation_jackpot goes
+        # straight back to 0
+        last_mutation_jackpot:
+            action: set
+            int: current_player.mutation_jackpot
     mutation_jackpot_reset:
         mutation_jackpot:
             action: set
