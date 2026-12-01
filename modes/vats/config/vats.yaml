@@ -144,6 +144,16 @@ slide_player:
         vats_slide:
             target: display2
 
+widget_player:
+    # Vault Boy checks his watch beside the timer for the last 5 seconds;
+    # a hit restarts the timer, so he goes again
+    timer_vats_timer_tick{ticks==5}:
+        vats_running_out:
+            slide: vats_slide
+    vats_shots_hit:
+        vats_running_out:
+            action: remove
+
 sound_player:
     mode_vats_started:
         voicy_quest_start:
