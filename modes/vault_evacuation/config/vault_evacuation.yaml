@@ -1,0 +1,181 @@
+#config_version=6
+##! mode: vault_evacuation
+#
+# Evacuate the vault - runs for as long as Vault Multiball does.
+# All three ramps start lit (their crosshairs flash yellow). Each lit ramp
+# rescues a dweller: it scores the jackpot (50,000 to start) and goes dark.
+# Rescue all three and the vault lock lights for the SEAL THE VAULT super
+# jackpot: twice the jackpots rescued this round. Sealing the vault relights
+# the ramps with the jackpot 25,000 higher, so the rounds go on until the
+# multiball ends.
+
+mode:
+    start_events: multiball_vault_multiball_started
+    stop_events: multiball_vault_multiball_ended
+    priority: 160
+
+shot_profiles:
+    # a ramp: flashing until its dweller is rescued, then dark
+    evac_ramp:
+        states:
+            - name: lit
+              show: evac_crosshair_flash
+            - name: rescued
+        loop: false
+        show_when_disabled: false
+    # the vault lock while the super is lit
+    evac_super:
+        states:
+            - name: lit
+              show: evac_seal_flash
+        advance_on_hit: false
+        show_when_disabled: false
+
+shots:
+    evac_left_ramp:
+        switch: s_left_ramp
+        profile: evac_ramp
+        show_tokens:
+            crosshair: cross2
+    evac_center_ramp:
+        switch: s_center_ramp
+        profile: evac_ramp
+        show_tokens:
+            crosshair: cross4
+    evac_right_ramp:
+        switch: s_right_ramp
+        profile: evac_ramp
+        show_tokens:
+            crosshair: cross6
+    # the vault kicks back out whatever enters it during the multiball
+    evac_vault:
+        hit_events: balldevice_bd_lock_ball_entered
+        profile: evac_super
+        start_enabled: false
+        enable_events: evac_ramps_rescued_complete
+        disable_events: evac_super_collect
+
+shot_groups:
+    # all three ramps rescued -> evac_ramps_rescued_complete; sealing the
+    # vault lights them all again
+    evac_ramps:
+        shots: evac_left_ramp, evac_center_ramp, evac_right_ramp
+        reset_events: evac_round_reset
+
+# Sealing the vault scores, then starts the next round. Posted in that
+# order, so the super is added before its value goes back to 0.
+event_player:
+    evac_vault_lit_hit: evac_super_collect, evac_round_reset
+
+variable_player:
+    mode_vault_evacuation_started:
+        vault_jackpot:
+            action: set
+            int: 50000
+        vault_super:
+            action: set
+            int: 0
+        dwellers_rescued:
+            action: set
+            int: 0
+        vault_supers:
+            action: set
+            int: 0
+    # a ramp that was still lit (any of the three)
+    evac_ramps_lit_hit:
+        score:
+            int: current_player.vault_jackpot
+        dwellers_rescued: 1
+        vault_super:
+            int: current_player.vault_jackpot * 2
+        # what the RESCUED! burst shows
+        last_vault_jackpot:
+            action: set
+            int: current_player.vault_jackpot
+    evac_super_collect:
+        score:
+            int: current_player.vault_super
+        vault_supers: 1
+        last_vault_super:
+            action: set
+            int: current_player.vault_super
+    evac_round_reset:
+        vault_jackpot: 25000
+        vault_super:
+            action: set
+            int: 0
+        dwellers_rescued:
+            action: set
+            int: 0
+
+shows:
+    evac_crosshair_flash:
+        - duration: 200ms
+          lights:
+              (crosshair): ffff00
+        - duration: 200ms
+          lights:
+              (crosshair): off
+    # vault lock crosshair flashes and the lock lights chase into the vault
+    evac_seal_flash:
+        - duration: 120ms
+          lights:
+              cross3: ffff00
+              vlock1: ffff00
+              vlock2: off
+              vlock3: off
+        - duration: 120ms
+          lights:
+              cross3: off
+              vlock1: off
+              vlock2: ffff00
+              vlock3: off
+        - duration: 120ms
+          lights:
+              cross3: ffff00
+              vlock1: off
+              vlock2: off
+              vlock3: ffff00
+        - duration: 120ms
+          lights:
+              cross3: off
+              vlock1: off
+              vlock2: off
+              vlock3: off
+
+# Display 2: the rescue status, over the status monitor. Display 1: a burst
+# for every rescue and for sealing the vault. The widgets belong to this
+# mode, so they go when the multiball ends.
+widget_player:
+    mode_vault_evacuation_started:
+        vault_evacuation_status:
+            slide: status_monitor
+    evac_ramps_rescued_complete:
+        vault_seal_lit:
+            slide: status_monitor
+    evac_super_collect:
+        vault_seal_lit:
+            action: remove
+        vault_sealed:
+            slide: base_slide
+            priority: 10
+            expire: 3s
+    evac_ramps_lit_hit:
+        vault_rescued:
+            slide: base_slide
+            priority: 10
+            expire: 2s
+
+sound_player:
+    evac_ramps_lit_hit:
+        objective:
+            action: play
+            bus: sfx
+    evac_ramps_rescued_complete:
+        quest_start:
+            action: play
+            bus: sfx
+    evac_super_collect:
+        voicy_objective_completed:
+            action: play
+            bus: sfx

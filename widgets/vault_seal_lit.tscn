@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_widget.gd" id="1"]
+[ext_resource type="FontFile" path="res://fonts/ShareTechMono-Regular.ttf" id="2"]
+[ext_resource type="Script" path="res://scripts/flash_label.gd" id="4"]
+
+[node name="vault_seal_lit" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+script = ExtResource("1")
+
+[node name="Shoot" type="Label" parent="."]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 690.0
+offset_right = 1860.0
+offset_bottom = 790.0
+theme_override_colors/font_color = Color(1, 0.25, 0.2, 1)
+theme_override_fonts/font = ExtResource("2")
+theme_override_font_sizes/font_size = 80
+text = "SHOOT THE VAULT TO SEAL IT"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("4")

@@ -550,11 +550,25 @@ player_vars:
     vending_message:
         initial_value: ""
         value_type: str
+    # Vault Multiball's evacuation (modes/vault_evacuation), shown on display 2
+    vault_jackpot:
+        initial_value: 0
+    vault_super:
+        initial_value: 0
+    dwellers_rescued:
+        initial_value: 0
+    vault_supers:
+        initial_value: 0
+    last_vault_jackpot:
+        initial_value: 0
+    last_vault_super:
+        initial_value: 0
 
 modes:
     - base
     - vats
     - mutation_jackpot
+    - vault_evacuation
     - vending
     - vending_store
     - loops
