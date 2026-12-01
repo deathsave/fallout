@@ -52,7 +52,7 @@ Rads and Mutation Multiball
 
 The **right spinner** is radioactive. Every **10 spins** adds a level to your
 **rad meter**. Fill all **10 levels** and you mutate: **Mutation Multiball**
-starts with 3 balls.
+starts with 2 balls.
 
 During Mutation Multiball every right spinner spin adds **500** to the
 **mutation jackpot**. Shoot the **center ramp** to collect it; the center

@@ -23,7 +23,7 @@ class TestMutationJackpot(test_mutation_multiball.TestMutationMultiball):
     def start_mutation_multiball(self):
         self.start_game_and_plunge()
         self.fill_rad_meter()
-        self.assertMultiballWithThreeBalls()
+        self.assertMultiballWithTwoBalls()
         self.assertModeRunning('mutation_jackpot')
 
     def test_not_running_outside_multiball(self):
@@ -104,7 +104,6 @@ class TestMutationJackpot(test_mutation_multiball.TestMutationMultiball):
     def test_ends_with_multiball(self):
         self.start_mutation_multiball()
         self.advance_time_and_run(15)   # shoot again over
-        self.drain_ball()
         self.drain_ball()
         self.assertEqual(1, self.machine.game.balls_in_play)
         self.assertModeNotRunning('mutation_jackpot')

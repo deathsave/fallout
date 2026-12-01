@@ -522,20 +522,20 @@ multiballs:
         replace_balls_in_play: true
         start_events: multiball_lock_v_lock_full
 
-    # Mutation multiball: 3 balls when the rad meter fills. Served from the
-    # trough; only if the trough is short are balls taken from the vault
+    # Mutation multiball: 2 balls when the rad meter fills. Served from the
+    # trough; only if the trough is empty is the ball taken from the vault
     # (MPF always empties ball_locks first, hence the two variants).
     mutation_multiball:
-        ball_count: 3
+        ball_count: 2
         ball_count_type: total
         shoot_again: 10s
-        start_events: rad_meter_full{device.ball_devices.bd_trough.balls>=2}
+        start_events: rad_meter_full{device.ball_devices.bd_trough.balls>=1}
     mutation_vault_multiball:
-        ball_count: 3
+        ball_count: 2
         ball_count_type: total
         shoot_again: 10s
         ball_locks: bd_lock
-        start_events: rad_meter_full{device.ball_devices.bd_trough.balls<2}
+        start_events: rad_meter_full{device.ball_devices.bd_trough.balls<1}
 
 multiball_locks:
     v_lock:

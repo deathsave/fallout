@@ -7,10 +7,10 @@ Starting It
 A full rad meter posts `rad_meter_full`. Base mode has two multiball devices
 for it, because MPF always empties a multiball's `ball_locks` first:
 
-- `mutation_multiball` - 3 balls from the trough, when the trough has at least
-  2 balls.
-- `mutation_vault_multiball` - 3 balls, taking from the vault (`bd_lock`) when
-  the trough is short.
+- `mutation_multiball` - 2 balls, the extra one from the trough, when the
+  trough has a ball.
+- `mutation_vault_multiball` - 2 balls, taking the extra one from the vault
+  (`bd_lock`) when the trough is empty.
 
 Both have a 10 second shoot again, play `mutation_multiball_show`, and show
 Fallout clips on display 2.

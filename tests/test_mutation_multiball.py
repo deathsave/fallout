@@ -13,12 +13,11 @@ class TestMutationMultiball(BallHelpers):
             self.post_event('logicblock_rad_spin_sequence_complete')
             self.advance_time_and_run(.1)
 
-    def assertMultiballWithThreeBalls(self):
+    def assertMultiballWithTwoBalls(self):
         # ejects wait out their timeouts in the simulator
         self.advance_time_and_run(30)
-        self.assertBallsOnPlayfield(3)
-        self.assertEqual(3, self.machine.game.balls_in_play)
-        self.assertEqual(0, self.machine.ball_devices.bd_trough.balls)
+        self.assertBallsOnPlayfield(2)
+        self.assertEqual(2, self.machine.game.balls_in_play)
 
     def test_ten_spins_fill_one_rad(self):
         self.start_game_and_plunge()
@@ -32,7 +31,8 @@ class TestMutationMultiball(BallHelpers):
         self.start_game_and_plunge()
         self.fill_rad_meter()
         self.assertEqual('rads0', self.rad_meter(), "meter resets")
-        self.assertMultiballWithThreeBalls()
+        self.assertMultiballWithTwoBalls()
+        self.assertEqual(1, self.machine.ball_devices.bd_trough.balls)
         self.assertEqual(0, self.machine.ball_devices.bd_lock.balls)
         self.assertFalse(self.machine.multiball_locks.v_lock.enabled)
 
@@ -40,8 +40,9 @@ class TestMutationMultiball(BallHelpers):
         self.start_game_and_plunge()
         self.lock_ball()            # vault 1, trough 1
         self.fill_rad_meter()
-        self.assertMultiballWithThreeBalls()
-        self.assertEqual(0, self.machine.ball_devices.bd_lock.balls)
+        self.assertMultiballWithTwoBalls()
+        self.assertEqual(0, self.machine.ball_devices.bd_trough.balls)
+        self.assertEqual(1, self.machine.ball_devices.bd_lock.balls)
 
     def test_mutation_multiball_releases_vault_when_trough_empty(self):
         self.start_game_and_plunge()
@@ -49,16 +50,15 @@ class TestMutationMultiball(BallHelpers):
         self.lock_ball()            # vault 2, trough 0
         self.assertEqual(0, self.machine.ball_devices.bd_trough.balls)
         self.fill_rad_meter()
-        self.assertMultiballWithThreeBalls()
-        self.assertEqual(0, self.machine.ball_devices.bd_lock.balls)
-        self.assertEqual(0, self.machine.multiball_locks.v_lock.locked_balls)
+        self.assertMultiballWithTwoBalls()
+        self.assertEqual(0, self.machine.ball_devices.bd_trough.balls)
+        self.assertEqual(1, self.machine.ball_devices.bd_lock.balls)
 
     def test_vault_lock_back_on_after_mutation_multiball(self):
         self.start_game_and_plunge()
         self.fill_rad_meter()
-        self.assertMultiballWithThreeBalls()
+        self.assertMultiballWithTwoBalls()
         self.advance_time_and_run(15)   # shoot again over
-        self.drain_ball()
         self.drain_ball()
         self.assertEqual(1, self.machine.game.balls_in_play)
         self.assertTrue(self.machine.multiball_locks.v_lock.enabled)
