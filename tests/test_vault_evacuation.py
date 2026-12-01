@@ -39,7 +39,7 @@ class TestVaultEvacuation(test_vault_multiball.TestVaultMultiball):
         self.advance_time_and_run(4)
         return self.player().score - before
 
-    def flashes(self, light, color='ffff00'):
+    def flashes(self, light, color='00ff00'):
         seen = set()
         for _ in range(8):
             self.advance_time_and_run(.1)
@@ -79,7 +79,7 @@ class TestVaultEvacuation(test_vault_multiball.TestVaultMultiball):
             self.ramp(switch)
         self.assertEqual(3, self.player().dwellers_rescued)
         self.assertTrue(self.machine.shots['evac_vault'].enabled)
-        self.assertTrue(self.flashes('cross3'))
+        self.assertTrue(self.flashes('cross3', 'ffff00'))
         self.assertEqual(300000, self.player().vault_super)
 
     def test_sealing_the_vault_scores_and_starts_next_round(self):

@@ -2,7 +2,7 @@
 ##! mode: vault_evacuation
 #
 # Evacuate the vault - runs for as long as Vault Multiball does.
-# All three ramps start lit (their crosshairs flash yellow). Each lit ramp
+# All three ramps start lit (their crosshairs flash green). Each lit ramp
 # rescues a dweller: it scores the jackpot (50,000 to start) and goes dark.
 # Rescue all three and the vault lock lights for the SEAL THE VAULT super
 # jackpot: twice the jackpots rescued this round. Sealing the vault relights
@@ -109,10 +109,11 @@ variable_player:
             int: 0
 
 shows:
+    # rescue shots: green
     evac_crosshair_flash:
         - duration: 200ms
           lights:
-              (crosshair): ffff00
+              (crosshair): 00FF00
         - duration: 200ms
           lights:
               (crosshair): off
