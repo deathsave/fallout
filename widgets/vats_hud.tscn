@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_widget.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/vats_hud.gd" id="2"]
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_variable.gd" id="3"]
+
+[node name="vats_hud" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+script = ExtResource("1")
+
+[node name="Hud" type="Control" parent="."]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+script = ExtResource("2")
+
+[node name="TargetVar" type="Label" parent="Hud"]
+layout_mode = 0
+offset_right = 10.0
+offset_bottom = 10.0
+text = ""
+script = ExtResource("3")
+variable_name = "vats_target_name"
+
+[node name="ChanceVar" type="Label" parent="Hud"]
+layout_mode = 0
+offset_right = 10.0
+offset_bottom = 10.0
+text = "95"
+script = ExtResource("3")
+variable_type = 1
+variable_name = "ticks"
+initialize_empty = false
+update_event = "timer_vats_chance_timer_tick"

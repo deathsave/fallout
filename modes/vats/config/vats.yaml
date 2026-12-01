@@ -192,6 +192,10 @@ variable_player:
         vats_last_chance:
             action: set
             int: device.timers.vats_chance_timer.ticks
+        # what the HIT! burst shows
+        vats_last_hit_score:
+            action: set
+            int: device.timers.vats_chance_timer.ticks * 1000
     # each crosshair is a body part
     vats_light_cross1:
         vats_target_name:
@@ -231,6 +235,12 @@ slide_player:
             target: display2
 
 widget_player:
+    # display 1: the targeting HUD for as long as VATS runs (the widget
+    # belongs to this mode, so it goes when VATS ends)
+    mode_vats_started:
+        vats_hud:
+            slide: base_slide
+            priority: 5
     # Vault Boy checks his watch beside the timer for the last 5 seconds;
     # a hit restarts the timer, so he goes again
     timer_vats_timer_tick{ticks==5}:
@@ -239,6 +249,11 @@ widget_player:
     vats_shots_hit:
         vats_running_out:
             action: remove
+        # display 1: HIT! with the points just scored
+        vats_hit:
+            slide: base_slide
+            priority: 10
+            expire: 2s
 
 sound_player:
     mode_vats_started:

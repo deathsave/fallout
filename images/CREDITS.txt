@@ -1,0 +1,9 @@
+Image credits
+
+banana.png
+  Cut out, flipped, rotated and resized from "Banana-Single.jpg" by
+  Evan-Amos, Wikimedia Commons:
+  https://commons.wikimedia.org/wiki/File:Banana-Single.jpg
+  Licensed CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/).
+  This modified version is shared under the same license.
+  Used as the VATS weapon on display 1 (scripts/vats_hud.gd).

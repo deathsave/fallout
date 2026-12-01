@@ -579,6 +579,8 @@ player_vars:
         value_type: str
     vats_last_chance:
         initial_value: 0
+    vats_last_hit_score:
+        initial_value: 0
 
 modes:
     - base

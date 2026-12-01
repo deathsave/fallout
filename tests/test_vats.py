@@ -331,3 +331,12 @@ class TestVats(BallHelpers):
         self.advance_time_and_run(.2)
         self.lit_one()
 
+    def test_hit_burst_shows_the_points(self):
+        self.start_vats()
+        before = self.score()
+        self.hit_lit()
+        self.assertEqual(self.score() - before,
+                         self.machine.game.player.vats_last_hit_score)
+        self.assertEqual(self.machine.game.player.vats_last_chance * 1000,
+                         self.machine.game.player.vats_last_hit_score)
+

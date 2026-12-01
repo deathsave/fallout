@@ -59,6 +59,12 @@ widget_player:
             slide: base_slide
             priority: 10
             expire: 4.5s
+    # VATS complete: here in base, since VATS itself stops on this event
+    vats_shots_hit_complete:
+        vats_complete:
+            slide: base_slide
+            priority: 10
+            expire: 3s
 
 light_player:
     ball_save_ball_start_ball_save_timer_start:
