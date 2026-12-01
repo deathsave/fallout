@@ -39,11 +39,13 @@ class TestVaultMultiball(BallHelpers):
             self.assertBallsOnPlayfield(1)
             self.assertEqual(1, self.machine.game.balls_in_play)
 
-        self.lock_ball()
-        # ejects wait out the 10s eject timeout because nothing hits a
-        # playfield switch in the simulator
-        self.advance_time_and_run(30)
+        # the vault releases all 3 balls quickly, even with nothing hitting
+        # a playfield switch to confirm each eject (1s eject timeout)
+        self.machine.default_platform.add_ball_to_device(
+            self.machine.ball_devices.bd_lock)
+        self.advance_time_and_run(4)
         self.assertEqual(0, self.machine.ball_devices.bd_lock.balls)
+        self.advance_time_and_run(30)
         self.assertBallsOnPlayfield(3)
         self.assertEqual(3, self.machine.game.balls_in_play)
 

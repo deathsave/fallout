@@ -425,7 +425,11 @@ ball_devices:
     bd_lock:
         ball_switches: s_lock1, s_lock2, s_lock3
         eject_coil: c_lock
-        # vault_multiball (modes/base) ejects the locked balls itself
+        # vault_multiball (modes/base) ejects the locked balls itself.
+        # The vault kicks one ball at a time and waits for each eject to be
+        # confirmed before the next; with MPF's 10s default the 3rd ball
+        # sat in the vault until something hit a playfield switch.
+        eject_timeouts: 1s
 
 drop_targets:
     v:
