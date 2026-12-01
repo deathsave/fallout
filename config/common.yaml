@@ -563,6 +563,16 @@ player_vars:
         initial_value: 0
     last_vault_super:
         initial_value: 0
+    # Mutation Multiball's levels (modes/mutation_jackpot)
+    mutation_level:
+        initial_value: 0
+    mutation_level_name:
+        initial_value: ""
+        value_type: str
+    mutation_spin_value:
+        initial_value: 500
+    mutation_super:
+        initial_value: 0
 
 modes:
     - base

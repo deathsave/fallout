@@ -2,36 +2,59 @@
 ##! mode: mutation_jackpot
 #
 # Mutation jackpot - runs for as long as mutation multiball does. Every spin of the
-# right (rad) spinner adds 500 to the jackpot; only the center ramp collects
+# right (rad) spinner adds to the jackpot; any of the three ramps collects
 # it, and then it starts again from 0 and has to be built back up with the
-# right spinner before the center ramp pays again. The center ramp crosshair
-# flashes red while there's a jackpot to collect.
+# right spinner before a ramp pays again.
+#
+# Crosshairs show what to shoot: the right spinner's flashes cyan the whole
+# time (build), the three ramps' flash orange while there's a jackpot to
+# collect, and the scoop's flashes magenta while the super is lit.
+#
+# Mutation levels: every collect mutates the player a level further, and
+# each level makes a spin worth more:
+#   MUTATED 500 -> GLOWING 1,000 -> FERAL 1,500 -> BEHEMOTH 2,500
+# Collecting at BEHEMOTH also lights the scoop for 10 seconds for a SUPER
+# JACKPOT of three times the jackpot just collected.
 
 mode:
     start_events: multiball_mutation_multiball_started, multiball_mutation_vault_multiball_started
     stop_events: multiball_mutation_multiball_ended, multiball_mutation_vault_multiball_ended
     priority: 150
 
-# The center ramp crosshair flashes red only while there's a jackpot to
-# collect: it starts on the first spin that builds it from 0 and stops when
-# it's collected (back to 0). The show belongs to this mode, so it also stops
-# when the multiball ends.
-show_player:
-    player_mutation_jackpot{value>0 and prev_value==0}:
-        jackpot_crosshair_flash:
-            loops: -1
-    player_mutation_jackpot{value==0}:
-        jackpot_crosshair_flash:
-            action: stop
+# The ramp crosshairs flash only while there's a jackpot to collect: they
+# start on the first spin that builds it from 0 and stop when it's collected
+# (back to 0). The shows belong to this mode, so they also stop when the
+# multiball ends.
 
 shows:
+    # scoop crosshair while the super jackpot is lit
+    mutation_super_flash:
+        - duration: 120ms
+          lights:
+              cross5: FF00FF    # scoop, magenta
+        - duration: 120ms
+          lights:
+              cross5: off
+    # the three ramps, orange
     jackpot_crosshair_flash:
         - duration: 250ms
           lights:
-              cross4: red       # center ramp
+              cross2: FF6600
+              cross4: FF6600
+              cross6: FF6600
         - duration: 250ms
           lights:
+              cross2: off
               cross4: off
+              cross6: off
+    # the right spinner, cyan: always the way to build the jackpot
+    mutation_build_flash:
+        - duration: 300ms
+          lights:
+              cross7: 00D5FF
+        - duration: 300ms
+          lights:
+              cross7: off
 
 # The live jackpot on display 1 too (monitor 2's slide has its own). The
 # widget belongs to this mode, so it goes when the multiball ends.
@@ -39,22 +62,100 @@ widget_player:
     mode_mutation_jackpot_started:
         mutation_jackpot:
             slide: base_slide
+        mutation_level:
+            slide: mutation_multiball_clips
     # JACKPOT! burst over display 1, with the amount just collected
     mutation_jackpot_collect:
         mutation_jackpot_collected:
             slide: base_slide
             priority: 10
             expire: 3s
+    # the new level, once the JACKPOT! burst has gone
+    mutation_level_shown:
+        mutation_level_up:
+            slide: base_slide
+            priority: 10
+            expire: 2.5s
+    mutation_super_collect:
+        mutation_super_collected:
+            slide: base_slide
+            priority: 11
+            expire: 3s
+        mutation_super_lit:
+            action: remove
+    # display 2: the scoop is lit
+    mutation_super_lit:
+        mutation_super_lit:
+            slide: mutation_multiball_clips
+    timer_mutation_super_timer_complete:
+        mutation_super_lit:
+            action: remove
 
-# A center ramp hit collects, then the jackpot resets. Posted in that order,
+# A hit on any ramp collects, then the jackpot resets. Posted in that order,
 # so the score is added before the value goes back to 0. Nothing to collect
 # (0) until the right spinner builds it again.
 event_player:
+    left_ramp_hit{current_player.mutation_jackpot>0}: mutation_jackpot_collect, mutation_jackpot_reset
     center_ramp_hit{current_player.mutation_jackpot>0}: mutation_jackpot_collect, mutation_jackpot_reset
+    right_ramp_hit{current_player.mutation_jackpot>0}: mutation_jackpot_collect, mutation_jackpot_reset
+    # a collect at BEHEMOTH lights the super; below it, mutates a level
+    mutation_jackpot_collect{current_player.mutation_level>=3}: mutation_super_lit
+    # the next level is picked here, once, from the level before the collect
+    mutation_jackpot_collect{current_player.mutation_level==0}: mutation_level_glowing, mutation_level_shown|3s
+    mutation_jackpot_collect{current_player.mutation_level==1}: mutation_level_feral, mutation_level_shown|3s
+    mutation_jackpot_collect{current_player.mutation_level==2}: mutation_level_behemoth, mutation_level_shown|3s
+    mutation_super_hit: mutation_super_collect
+
+shots:
+    mutation_super:
+        switch: s_scoop
+        start_enabled: false
+        enable_events: mutation_super_lit
+        disable_events: mutation_super_collect, timer_mutation_super_timer_complete
+
+timers:
+    # how long the super stays lit
+    mutation_super_timer:
+        start_value: 10
+        end_value: 0
+        direction: down
+        control_events:
+            - event: mutation_super_lit
+              action: restart
+            - event: mutation_super_collect
+              action: stop
+
+show_player:
+    mode_mutation_jackpot_started:
+        mutation_build_flash:
+            loops: -1
+    player_mutation_jackpot{value>0 and prev_value==0}:
+        jackpot_crosshair_flash:
+            loops: -1
+    player_mutation_jackpot{value==0}:
+        jackpot_crosshair_flash:
+            action: stop
+    mutation_super_lit:
+        mutation_super_flash:
+            loops: -1
+    mutation_super_collect:
+        mutation_super_flash:
+            action: stop
+    timer_mutation_super_timer_complete:
+        mutation_super_flash:
+            action: stop
 
 # Fallout game stings: quest start when the jackpot lights, objective
 # completed when it is collected
 sound_player:
+    mutation_super_lit:
+        quest_start:
+            action: play
+            bus: sfx
+    mutation_super_collect:
+        voicy_objective_completed:
+            action: play
+            bus: sfx
     mode_mutation_jackpot_started:
         quest_start:
             action: play
@@ -69,8 +170,56 @@ variable_player:
         mutation_jackpot:
             action: set
             int: 0
+        mutation_level:
+            action: set
+            int: 0
+        mutation_level_name:
+            action: set
+            string: MUTATED
+        mutation_spin_value:
+            action: set
+            int: 500
     s_rspinner_active:
-        mutation_jackpot: 500
+        mutation_jackpot:
+            int: current_player.mutation_spin_value
+    mutation_level_glowing:
+        mutation_level:
+            action: set
+            int: 1
+        mutation_level_name:
+            action: set
+            string: GLOWING
+        mutation_spin_value:
+            action: set
+            int: 1000
+    mutation_level_feral:
+        mutation_level:
+            action: set
+            int: 2
+        mutation_level_name:
+            action: set
+            string: FERAL
+        mutation_spin_value:
+            action: set
+            int: 1500
+    mutation_level_behemoth:
+        mutation_level:
+            action: set
+            int: 3
+        mutation_level_name:
+            action: set
+            string: BEHEMOTH
+        mutation_spin_value:
+            action: set
+            int: 2500
+    mutation_super_lit:
+        mutation_super:
+            action: set
+            int: current_player.last_mutation_jackpot * 3
+    mutation_super_collect:
+        score:
+            int: current_player.mutation_super
+        mutation_supers_collected: 1
     mutation_jackpot_collect:
         score:
             int: current_player.mutation_jackpot
