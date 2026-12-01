@@ -52,6 +52,14 @@ slide_player:
             action: remove
             target: display2
 
+widget_player:
+    # vault door rolls open over display 1 as the locked balls are released
+    multiball_vault_multiball_started:
+        vault_multiball_started:
+            slide: base_slide
+            priority: 10
+            expire: 4.5s
+
 light_player:
     ball_save_ball_start_ball_save_timer_start:
         shoot_again: lime
