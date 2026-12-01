@@ -45,7 +45,7 @@ class TestVats(BallHelpers):
 
     def lit(self):
         """Crosshair numbers whose insert is red."""
-        red = RGBColor('red')
+        red = RGBColor('FFAA00')      # the target is amber
         return [n for n in range(1, 8)
                 if self.machine.lights['cross{}'.format(n)].get_color() == red]
 
@@ -151,7 +151,10 @@ class TestVats(BallHelpers):
         self.advance_time_and_run(20)
         before = self.score()
         first = self.hit_lit()
-        self.assertEqual(before + 10000, self.score())
+        # 20 seconds in, the hit chance has dropped from 95% to about 45%
+        chance = self.machine.game.player.vats_last_chance
+        self.assertTrue(40 <= chance <= 50, chance)
+        self.assertEqual(before + chance * 1000, self.score())
         self.assertEqual(1, self.vats_hits())
         self.assertEqual(30, self.machine.timers.vats_timer.ticks)
         self.assertNotEqual(first, self.lit_one())
@@ -163,13 +166,16 @@ class TestVats(BallHelpers):
         self.start_game_and_plunge()
         self.drop_all()
         before = self.score()
+        paid = 0
         for _ in range(3):
             self.hit_lit()
+            paid += self.machine.game.player.vats_last_chance * 1000
             self.advance_time_and_run(25)  # each hit beats its own timer
         self.assertModeRunning('vats')
         self.hit_lit()
+        paid += self.machine.game.player.vats_last_chance * 1000
         self.assertEqual(4, self.vats_hits())
-        self.assertEqual(before + 4 * 10000 + 200000, self.score())
+        self.assertEqual(before + paid + 200000, self.score())
         self.assertModeNotRunning('vats')
         self.assertEqual([], self.lit())
         # drop targets reset for the next VATS
@@ -239,3 +245,89 @@ class TestVats(BallHelpers):
         self.assertModeNotRunning('vats')
         self.assertTrue(stim.enabled)
         self.assertLightColor('stim_left', 'red')
+
+    # --- target chase ------------------------------------------------------
+
+    def start_vats(self):
+        self.start_game_and_plunge()
+        self.drop_all()
+        self.assertModeRunning('vats')
+
+    def test_target_hops_to_the_next_shot(self):
+        self.start_vats()
+        self.light_only(3)
+        self.post_event('vats_new_target')      # fresh hop clock
+        self.advance_time_and_run(3.5)
+        self.assertEqual([3], self.lit())
+        self.advance_time_and_run(1)
+        self.assertEqual([4], self.lit())
+        self.advance_time_and_run(4)
+        self.assertEqual([5], self.lit())
+
+    def test_target_wraps_round_from_the_right_spinner(self):
+        self.start_vats()
+        self.light_only(7)
+        self.post_event('vats_new_target')
+        self.advance_time_and_run(4.5)
+        self.assertEqual([1], self.lit())
+
+    def target(self):
+        return [s.name for s in self.machine.shots
+                if s.name.startswith('vats_') and s.enabled]
+
+    def hop_time(self):
+        """Seconds until the target moves to another shot."""
+        start = self.target()
+        for tenth in range(1, 60):
+            self.advance_time_and_run(.1)
+            if self.target() != start:
+                self.advance_time_and_run(.05)    # let the lights catch up
+                return tenth / 10.0
+        self.fail("target never hopped")
+
+    def test_hops_speed_up_with_each_hit(self):
+        self.start_vats()
+        self.post_event('vats_new_target')      # measure a whole first hop
+        times = [self.hop_time()]
+        for _ in range(3):
+            self.hit_lit()
+            times.append(self.hop_time())
+        for got, want in zip(times, (4.0, 3.2, 2.3, 1.5)):
+            self.assertAlmostEqual(want, got, delta=0.35)
+
+    def test_hit_chance_starts_at_95_and_falls(self):
+        self.start_vats()
+        self.hit_lit()          # straight away: nearly the full 95%
+        self.assertGreaterEqual(self.machine.game.player.vats_last_chance, 90)
+        # the next target, hit with the clock nearly out: about 25%
+        self.advance_time_and_run(28)
+        self.hit_lit()
+        chance = self.machine.game.player.vats_last_chance
+        self.assertTrue(20 <= chance <= 30, chance)
+
+    def test_unlit_shots_still_do_nothing_while_it_moves(self):
+        self.start_vats()
+        self.light_only(2)
+        self.post_event('vats_new_target')
+        self.make_shot(self.SHOTS[6])
+        self.assertEqual(0, self.vats_hits())
+
+    def test_each_crosshair_is_a_body_part(self):
+        self.start_vats()
+        parts = {1: 'LEFT LEG', 2: 'LEFT ARM', 3: 'TORSO', 4: 'HEAD',
+                 5: 'WEAPON', 6: 'RIGHT ARM', 7: 'RIGHT LEG'}
+        for n, part in parts.items():
+            self.light_only(n)
+            self.assertEqual(part, self.machine.game.player.vats_target_name)
+
+    def test_next_vats_starts_with_one_target(self):
+        # the target lit when VATS timed out mustn't carry over
+        self.start_vats()
+        self.advance_time_and_run(31)
+        self.assertModeNotRunning('vats')
+        self.advance_time_and_run(1)
+        self.drop_all()
+        self.assertModeRunning('vats')
+        self.advance_time_and_run(.2)
+        self.lit_one()
+

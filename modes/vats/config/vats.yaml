@@ -1,11 +1,19 @@
 #config_version=6
 ##! mode: vats
 #
-# V.A.T.S. - knock down all four V-A-T-S drop targets to start a crosshair
-# hunt. One of the seven crosshair shots is lit at random, with 30 seconds
-# to hit it. A hit scores, resets the timer to 30 and lights a different
-# crosshair. Four hits complete VATS for 200,000; letting the timer run out
-# ends it. The drop targets reset when it ends either way.
+# V.A.T.S. - knock down all four V-A-T-S drop targets to start a target
+# chase. One of the seven crosshairs lights amber at random and then keeps
+# moving: every few seconds it hops to the next shot along (left to right,
+# round again), so you have to hit it where it is now. Each hit speeds the
+# hops up: 4s, then 3.2s, 2.3s and 1.5s per hop.
+#
+# Hit chance: a fresh target starts at 95% and drops to 20% over 30
+# seconds; a hit scores that % of 100,000, so a quick hit pays more. Each
+# crosshair is a body part (display 2 shows it with the chance).
+#
+# A hit also restarts the 30 second clock and lights a new random target.
+# Four hits complete VATS for 200,000; letting the clock run out ends it.
+# The drop targets reset when it ends either way.
 # Every drain is saved while VATS runs.
 
 mode:
@@ -26,6 +34,32 @@ light_player:
         shoot_again: lime
 
 timers:
+    # how often the target hops to the next shot: 10 ticks, the tick
+    # shortening with every hit (0.4s -> 0.15s a tick)
+    vats_hop_timer:
+        start_value: 10
+        end_value: 0
+        direction: down
+        tick_interval: 400ms
+        start_running: true
+        restart_on_complete: true
+        control_events:
+            - event: vats_new_target
+              action: set_tick_interval
+              value: 0.4 - current_player.vats_hits * 0.0833
+            - event: vats_new_target
+              action: restart
+    # the hit chance, in %: 95 down to 20 over 30 seconds per target
+    vats_chance_timer:
+        start_value: 95
+        end_value: 20
+        direction: down
+        tick_interval: 400ms
+        start_running: true
+        bcp: true
+        control_events:
+            - event: vats_new_target
+              action: restart
     vats_timer:
         start_value: 30
         end_value: 0
@@ -50,6 +84,7 @@ shots:
     vats_left_spinner:
         switch: s_lspinner
         profile: vats_target
+        persist_enable: false    # each VATS starts with no target lit
         start_enabled: false
         enable_events: vats_light_cross1
         show_tokens:
@@ -57,6 +92,7 @@ shots:
     vats_left_ramp:
         switch: s_left_ramp
         profile: vats_target
+        persist_enable: false    # each VATS starts with no target lit
         start_enabled: false
         enable_events: vats_light_cross2
         show_tokens:
@@ -64,6 +100,7 @@ shots:
     vats_vault_lock:
         hit_events: balldevice_bd_lock_ball_entered
         profile: vats_target
+        persist_enable: false    # each VATS starts with no target lit
         start_enabled: false
         enable_events: vats_light_cross3
         show_tokens:
@@ -71,6 +108,7 @@ shots:
     vats_center:
         switch: s_center_ramp     # the center spinner doesn't count
         profile: vats_target
+        persist_enable: false    # each VATS starts with no target lit
         start_enabled: false
         enable_events: vats_light_cross4
         show_tokens:
@@ -78,6 +116,7 @@ shots:
     vats_scoop:
         switch: s_scoop
         profile: vats_target
+        persist_enable: false    # each VATS starts with no target lit
         start_enabled: false
         enable_events: vats_light_cross5
         show_tokens:
@@ -85,6 +124,7 @@ shots:
     vats_right_ramp:
         switch: s_right_ramp
         profile: vats_target
+        persist_enable: false    # each VATS starts with no target lit
         start_enabled: false
         enable_events: vats_light_cross6
         show_tokens:
@@ -92,6 +132,7 @@ shots:
     vats_right_spinner:
         switch: s_rspinner
         profile: vats_target
+        persist_enable: false    # each VATS starts with no target lit
         start_enabled: false
         enable_events: vats_light_cross7
         show_tokens:
@@ -101,12 +142,23 @@ shot_groups:
     vats_shots:
         shots: vats_left_spinner, vats_left_ramp, vats_vault_lock, vats_center,
             vats_scoop, vats_right_ramp, vats_right_spinner
-        disable_events: vats_shots_hit  # the hit crosshair goes out
+        disable_events: vats_shots_hit, vats_hop  # the crosshair goes out
 
 # Lights the first crosshair, then a different one after every hit
+# (vats_new_target follows it, once the hit has been counted, to reset the
+# chance and speed up the hops).
 event_player:
     mode_vats_started: vats_pick_crosshair
-    vats_shots_hit: vats_pick_crosshair
+    vats_shots_hit: vats_pick_crosshair, vats_new_target
+    # the target hops to the next shot along; which one is lit is read here,
+    # before vats_hop puts it out
+    timer_vats_hop_timer_complete{device.shots.vats_left_spinner.enabled}: vats_hop, vats_light_cross2
+    timer_vats_hop_timer_complete{device.shots.vats_left_ramp.enabled}: vats_hop, vats_light_cross3
+    timer_vats_hop_timer_complete{device.shots.vats_vault_lock.enabled}: vats_hop, vats_light_cross4
+    timer_vats_hop_timer_complete{device.shots.vats_center.enabled}: vats_hop, vats_light_cross5
+    timer_vats_hop_timer_complete{device.shots.vats_scoop.enabled}: vats_hop, vats_light_cross6
+    timer_vats_hop_timer_complete{device.shots.vats_right_ramp.enabled}: vats_hop, vats_light_cross7
+    timer_vats_hop_timer_complete{device.shots.vats_right_spinner.enabled}: vats_hop, vats_light_cross1
 
 random_event_player:
     vats_pick_crosshair:
@@ -132,9 +184,43 @@ variable_player:
         vats_hits:
             action: set
             int: 0
+    # the hit chance (%) of 100,000
     vats_shots_hit:
-        score: 10000
+        score:
+            int: device.timers.vats_chance_timer.ticks * 1000
         vats_hits: 1
+        vats_last_chance:
+            action: set
+            int: device.timers.vats_chance_timer.ticks
+    # each crosshair is a body part
+    vats_light_cross1:
+        vats_target_name:
+            action: set
+            string: LEFT LEG
+    vats_light_cross2:
+        vats_target_name:
+            action: set
+            string: LEFT ARM
+    vats_light_cross3:
+        vats_target_name:
+            action: set
+            string: TORSO
+    vats_light_cross4:
+        vats_target_name:
+            action: set
+            string: HEAD
+    vats_light_cross5:
+        vats_target_name:
+            action: set
+            string: WEAPON
+    vats_light_cross6:
+        vats_target_name:
+            action: set
+            string: RIGHT ARM
+    vats_light_cross7:
+        vats_target_name:
+            action: set
+            string: RIGHT LEG
     vats_shots_hit_complete:
         score: 200000
 
@@ -176,9 +262,10 @@ show_player:
             loops: 0
 
 shows:
+    # the target: amber, so it stands out from the other modes' colours
     vats_crosshair:
         - lights:
-              (crosshair): red
+              (crosshair): FFAA00
     # Pip-Boy green sweep across the power armor helmet while VATS runs
     vats_helmet_show:
         - duration: 100ms

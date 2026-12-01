@@ -573,6 +573,12 @@ player_vars:
         initial_value: 500
     mutation_super:
         initial_value: 0
+    # VATS target chase (modes/vats), shown on display 2
+    vats_target_name:
+        initial_value: ""
+        value_type: str
+    vats_last_chance:
+        initial_value: 0
 
 modes:
     - base
