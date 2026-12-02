@@ -1,4 +1,13 @@
 #!/bin/bash
 
 # MPF 0.80 + Godot MC. Expects `godot` (Godot 4) on PATH, or set GODOT_BIN.
-mpf both -v -c production_linux -G "${GODOT_BIN:-godot}"
+GODOT="${GODOT_BIN:-godot}"
+
+# Import new or changed images first. Godot's converted copies live in .godot/
+# (not in git), so after a `git pull` with new images the game can't load them
+# until they're imported - and a script that preloads one fails outright.
+# Only new or changed files are converted, so this is quick.
+cd "$(dirname "$0")/.." || exit 1
+"$GODOT" --headless --path . --import > /tmp/fallout_godot_import.log 2>&1
+
+mpf both -v -c production_linux -G "$GODOT"
