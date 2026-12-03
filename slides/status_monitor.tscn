@@ -91,6 +91,23 @@ script = ExtResource("3")
 variable_name = "loops"
 initialize_empty = false
 
+[node name="VatsDrops" type="Label" parent="."]
+layout_mode = 0
+offset_left = 420.0
+offset_top = 700.0
+offset_right = 1500.0
+offset_bottom = 800.0
+theme_override_colors/font_color = Color(0, 0.6, 0, 1)
+theme_override_fonts/font = ExtResource("2")
+theme_override_font_sizes/font_size = 60
+text = "VATS DROPS 0 / 2"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("3")
+variable_name = "vats_drops"
+template_string = "VATS DROPS %s / 2"
+initialize_empty = false
+
 [node name="DimV" type="Label" parent="."]
 layout_mode = 0
 offset_left = 420.0

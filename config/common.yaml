@@ -586,6 +586,9 @@ player_vars:
         initial_value: 0
     vats_last_hit_score:
         initial_value: 0
+    # full drops of the V-A-T-S bank toward starting VATS (0-1 of 2)
+    vats_drops:
+        initial_value: 0
     # skill shot (modes/skill_shot)
     skill_target_name:
         initial_value: ""

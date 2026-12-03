@@ -147,10 +147,18 @@ shot_groups:
 
 # Lights the first crosshair, then a different one after every hit
 # (vats_new_target follows it, once the hit has been counted, to reset the
-# chance and speed up the hops).
+# chance and speed up the hops). The new one is picked from the six shots
+# other than the one just hit: the target hops, so the last random pick
+# isn't necessarily where it was hit.
 event_player:
     mode_vats_started: vats_pick_crosshair
-    vats_shots_hit: vats_pick_crosshair, vats_new_target
+    vats_shots_hit{shot=="vats_left_spinner"}: vats_pick_not_cross1, vats_new_target
+    vats_shots_hit{shot=="vats_left_ramp"}: vats_pick_not_cross2, vats_new_target
+    vats_shots_hit{shot=="vats_vault_lock"}: vats_pick_not_cross3, vats_new_target
+    vats_shots_hit{shot=="vats_center"}: vats_pick_not_cross4, vats_new_target
+    vats_shots_hit{shot=="vats_scoop"}: vats_pick_not_cross5, vats_new_target
+    vats_shots_hit{shot=="vats_right_ramp"}: vats_pick_not_cross6, vats_new_target
+    vats_shots_hit{shot=="vats_right_spinner"}: vats_pick_not_cross7, vats_new_target
     # the target hops to the next shot along; which one is lit is read here,
     # before vats_hop puts it out
     timer_vats_hop_timer_complete{device.shots.vats_left_spinner.enabled}: vats_hop, vats_light_cross2
@@ -171,7 +179,69 @@ random_event_player:
             - vats_light_cross5
             - vats_light_cross6
             - vats_light_cross7
-        force_different: true   # never the same crosshair twice in a row
+        force_all: false
+    vats_pick_not_cross1:
+        events:
+            - vats_light_cross2
+            - vats_light_cross3
+            - vats_light_cross4
+            - vats_light_cross5
+            - vats_light_cross6
+            - vats_light_cross7
+        force_all: false
+    vats_pick_not_cross2:
+        events:
+            - vats_light_cross1
+            - vats_light_cross3
+            - vats_light_cross4
+            - vats_light_cross5
+            - vats_light_cross6
+            - vats_light_cross7
+        force_all: false
+    vats_pick_not_cross3:
+        events:
+            - vats_light_cross1
+            - vats_light_cross2
+            - vats_light_cross4
+            - vats_light_cross5
+            - vats_light_cross6
+            - vats_light_cross7
+        force_all: false
+    vats_pick_not_cross4:
+        events:
+            - vats_light_cross1
+            - vats_light_cross2
+            - vats_light_cross3
+            - vats_light_cross5
+            - vats_light_cross6
+            - vats_light_cross7
+        force_all: false
+    vats_pick_not_cross5:
+        events:
+            - vats_light_cross1
+            - vats_light_cross2
+            - vats_light_cross3
+            - vats_light_cross4
+            - vats_light_cross6
+            - vats_light_cross7
+        force_all: false
+    vats_pick_not_cross6:
+        events:
+            - vats_light_cross1
+            - vats_light_cross2
+            - vats_light_cross3
+            - vats_light_cross4
+            - vats_light_cross5
+            - vats_light_cross7
+        force_all: false
+    vats_pick_not_cross7:
+        events:
+            - vats_light_cross1
+            - vats_light_cross2
+            - vats_light_cross3
+            - vats_light_cross4
+            - vats_light_cross5
+            - vats_light_cross6
         force_all: false
 
 counters:

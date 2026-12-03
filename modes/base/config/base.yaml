@@ -183,6 +183,16 @@ variable_player:
         score: 50000
         caps_collected: 5
         skill_shots_made: 1
+    # bank drops toward VATS, shown on display 2 (status_monitor). The hit
+    # posts first, so the second drop shows 2 and then drops back to 0
+    logicblock_vats_bank_counter_hit:
+        vats_drops:
+            action: set
+            int: count
+    logicblock_vats_bank_counter_complete:
+        vats_drops:
+            action: set
+            int: 0
     # V-A-T-S letters shown on display 2 (status_monitor) as targets drop
     drop_target_v_down:
         vats_letter_v:
@@ -763,6 +773,23 @@ sequences:
             - med_spin_hit
             - med_spin_hit
 shows:
+    # second pass toward VATS: a V-A-T-S insert blinks white while its
+    # target is up (show_tokens light: v/a/t/s)
+    vats_ready_blink:
+        - duration: 300ms
+          lights:
+              (light): white
+        - duration: 300ms
+          lights:
+              (light): off
+    # first full drop of the bank counted: all four inserts flash fast
+    vats_drop_flash:
+        - duration: 80ms
+          lights:
+              vats: white
+        - duration: 80ms
+          lights:
+              vats: off
     cap_lit:
         - lights:
               (light): white
@@ -1082,6 +1109,82 @@ event_player:
     cap_relight{device.shots.cap_left.enabled and device.shots.cap_center.enabled and device.shots.cap_right.enabled and device.shots.capin_left.enabled and not device.shots.capin_right.enabled}: cap_relight_capin_right
 
 show_player:
+    # VATS progress on the inserts: a fast flash when the first full drop
+    # counts (the bank resets a second later), then the up targets blink
+    # through the second pass, carried over to the next ball too
+    logicblock_vats_bank_counter_hit{remaining>0}:
+        vats_drop_flash:
+            loops: 5
+            priority: 6
+    mode_base_started{current_player.vats_drops==1}:
+        vats_blink_v:
+            show: vats_ready_blink
+            loops: -1
+            priority: 5
+            show_tokens:
+                light: v
+        vats_blink_a:
+            show: vats_ready_blink
+            loops: -1
+            priority: 5
+            show_tokens:
+                light: a
+        vats_blink_t:
+            show: vats_ready_blink
+            loops: -1
+            priority: 5
+            show_tokens:
+                light: t
+        vats_blink_s:
+            show: vats_ready_blink
+            loops: -1
+            priority: 5
+            show_tokens:
+                light: s
+    drop_target_v_up{current_player.vats_drops==1}:
+        vats_ready_blink:
+            key: vats_blink_v
+            loops: -1
+            priority: 5
+            show_tokens:
+                light: v
+    drop_target_v_down:
+        vats_ready_blink:
+            key: vats_blink_v
+            action: stop
+    drop_target_a_up{current_player.vats_drops==1}:
+        vats_ready_blink:
+            key: vats_blink_a
+            loops: -1
+            priority: 5
+            show_tokens:
+                light: a
+    drop_target_a_down:
+        vats_ready_blink:
+            key: vats_blink_a
+            action: stop
+    drop_target_t_up{current_player.vats_drops==1}:
+        vats_ready_blink:
+            key: vats_blink_t
+            loops: -1
+            priority: 5
+            show_tokens:
+                light: t
+    drop_target_t_down:
+        vats_ready_blink:
+            key: vats_blink_t
+            action: stop
+    drop_target_s_up{current_player.vats_drops==1}:
+        vats_ready_blink:
+            key: vats_blink_s
+            loops: -1
+            priority: 5
+            show_tokens:
+                light: s
+    drop_target_s_down:
+        vats_ready_blink:
+            key: vats_blink_s
+            action: stop
     multiball_mutation_multiball_started:
         mutation_multiball_show:
             action: play

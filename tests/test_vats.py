@@ -77,6 +77,20 @@ class TestVats(BallHelpers):
         self.post_event('vats_light_cross{}'.format(n))
         self.advance_time_and_run(.1)
 
+    def colors_over(self, l, seconds=1.2):
+        """The colors insert l shows, sampled every 50ms."""
+        seen = set()
+        for _ in range(int(seconds / .05)):
+            self.advance_time_and_run(.05)
+            seen.add(self.machine.lights[l].get_color().name)
+        return seen
+
+    def assertBlinking(self, l):
+        self.assertEqual({'white', 'black'}, self.colors_over(l))
+
+    def assertSolid(self, l, color):
+        self.assertEqual({color}, self.colors_over(l))
+
     def letter(self, l):
         return self.machine.game.player['vats_letter_' + l]
 
@@ -99,18 +113,34 @@ class TestVats(BallHelpers):
         self.drop('s')                    # first drop: bank resets after 1s
         self.assertModeNotRunning('vats')
         self.advance_time_and_run(1.5)
-        for l in 'vats':
-            self.assertLightColor(l, 'white')
+        for l in 'vats':                  # second pass: the up inserts blink
+            self.assertBlinking(l)
             self.assertEqual('', self.letter(l))
-        self.drop_bank()                  # second drop: VATS starts
+        self.drop('v')
+        self.assertSolid('v', 'green')
+        self.assertBlinking('a')
+        self.drop('a')
+        self.drop('t')
+        self.drop('s')                    # second drop: VATS starts
         for l in 'vats':
             self.assertLightColor(l, 'green')
             self.assertEqual(l.upper(), self.letter(l))
         self.advance_time_and_run(31)     # VATS ends: bank resets
         self.assertModeNotRunning('vats')
-        for l in 'vats':
-            self.assertLightColor(l, 'white')
+        for l in 'vats':                  # back to the first pass: solid
+            self.assertSolid(l, 'white')
             self.assertEqual('', self.letter(l))
+
+    def test_first_full_drop_flashes_the_inserts(self):
+        self.start_game_and_plunge()
+        for l in 'vat':
+            self.drop(l)
+        self.hit_switch_and_run('s_s', .1)
+        seen = self.colors_over('v', .8)  # before the bank resets at 1s
+        self.assertIn('white', seen)
+        self.assertIn('black', seen)      # flashing, not solid green
+        self.assertNotIn('green', seen)
+        self.assertTrue(self.bank().complete)
 
     def test_two_full_drops_start_vats(self):
         self.start_game_and_plunge()
@@ -132,15 +162,21 @@ class TestVats(BallHelpers):
     def test_drop_progress_carries_to_the_next_ball(self):
         self.start_game_and_plunge()
         self.advance_time_and_run(15)     # ball start save over
+        self.assertEqual(0, self.machine.game.player.vats_drops)
         self.drop_bank()
         self.advance_time_and_run(1.5)
+        self.assertEqual(1, self.machine.game.player.vats_drops)
         self.drain_ball()
         self.advance_time_and_run(5)
         self.assertEqual(2, self.machine.game.player.ball)
         self.release_switch_and_run('s_shooter_lane', 1)
         self.assertFalse(self.bank().complete)
+        self.assertEqual(1, self.machine.game.player.vats_drops)
+        for l in 'vats':                  # still on the second pass
+            self.assertBlinking(l)
         self.drop_bank()                  # second drop, on ball 2
         self.assertModeRunning('vats')
+        self.assertEqual(0, self.machine.game.player.vats_drops)
 
     def test_each_crosshair_shot_counts_when_lit(self):
         self.start_game_and_plunge()
@@ -191,6 +227,21 @@ class TestVats(BallHelpers):
         # the fresh 30 seconds carries it past the original deadline
         self.advance_time_and_run(20)
         self.assertModeRunning('vats')
+
+    def test_new_target_is_never_the_shot_just_hit(self):
+        # the target hops, so the hit shot isn't always the last random
+        # pick; light each crosshair directly and check the next one moves
+        self.start_game_and_plunge()
+        for n in range(1, 8):
+            for _ in range(5):
+                with self.subTest(crosshair=n):
+                    self.drop_all()
+                    self.light_only(n)
+                    self.assertEqual(n, self.hit_lit())
+                    self.assertNotEqual(n, self.lit_one())
+                    self.advance_time_and_run(31)     # time out
+                    self.assertModeNotRunning('vats')
+                    self.advance_time_and_run(1)
 
     def test_four_hits_complete_vats(self):
         self.start_game_and_plunge()
