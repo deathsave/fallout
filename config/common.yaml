@@ -589,6 +589,16 @@ player_vars:
     # full drops of the V-A-T-S bank toward starting VATS (0-1 of 2)
     vats_drops:
         initial_value: 0
+    # Radstorm (modes/radstorm): ramps toward the next storm (0-4 of 5),
+    # the storm's current value, what the last one paid, storms collected
+    radstorm_ramps:
+        initial_value: 0
+    radstorm_value:
+        initial_value: 0
+    radstorm_last_collect:
+        initial_value: 0
+    radstorms_collected:
+        initial_value: 0
     # skill shot (modes/skill_shot)
     skill_target_name:
         initial_value: ""
@@ -602,6 +612,7 @@ modes:
     - mutation_jackpot
     - vault_evacuation
     - skill_shot
+    - radstorm
     - vending
     - vending_store
     - loops

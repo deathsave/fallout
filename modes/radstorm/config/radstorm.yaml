@@ -1,0 +1,120 @@
+#config_version=6
+##! mode: radstorm
+#
+# Radstorm - a hurry-up. Every 5 ramps (any of the three, counted per player
+# across balls by radstorm_ramp_counter in base) starts a storm.
+#
+# The storm is worth 500,000 and falls by 16,000 a second to 100,000 over
+# 25 seconds; any ramp collects it (display 1 shows the value). Meanwhile
+# the storm doses you: every 5 seconds the rad meter goes up a level (4
+# doses if you never collect, plus one more when it blows over). Collect
+# quickly for more points and fewer rads - or stall and let the storm fill
+# the meter for mutation multiball.
+#
+# The storm blows over when the 25 seconds run out (no award). It also ends
+# when a multiball starts, since the multiballs use the ramps for jackpots.
+# Ramps don't count toward the next storm during a storm, VATS or a
+# multiball.
+
+mode:
+    start_events: logicblock_radstorm_ramp_counter_complete
+    stop_events: radstorm_over, multiball_mutation_multiball_started,
+        multiball_mutation_vault_multiball_started, multiball_vault_multiball_started
+    priority: 130
+
+timers:
+    # seconds left in the storm; the value is 100,000 + 16,000 a second
+    radstorm_timer:
+        start_value: 25
+        end_value: 0
+        direction: down
+        tick_interval: 1s
+        start_running: true
+
+shot_profiles:
+    radstorm_target:
+        states:
+            - name: lit
+              show: radstorm_crosshair
+        advance_on_hit: false
+        show_when_disabled: false
+
+# the three ramps, lit for as long as the storm lasts
+shots:
+    radstorm_left_ramp:
+        switch: s_left_ramp
+        profile: radstorm_target
+        persist_enable: false
+        show_tokens:
+            crosshair: cross2
+    radstorm_center_ramp:
+        switch: s_center_ramp
+        profile: radstorm_target
+        persist_enable: false
+        show_tokens:
+            crosshair: cross4
+    radstorm_right_ramp:
+        switch: s_right_ramp
+        profile: radstorm_target
+        persist_enable: false
+        show_tokens:
+            crosshair: cross6
+
+shot_groups:
+    radstorm_ramps:
+        shots: radstorm_left_ramp, radstorm_center_ramp, radstorm_right_ramp
+
+event_player:
+    # collected: award (the burst is in base, so it outlives this mode)
+    radstorm_ramps_hit: radstorm_collected, radstorm_over
+    # a dose every 5 seconds, and a last one as the storm blows over
+    timer_radstorm_timer_tick{ticks%5==0 and ticks>0}: radstorm_rad_dose
+    timer_radstorm_timer_complete: radstorm_rad_dose, radstorm_over
+
+variable_player:
+    mode_radstorm_started:
+        radstorm_value:
+            action: set
+            int: 500000
+    timer_radstorm_timer_tick:
+        radstorm_value:
+            action: set
+            int: 100000 + ticks * 16000
+    radstorm_ramps_hit:
+        score:
+            int: current_player.radstorm_value
+        radstorm_last_collect:
+            action: set
+            int: current_player.radstorm_value
+        radstorms_collected: 1
+
+shows:
+    # toxic yellow-green, flashing
+    radstorm_crosshair:
+        - duration: 200ms
+          lights:
+              (crosshair): AAFF00
+        - duration: 200ms
+          lights:
+              (crosshair): off
+
+# display 1: the storm's value for as long as it lasts (this mode's
+# widget, so it goes with it)
+widget_player:
+    mode_radstorm_started:
+        radstorm_hud:
+            slide: base_slide
+            priority: 5
+
+sound_player:
+    mode_radstorm_started:
+        rush_mode:
+            action: play
+            bus: sfx
+        voicy_radiation_suit_of_course_cause_of_all_the_fallout:
+            action: play
+            bus: voice
+    radstorm_rad_dose:
+        geiger:
+            action: play
+            bus: sfx

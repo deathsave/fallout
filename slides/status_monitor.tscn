@@ -37,7 +37,7 @@ vertical_alignment = 1
 layout_mode = 0
 offset_left = 60.0
 offset_top = 260.0
-offset_right = 940.0
+offset_right = 660.0
 offset_bottom = 360.0
 theme_override_colors/font_color = Color(0, 0.6, 0, 1)
 theme_override_fonts/font = ExtResource("2")
@@ -50,7 +50,7 @@ vertical_alignment = 1
 layout_mode = 0
 offset_left = 60.0
 offset_top = 360.0
-offset_right = 940.0
+offset_right = 660.0
 offset_bottom = 620.0
 theme_override_colors/font_color = Color(0.2, 1, 0.2, 1)
 theme_override_fonts/font = ExtResource("2")
@@ -64,9 +64,9 @@ initialize_empty = false
 
 [node name="LoopsLabel" type="Label" parent="."]
 layout_mode = 0
-offset_left = 980.0
+offset_left = 660.0
 offset_top = 260.0
-offset_right = 1860.0
+offset_right = 1260.0
 offset_bottom = 360.0
 theme_override_colors/font_color = Color(0, 0.6, 0, 1)
 theme_override_fonts/font = ExtResource("2")
@@ -77,9 +77,9 @@ vertical_alignment = 1
 
 [node name="Loops" type="Label" parent="."]
 layout_mode = 0
-offset_left = 980.0
+offset_left = 660.0
 offset_top = 360.0
-offset_right = 1860.0
+offset_right = 1260.0
 offset_bottom = 620.0
 theme_override_colors/font_color = Color(0.2, 1, 0.2, 1)
 theme_override_fonts/font = ExtResource("2")
@@ -89,6 +89,36 @@ horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("3")
 variable_name = "loops"
+initialize_empty = false
+
+[node name="RadstormLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 1260.0
+offset_top = 260.0
+offset_right = 1860.0
+offset_bottom = 360.0
+theme_override_colors/font_color = Color(0, 0.6, 0, 1)
+theme_override_fonts/font = ExtResource("2")
+theme_override_font_sizes/font_size = 60
+text = "RADSTORM"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Radstorm" type="Label" parent="."]
+layout_mode = 0
+offset_left = 1260.0
+offset_top = 360.0
+offset_right = 1860.0
+offset_bottom = 620.0
+theme_override_colors/font_color = Color(0.2, 1, 0.2, 1)
+theme_override_fonts/font = ExtResource("2")
+theme_override_font_sizes/font_size = 220
+text = "0/5"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("3")
+variable_name = "radstorm_ramps"
+template_string = "%s/5"
 initialize_empty = false
 
 [node name="VatsDrops" type="Label" parent="."]

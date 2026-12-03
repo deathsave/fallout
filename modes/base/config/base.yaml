@@ -65,6 +65,12 @@ widget_player:
             slide: base_slide
             priority: 10
             expire: 2.5s
+    # Radstorm collected: here in base, since radstorm stops right after
+    radstorm_collected:
+        radstorm_collected:
+            slide: base_slide
+            priority: 10
+            expire: 3s
     # VATS complete: here in base, since VATS itself stops on this event
     vats_shots_hit_complete:
         vats_complete:
@@ -183,6 +189,16 @@ variable_player:
         score: 50000
         caps_collected: 5
         skill_shots_made: 1
+    # ramps toward the next Radstorm, shown on display 2 (status_monitor);
+    # the fifth hit posts first, so it shows 5 and then drops back to 0
+    logicblock_radstorm_ramp_counter_hit:
+        radstorm_ramps:
+            action: set
+            int: count
+    logicblock_radstorm_ramp_counter_complete:
+        radstorm_ramps:
+            action: set
+            int: 0
     # bank drops toward VATS, shown on display 2 (status_monitor). The hit
     # posts first, so the second drop shows 2 and then drops back to 0
     logicblock_vats_bank_counter_hit:
@@ -479,6 +495,11 @@ sound_player:
     mode_base_stopped:
         base_end:
             action: play
+    # Radstorm (modes/radstorm) stops itself on collecting, so play it here
+    radstorm_collected:
+        voicy_objective_completed:
+            action: play
+            bus: voice
     # VATS (modes/vats) stops itself on this event, so play it from here
     vats_shots_hit_complete:
         voicy_objective_completed:
@@ -529,6 +550,18 @@ counters:
         starting_count: 0
         count_interval: 1
         count_complete_value: 15
+        persist_state: true
+        reset_on_complete: true
+        disable_on_complete: false
+
+    # Radstorm (modes/radstorm): every 5 ramps starts a storm. Kept per
+    # player from ball to ball; ramps don't count during a storm, VATS or a
+    # multiball (the multiballs use the ramps for their jackpots).
+    radstorm_ramp_counter:
+        count_events: left_ramp_hit{not mode.radstorm.active and not mode.vats.active and not mode.mutation_jackpot.active and not mode.vault_evacuation.active}, center_ramp_hit{not mode.radstorm.active and not mode.vats.active and not mode.mutation_jackpot.active and not mode.vault_evacuation.active}, right_ramp_hit{not mode.radstorm.active and not mode.vats.active and not mode.mutation_jackpot.active and not mode.vault_evacuation.active}
+        starting_count: 0
+        count_interval: 1
+        count_complete_value: 5
         persist_state: true
         reset_on_complete: true
         disable_on_complete: false
@@ -653,34 +686,34 @@ state_machines:
         transitions:
             - source: rads0
               target: rads1
-              events: logicblock_rad_spin_sequence_complete
+              events: logicblock_rad_spin_sequence_complete, radstorm_rad_dose
             - source: rads1
               target: rads2
-              events: logicblock_rad_spin_sequence_complete
+              events: logicblock_rad_spin_sequence_complete, radstorm_rad_dose
             - source: rads2
               target: rads3
-              events: logicblock_rad_spin_sequence_complete
+              events: logicblock_rad_spin_sequence_complete, radstorm_rad_dose
             - source: rads3
               target: rads4
-              events: logicblock_rad_spin_sequence_complete
+              events: logicblock_rad_spin_sequence_complete, radstorm_rad_dose
             - source: rads4
               target: rads5
-              events: logicblock_rad_spin_sequence_complete
+              events: logicblock_rad_spin_sequence_complete, radstorm_rad_dose
             - source: rads5
               target: rads6
-              events: logicblock_rad_spin_sequence_complete
+              events: logicblock_rad_spin_sequence_complete, radstorm_rad_dose
             - source: rads6
               target: rads7
-              events: logicblock_rad_spin_sequence_complete
+              events: logicblock_rad_spin_sequence_complete, radstorm_rad_dose
             - source: rads7
               target: rads8
-              events: logicblock_rad_spin_sequence_complete
+              events: logicblock_rad_spin_sequence_complete, radstorm_rad_dose
             - source: rads8
               target: rads9
-              events: logicblock_rad_spin_sequence_complete
+              events: logicblock_rad_spin_sequence_complete, radstorm_rad_dose
             - source: rads9
               target: rads10
-              events: logicblock_rad_spin_sequence_complete
+              events: logicblock_rad_spin_sequence_complete, radstorm_rad_dose
             - source: rads10
               target: rads0
               events: reset_rad_meter, multiball_mutation_multiball_started, multiball_mutation_vault_multiball_started
