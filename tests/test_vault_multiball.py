@@ -7,11 +7,14 @@ class BallHelpers(FalloutMachineTestCase):
 
     """Helpers for moving balls around in a game (no tests of its own)."""
 
-    def start_game_and_plunge(self):
+    def start_game_and_plunge(self, skill_shot=False):
         self.hit_and_release_switch('s_start')
         self.advance_time_and_run(4)
         self.assertModeRunning('base')
         self.release_switch_and_run('s_shooter_lane', 1)
+        if not skill_shot:
+            # end the skill shot so it can't add to other tests' scores
+            self.post_event('skill_shot_over')
         self.advance_time_and_run(4)
         self.assertEqual(1, self.machine.game.balls_in_play)
 

@@ -10,9 +10,16 @@ class TestVats(BallHelpers):
     def drop(self, letter):
         self.hit_switch_and_run('s_{}'.format(letter), 1)
 
-    def drop_all(self):
+    def drop_bank(self):
+        """Knock down all four V-A-T-S targets once."""
         for letter in 'vats':
             self.drop(letter)
+
+    def drop_all(self):
+        """Start VATS: drop the bank, wait for it to reset, drop it again."""
+        self.drop_bank()
+        self.advance_time_and_run(1.5)
+        self.drop_bank()
 
     def score(self):
         return self.machine.game.player.score
@@ -89,7 +96,13 @@ class TestVats(BallHelpers):
         self.assertLightColor('t', 'green')
         self.assertEqual('T', self.letter('t'))
         self.assertLightColor('s', 'white')
-        self.drop('s')                    # VATS starts
+        self.drop('s')                    # first drop: bank resets after 1s
+        self.assertModeNotRunning('vats')
+        self.advance_time_and_run(1.5)
+        for l in 'vats':
+            self.assertLightColor(l, 'white')
+            self.assertEqual('', self.letter(l))
+        self.drop_bank()                  # second drop: VATS starts
         for l in 'vats':
             self.assertLightColor(l, 'green')
             self.assertEqual(l.upper(), self.letter(l))
@@ -99,8 +112,12 @@ class TestVats(BallHelpers):
             self.assertLightColor(l, 'white')
             self.assertEqual('', self.letter(l))
 
-    def test_all_four_drops_start_vats(self):
+    def test_two_full_drops_start_vats(self):
         self.start_game_and_plunge()
+        self.drop_bank()
+        self.assertModeNotRunning('vats')
+        self.advance_time_and_run(1.5)
+        self.assertFalse(self.bank().complete, "bank resets after one drop")
         self.drop('v')
         self.drop('a')
         self.drop('t')
@@ -111,6 +128,19 @@ class TestVats(BallHelpers):
         self.assertEqual(0, self.vats_hits())
         self.assertTrue(self.machine.timers.vats_timer.running)
         self.lit_one()
+
+    def test_drop_progress_carries_to_the_next_ball(self):
+        self.start_game_and_plunge()
+        self.advance_time_and_run(15)     # ball start save over
+        self.drop_bank()
+        self.advance_time_and_run(1.5)
+        self.drain_ball()
+        self.advance_time_and_run(5)
+        self.assertEqual(2, self.machine.game.player.ball)
+        self.release_switch_and_run('s_shooter_lane', 1)
+        self.assertFalse(self.bank().complete)
+        self.drop_bank()                  # second drop, on ball 2
+        self.assertModeRunning('vats')
 
     def test_each_crosshair_shot_counts_when_lit(self):
         self.start_game_and_plunge()

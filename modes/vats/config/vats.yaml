@@ -1,9 +1,10 @@
 #config_version=6
 ##! mode: vats
 #
-# V.A.T.S. - knock down all four V-A-T-S drop targets to start a target
-# chase. One of the seven crosshairs lights amber at random and then keeps
-# moving: every few seconds it hops to the next shot along (left to right,
+# V.A.T.S. - knock down all four V-A-T-S drop targets twice (the bank
+# resets after the first time; progress carries over between balls) to
+# start a target chase. One of the seven crosshairs lights amber at random
+# and then keeps moving: every few seconds it hops to the next shot along (left to right,
 # round again), so you have to hit it where it is now. Each hit speeds the
 # hops up: 4s, then 3.2s, 2.3s and 1.5s per hop.
 #
@@ -17,7 +18,7 @@
 # Every drain is saved while VATS runs.
 
 mode:
-    start_events: drop_target_bank_vats_down
+    start_events: logicblock_vats_bank_counter_complete
     stop_events: timer_vats_timer_complete, vats_shots_hit_complete
     priority: 200
 

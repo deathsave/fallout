@@ -1,0 +1,181 @@
+#config_version=6
+##! mode: skill_shot
+#
+# Skill shot - at the start of every ball. While the ball waits in the
+# shooter lane, a purple crosshair cycles across the seven shots; plunging
+# freezes it. Hit that shot as your first shot (within 10 seconds of the
+# plunge) for 50,000 and 5 caps. Hitting any of the other six first, or
+# letting the 10 seconds run out, ends it with no award.
+
+mode:
+    start_events: ball_started
+    stop_events: skill_shot_over
+    priority: 120
+
+shot_profiles:
+    skill_target:
+        states:
+            - name: lit
+              show: skill_crosshair
+        advance_on_hit: false
+        show_when_disabled: false
+
+shots:
+    skill_left_spinner:
+        switch: s_lspinner
+        profile: skill_target
+        start_enabled: false
+        persist_enable: false
+        enable_events: skill_light_cross1
+        show_tokens:
+            crosshair: cross1
+    skill_left_ramp:
+        switch: s_left_ramp
+        profile: skill_target
+        start_enabled: false
+        persist_enable: false
+        enable_events: skill_light_cross2
+        show_tokens:
+            crosshair: cross2
+    skill_vault_lock:
+        hit_events: balldevice_bd_lock_ball_entered
+        profile: skill_target
+        start_enabled: false
+        persist_enable: false
+        enable_events: skill_light_cross3
+        show_tokens:
+            crosshair: cross3
+    skill_center_ramp:
+        switch: s_center_ramp
+        profile: skill_target
+        start_enabled: false
+        persist_enable: false
+        enable_events: skill_light_cross4
+        show_tokens:
+            crosshair: cross4
+    skill_scoop:
+        switch: s_scoop
+        profile: skill_target
+        start_enabled: false
+        persist_enable: false
+        enable_events: skill_light_cross5
+        show_tokens:
+            crosshair: cross5
+    skill_right_ramp:
+        switch: s_right_ramp
+        profile: skill_target
+        start_enabled: false
+        persist_enable: false
+        enable_events: skill_light_cross6
+        show_tokens:
+            crosshair: cross6
+    skill_right_spinner:
+        switch: s_rspinner
+        profile: skill_target
+        start_enabled: false
+        persist_enable: false
+        enable_events: skill_light_cross7
+        show_tokens:
+            crosshair: cross7
+
+shot_groups:
+    skill_shots:
+        shots: skill_left_spinner, skill_left_ramp, skill_vault_lock, skill_center_ramp, skill_scoop, skill_right_ramp, skill_right_spinner
+        disable_events: skill_hop
+
+timers:
+    # moves the crosshair along while the ball is in the shooter lane
+    skill_cycle_timer:
+        start_value: 4
+        end_value: 0
+        direction: down
+        tick_interval: 150ms
+        start_running: true
+        restart_on_complete: true
+        control_events:
+            - event: s_shooter_lane_inactive
+              action: stop
+    # 10 seconds from the plunge to make the shot
+    skill_window_timer:
+        start_value: 10
+        end_value: 0
+        direction: down
+        control_events:
+            - event: s_shooter_lane_inactive
+              action: restart
+
+random_event_player:
+    skill_pick:
+        events:
+            - skill_light_cross1
+            - skill_light_cross2
+            - skill_light_cross3
+            - skill_light_cross4
+            - skill_light_cross5
+            - skill_light_cross6
+            - skill_light_cross7
+        force_all: false
+
+event_player:
+    mode_skill_shot_started: skill_pick
+    # cycle to the next shot along (read here, before skill_hop puts it out)
+    timer_skill_cycle_timer_complete{device.shots.skill_left_spinner.enabled}: skill_hop, skill_light_cross2
+    timer_skill_cycle_timer_complete{device.shots.skill_left_ramp.enabled}: skill_hop, skill_light_cross3
+    timer_skill_cycle_timer_complete{device.shots.skill_vault_lock.enabled}: skill_hop, skill_light_cross4
+    timer_skill_cycle_timer_complete{device.shots.skill_center_ramp.enabled}: skill_hop, skill_light_cross5
+    timer_skill_cycle_timer_complete{device.shots.skill_scoop.enabled}: skill_hop, skill_light_cross6
+    timer_skill_cycle_timer_complete{device.shots.skill_right_ramp.enabled}: skill_hop, skill_light_cross7
+    timer_skill_cycle_timer_complete{device.shots.skill_right_spinner.enabled}: skill_hop, skill_light_cross1
+    # made it: award (in base, so the burst outlives this mode), then end
+    skill_shots_lit_hit: skill_shot_made, skill_shot_over
+    timer_skill_window_timer_complete: skill_shot_over
+    # one of the other shots first: no award
+    s_lspinner_active{not device.shots.skill_left_spinner.enabled}: skill_shot_over
+    s_left_ramp_active{not device.shots.skill_left_ramp.enabled}: skill_shot_over
+    balldevice_bd_lock_ball_entered{not device.shots.skill_vault_lock.enabled}: skill_shot_over
+    s_center_ramp_active{not device.shots.skill_center_ramp.enabled}: skill_shot_over
+    s_scoop_active{not device.shots.skill_scoop.enabled}: skill_shot_over
+    s_right_ramp_active{not device.shots.skill_right_ramp.enabled}: skill_shot_over
+    s_rspinner_active{not device.shots.skill_right_spinner.enabled}: skill_shot_over
+
+variable_player:
+    skill_light_cross1:
+        skill_target_name:
+            action: set
+            string: LEFT SPINNER
+    skill_light_cross2:
+        skill_target_name:
+            action: set
+            string: LEFT RAMP
+    skill_light_cross3:
+        skill_target_name:
+            action: set
+            string: VAULT
+    skill_light_cross4:
+        skill_target_name:
+            action: set
+            string: CENTER RAMP
+    skill_light_cross5:
+        skill_target_name:
+            action: set
+            string: SCOOP
+    skill_light_cross6:
+        skill_target_name:
+            action: set
+            string: RIGHT RAMP
+    skill_light_cross7:
+        skill_target_name:
+            action: set
+            string: RIGHT SPINNER
+
+shows:
+    skill_crosshair:
+        - lights:
+              (crosshair): 9933FF   # purple
+
+# display 1: which shot to aim for (this mode's widget, so it goes with it)
+widget_player:
+    mode_skill_shot_started:
+        skill_shot_prompt:
+            slide: base_slide
+            priority: 4

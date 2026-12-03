@@ -452,8 +452,13 @@ drop_target_banks:
     vats:
         drop_targets: v, a, t, s
         reset_coils: c_vats
-        # back up for each ball and when the VATS mode ends
-        reset_events: machine_reset_phase_3, ball_starting, mode_vats_stopped
+        # back up for each ball and when the VATS mode ends, and a second
+        # after the first of the two drops VATS needs (vats_bank_counter)
+        reset_events:
+            machine_reset_phase_3: 0
+            ball_starting: 0
+            mode_vats_stopped: 0
+            logicblock_vats_bank_counter_hit{remaining>0}: 1s
     3bank:
         drop_targets: 3b1, 3b2, 3b3
         reset_coils: c_3bank
@@ -581,12 +586,19 @@ player_vars:
         initial_value: 0
     vats_last_hit_score:
         initial_value: 0
+    # skill shot (modes/skill_shot)
+    skill_target_name:
+        initial_value: ""
+        value_type: str
+    skill_shots_made:
+        initial_value: 0
 
 modes:
     - base
     - vats
     - mutation_jackpot
     - vault_evacuation
+    - skill_shot
     - vending
     - vending_store
     - loops

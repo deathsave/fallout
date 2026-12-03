@@ -59,6 +59,12 @@ widget_player:
             slide: base_slide
             priority: 10
             expire: 4.5s
+    # skill shot made: here in base, since skill_shot stops right after
+    skill_shot_made:
+        skill_shot_collected:
+            slide: base_slide
+            priority: 10
+            expire: 2.5s
     # VATS complete: here in base, since VATS itself stops on this event
     vats_shots_hit_complete:
         vats_complete:
@@ -173,6 +179,10 @@ light_player:
 
 
 variable_player:
+    skill_shot_made:
+        score: 50000
+        caps_collected: 5
+        skill_shots_made: 1
     # V-A-T-S letters shown on display 2 (status_monitor) as targets drop
     drop_target_v_down:
         vats_letter_v:
@@ -509,6 +519,18 @@ counters:
         starting_count: 0
         count_interval: 1
         count_complete_value: 15
+        persist_state: true
+        reset_on_complete: true
+        disable_on_complete: false
+
+    # VATS takes two full drops of the V-A-T-S bank. The first drop resets
+    # the bank (common.yaml); the second starts VATS (modes/vats). Progress
+    # is kept per player from ball to ball.
+    vats_bank_counter:
+        count_events: drop_target_bank_vats_down
+        starting_count: 0
+        count_interval: 1
+        count_complete_value: 2
         persist_state: true
         reset_on_complete: true
         disable_on_complete: false
