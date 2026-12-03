@@ -1,0 +1,89 @@
+[gd_scene load_steps=6 format=3]
+
+
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="1"]
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_text_input.gd" id="2"]
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_variable.gd" id="3"]
+[ext_resource type="FontFile" path="res://fonts/ShareTechMono-Regular.ttf" id="4"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_chars"]
+font = ExtResource("4")
+font_size = 80
+font_color = Color(0, 0.45, 0, 1)
+
+[node name="HighScore" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.01, 0.05, 0.02, 1)
+
+[node name="event_award" type="Label" parent="."]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 40.0
+offset_right = 1860.0
+offset_bottom = 190.0
+theme_override_colors/font_color = Color(0.2, 1, 0.2, 1)
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 110
+text = "Award Name"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("3")
+variable_type = 1
+variable_name = "award"
+
+[node name="event_player" type="Label" parent="."]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 200.0
+offset_right = 1860.0
+offset_bottom = 300.0
+theme_override_colors/font_color = Color(0, 0.6, 0, 1)
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 60
+text = "PLAYER N"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("3")
+variable_type = 1
+variable_name = "player_num"
+template_string = "PLAYER %d"
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 320.0
+offset_right = 1860.0
+offset_bottom = 560.0
+theme_override_colors/default_color = Color(0.2, 1, 0.2, 1)
+theme_override_fonts/normal_font = ExtResource("4")
+theme_override_font_sizes/normal_font_size = 180
+bbcode_enabled = true
+text = "A"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MPFTextInput" type="HFlowContainer" parent="." node_paths=PackedStringArray("display_node")]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 640.0
+offset_right = 1860.0
+offset_bottom = 1040.0
+alignment = 1
+script = ExtResource("2")
+grid_width = 96
+display_node = NodePath("../RichTextLabel")
+highlight_color = Color(0.2, 1, 0.2, 0.25)
+character_appearance = SubResource("LabelSettings_chars")
