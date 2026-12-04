@@ -632,6 +632,7 @@ multiball_locks:
         disable_events: multiball_lock_v_lock_full, multiball_mutation_multiball_started, multiball_mutation_vault_multiball_started
 
 state_machines:
+    # Rads don't go up while the Lead Belly perk (modes/perks) runs
     rad_meter_status:
         persist_state: true #so this will hold state across balls
         starting_state: rads0
@@ -686,34 +687,34 @@ state_machines:
         transitions:
             - source: rads0
               target: rads1
-              events: logicblock_rad_spin_sequence_complete, radstorm_rad_dose
+              events: logicblock_rad_spin_sequence_complete{current_player.perk_name!="LEAD BELLY"}, radstorm_rad_dose{current_player.perk_name!="LEAD BELLY"}
             - source: rads1
               target: rads2
-              events: logicblock_rad_spin_sequence_complete, radstorm_rad_dose
+              events: logicblock_rad_spin_sequence_complete{current_player.perk_name!="LEAD BELLY"}, radstorm_rad_dose{current_player.perk_name!="LEAD BELLY"}
             - source: rads2
               target: rads3
-              events: logicblock_rad_spin_sequence_complete, radstorm_rad_dose
+              events: logicblock_rad_spin_sequence_complete{current_player.perk_name!="LEAD BELLY"}, radstorm_rad_dose{current_player.perk_name!="LEAD BELLY"}
             - source: rads3
               target: rads4
-              events: logicblock_rad_spin_sequence_complete, radstorm_rad_dose
+              events: logicblock_rad_spin_sequence_complete{current_player.perk_name!="LEAD BELLY"}, radstorm_rad_dose{current_player.perk_name!="LEAD BELLY"}
             - source: rads4
               target: rads5
-              events: logicblock_rad_spin_sequence_complete, radstorm_rad_dose
+              events: logicblock_rad_spin_sequence_complete{current_player.perk_name!="LEAD BELLY"}, radstorm_rad_dose{current_player.perk_name!="LEAD BELLY"}
             - source: rads5
               target: rads6
-              events: logicblock_rad_spin_sequence_complete, radstorm_rad_dose
+              events: logicblock_rad_spin_sequence_complete{current_player.perk_name!="LEAD BELLY"}, radstorm_rad_dose{current_player.perk_name!="LEAD BELLY"}
             - source: rads6
               target: rads7
-              events: logicblock_rad_spin_sequence_complete, radstorm_rad_dose
+              events: logicblock_rad_spin_sequence_complete{current_player.perk_name!="LEAD BELLY"}, radstorm_rad_dose{current_player.perk_name!="LEAD BELLY"}
             - source: rads7
               target: rads8
-              events: logicblock_rad_spin_sequence_complete, radstorm_rad_dose
+              events: logicblock_rad_spin_sequence_complete{current_player.perk_name!="LEAD BELLY"}, radstorm_rad_dose{current_player.perk_name!="LEAD BELLY"}
             - source: rads8
               target: rads9
-              events: logicblock_rad_spin_sequence_complete, radstorm_rad_dose
+              events: logicblock_rad_spin_sequence_complete{current_player.perk_name!="LEAD BELLY"}, radstorm_rad_dose{current_player.perk_name!="LEAD BELLY"}
             - source: rads9
               target: rads10
-              events: logicblock_rad_spin_sequence_complete, radstorm_rad_dose
+              events: logicblock_rad_spin_sequence_complete{current_player.perk_name!="LEAD BELLY"}, radstorm_rad_dose{current_player.perk_name!="LEAD BELLY"}
             - source: rads10
               target: rads0
               events: reset_rad_meter, multiball_mutation_multiball_started, multiball_mutation_vault_multiball_started

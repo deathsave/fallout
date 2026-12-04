@@ -599,6 +599,18 @@ player_vars:
         initial_value: 0
     radstorms_collected:
         initial_value: 0
+    # perk roulette (modes/perks): the running perk, what it does, seconds
+    # left, and how many perks this game
+    perk_name:
+        initial_value: ""
+        value_type: str
+    perk_desc:
+        initial_value: ""
+        value_type: str
+    perk_time:
+        initial_value: 0
+    perks_earned:
+        initial_value: 0
     # skill shot (modes/skill_shot)
     skill_target_name:
         initial_value: ""
@@ -613,6 +625,7 @@ modes:
     - vault_evacuation
     - skill_shot
     - radstorm
+    - perks
     - vending
     - vending_store
     - loops

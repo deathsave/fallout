@@ -1,0 +1,211 @@
+#config_version=6
+##! mode: perks
+#
+# Perk roulette - every time the 3-bank drop targets all go down, display 1
+# spins through the perks and lands on one at random:
+#
+#   BLOODY MESS          double scoring        30 seconds
+#   FORTUNE FINDER       double caps           30 seconds
+#   LEAD BELLY           no rads               30 seconds
+#   TOUGHNESS            ball save             15 seconds
+#   MYSTERIOUS STRANGER  100,000 at once
+#
+# One perk at a time: a new one replaces the one running. The perk's name
+# and time left show top right on display 1. Perks end with the ball.
+#
+# Lead Belly is checked by the rad meter itself (base.yaml), which skips
+# its transitions while it runs.
+
+mode:
+    start_events: ball_started
+    priority: 140
+
+random_event_player:
+    perk_spin:
+        events:
+            - perk_bloody_mess
+            - perk_fortune_finder
+            - perk_lead_belly
+            - perk_toughness
+            - perk_mysterious_stranger
+        force_different: true
+        force_all: false
+
+event_player:
+    drop_target_bank_3bank_down: perk_spin
+    timer_perk_long_timer_complete: perk_over
+    timer_perk_save_timer_complete: perk_over
+    timer_perk_flash_timer_complete: perk_over
+
+timers:
+    # Seconds left on the current perk, one timer per length so a restart
+    # reports the right time at once. Each perk starts its own and stops
+    # the others (a new perk replaces the running one).
+    # Bloody Mess, Fortune Finder, Lead Belly
+    perk_long_timer:
+        start_value: 30
+        end_value: 0
+        direction: down
+        tick_interval: 1s
+        start_running: false
+        control_events:
+            - event: perk_bloody_mess
+              action: restart
+            - event: perk_fortune_finder
+              action: restart
+            - event: perk_lead_belly
+              action: restart
+            - event: perk_toughness
+              action: stop
+            - event: perk_mysterious_stranger
+              action: stop
+    # Toughness (the length of its ball save)
+    perk_save_timer:
+        start_value: 15
+        end_value: 0
+        direction: down
+        tick_interval: 1s
+        start_running: false
+        control_events:
+            - event: perk_bloody_mess
+              action: stop
+            - event: perk_fortune_finder
+              action: stop
+            - event: perk_lead_belly
+              action: stop
+            - event: perk_toughness
+              action: restart
+            - event: perk_mysterious_stranger
+              action: stop
+    # Mysterious Stranger: just long enough to read its name
+    perk_flash_timer:
+        start_value: 3
+        end_value: 0
+        direction: down
+        tick_interval: 1s
+        start_running: false
+        control_events:
+            - event: perk_bloody_mess
+              action: stop
+            - event: perk_fortune_finder
+              action: stop
+            - event: perk_lead_belly
+              action: stop
+            - event: perk_toughness
+              action: stop
+            - event: perk_mysterious_stranger
+              action: restart
+
+ball_saves:
+    perk_toughness_save:
+        active_time: 15s
+        balls_to_save: -1
+        auto_launch: true
+        enable_events: perk_toughness
+
+variable_player:
+    mode_perks_started:
+        perk_name:
+            action: set
+            string: ""
+        perk_desc:
+            action: set
+            string: ""
+    perk_over:
+        perk_name:
+            action: set
+            string: ""
+        perk_desc:
+            action: set
+            string: ""
+    drop_target_bank_3bank_down:
+        perks_earned: 1
+    timer_perk_long_timer_tick:
+        perk_time:
+            action: set
+            int: ticks
+    timer_perk_save_timer_tick:
+        perk_time:
+            action: set
+            int: ticks
+    timer_perk_flash_timer_tick:
+        perk_time:
+            action: set
+            int: ticks
+    perk_bloody_mess:
+        perk_name:
+            action: set
+            string: BLOODY MESS
+        perk_desc:
+            action: set
+            string: DOUBLE SCORING
+    perk_fortune_finder:
+        perk_name:
+            action: set
+            string: FORTUNE FINDER
+        perk_desc:
+            action: set
+            string: DOUBLE CAPS
+    perk_lead_belly:
+        perk_name:
+            action: set
+            string: LEAD BELLY
+        perk_desc:
+            action: set
+            string: NO RADS
+    perk_toughness:
+        perk_name:
+            action: set
+            string: TOUGHNESS
+        perk_desc:
+            action: set
+            string: BALL SAVE
+    perk_mysterious_stranger:
+        perk_name:
+            action: set
+            string: MYSTERIOUS STRANGER
+        perk_desc:
+            action: set
+            string: 100,000
+        score: 100000
+    # Bloody Mess / Fortune Finder: whatever else scores, score it again.
+    # (This mode's own scoring is left out, so it doesn't double itself.)
+    player_score{current_player.perk_name=="BLOODY MESS" and change>0 and source!="perks"}:
+        score:
+            int: change
+    player_caps_collected{current_player.perk_name=="FORTUNE FINDER" and change>0 and source!="perks"}:
+        caps_collected:
+            int: change
+
+# shoot again lit while the Toughness save runs (a show, so the light goes
+# back to whatever it was when the save ends)
+shows:
+    perk_save_light:
+        - lights:
+              shoot_again: lime
+
+show_player:
+    ball_save_perk_toughness_save_enabled:
+        perk_save_light:
+            action: play
+    ball_save_perk_toughness_save_disabled:
+        perk_save_light:
+            action: stop
+
+widget_player:
+    # display 1: the roulette spin, and the running perk top right
+    perk_spin:
+        perk_roulette:
+            slide: base_slide
+            priority: 12
+            expire: 3s
+    mode_perks_started:
+        perk_active:
+            slide: base_slide
+            priority: 3
+
+sound_player:
+    perk_spin:
+        clicks:
+            action: play
+            bus: sfx
