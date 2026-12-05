@@ -625,6 +625,12 @@ player_vars:
         value_type: str
     power_armors:
         initial_value: 0
+    # right ramp streak (base): ramps in the current streak, and what the
+    # last one in it scored
+    right_ramp_streak:
+        initial_value: 0
+    right_ramp_streak_value:
+        initial_value: 0
     # skill shot (modes/skill_shot)
     skill_target_name:
         initial_value: ""

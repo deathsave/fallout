@@ -76,9 +76,9 @@ class TestPowerArmor(BallHelpers):
 
     def test_ramps_dont_charge_while_the_armor_is_on(self):
         self.engage()
-        self.right_ramp(2)
+        self.right_ramp(2)                # no charge, but +3 seconds each
         self.assertEqual('armor', self.core())
-        self.advance_time_and_run(21)
+        self.advance_time_and_run(27)
         self.assertEqual('core0', self.core())
         self.right_ramp()
         self.assertEqual('core1', self.core())

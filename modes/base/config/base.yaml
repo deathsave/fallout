@@ -53,6 +53,13 @@ slide_player:
             target: display2
 
 widget_player:
+    # right ramp streak: above the fusion core popup, which the same ramp
+    # may also bring up
+    right_ramp_streak_award:
+        right_ramp_streak:
+            slide: base_slide
+            priority: 11
+            expire: 2s
     # vault door rolls open over display 1 as the locked balls are released
     multiball_vault_multiball_started:
         vault_multiball_started:
@@ -225,6 +232,29 @@ variable_player:
         mutation_jackpot:
             action: set
             int: 0
+        # a streak never carries over from the last ball
+        right_ramp_streak:
+            action: set
+            int: 0
+    # Right ramp streak: back-to-back right ramps, each within 5 seconds of
+    # the last (right_ramp_streak_timer), score 10,000 for the second, 20,000
+    # for the third and so on, up to 100,000 a ramp
+    right_ramp_hit:
+        right_ramp_streak: 1
+    timer_right_ramp_streak_timer_complete:
+        right_ramp_streak:
+            action: set
+            int: 0
+    right_ramp_streak_check{current_player.right_ramp_streak>=2 and current_player.right_ramp_streak<=11}:
+        right_ramp_streak_value:
+            action: set
+            int: (current_player.right_ramp_streak - 1) * 10000
+    right_ramp_streak_check{current_player.right_ramp_streak>11}:
+        right_ramp_streak_value:
+            action: set
+            int: 100000
+    right_ramp_streak_award:
+        score: current_player.right_ramp_streak_value
     logicblock_caps_counter_complete:
         caps_collected: 1
     # a lit cap shot is worth 5 caps (the shot is disabled once collected)
@@ -269,6 +299,10 @@ variable_player:
     s_cspinner_active:
         score: 100
     s_left_ramp_active:
+        score: 1000
+    s_center_ramp_active:
+        score: 1000
+    s_right_ramp_active:
         score: 1000
     s_scoop_active:
         score: 1000
@@ -526,6 +560,17 @@ sound_player:
             action: play
             bus: sfx
             volume: 1
+
+timers:
+    # 5 seconds from one right ramp to the next keeps the streak going
+    right_ramp_streak_timer:
+        start_value: 5
+        end_value: 0
+        direction: down
+        start_running: false
+        control_events:
+            - event: right_ramp_hit
+              action: restart
 
 counters:
     rad_spin_counter:
@@ -1134,6 +1179,10 @@ shows:
 
 # Each stand-up hit relights the first unlit cap, in this order
 event_player:
+    # right ramp streak (see variable_player): read the streak after this
+    # ramp has counted, then award it (each a queued event, so in order)
+    right_ramp_hit: right_ramp_streak_check
+    right_ramp_streak_check{current_player.right_ramp_streak>=2}: right_ramp_streak_award
     stand_up1_hit: cap_relight
     stand_up2_hit: cap_relight
     stand_up3_hit: cap_relight

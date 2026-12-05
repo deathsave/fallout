@@ -12,8 +12,9 @@
 #   - the next mode you start (VATS, Radstorm, mutation multiball or
 #     vault multiball) scores double for as long as it runs; it waits for
 #     that mode, even across balls
-# The helmet chases cyan while the armor is on; then the core is empty
-# again.
+# While the armor is on, each right ramp adds 3 seconds to it (up to 30
+# seconds left), drain saves included. The helmet chases cyan while the
+# armor is on; then the core is empty again.
 
 mode:
     start_events: ball_started
@@ -21,6 +22,8 @@ mode:
 
 event_player:
     right_ramp_hit{not mode.mutation_jackpot.active and not mode.vault_evacuation.active and current_player.state_machine_fusion_core!="armor"}: power_armor_charge
+    # armor on: more time (not the ramp that engages it, which reads core4)
+    right_ramp_hit{current_player.state_machine_fusion_core=="armor"}: power_armor_extend
 
 state_machines:
     # the fusion core's charge, kept across balls; each state lights the
@@ -78,17 +81,24 @@ timers:
         end_value: 0
         direction: down
         tick_interval: 1s
+        max_value: 30
         start_running: false
         control_events:
             - event: power_armor_engaged
               action: restart
+            - event: power_armor_extend
+              action: add
+              value: 3
 
 ball_saves:
+    # no time of its own: it lasts as long as the armor timer, which right
+    # ramps can extend
     power_armor_save:
-        active_time: 20s
+        active_time: 0
         balls_to_save: -1
         auto_launch: true
         enable_events: power_armor_engaged
+        disable_events: timer_power_armor_timer_complete, ball_will_end, service_mode_entered
 
 shows:
     fusion_core_1_show:
@@ -252,6 +262,10 @@ variable_player:
         armor_time:
             action: set
             int: ticks
+    timer_power_armor_timer_time_added:
+        armor_time:
+            action: set
+            int: ticks
     timer_power_armor_timer_complete:
         fusion_charge:
             action: set
@@ -349,5 +363,9 @@ sound_player:
             bus: sfx
     power_armor_engaged:
         vault_door:
+            action: play
+            bus: sfx
+    power_armor_extend:
+        clicks:
             action: play
             bus: sfx

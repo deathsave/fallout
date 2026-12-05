@@ -95,8 +95,9 @@ class TestMutationJackpot(test_mutation_multiball.TestMutationMultiball):
         self.start_mutation_multiball()
         self.spin(2)
         self.ramp('s_center_ramp')
-        # nothing built since: the center ramp pays no jackpot
-        self.assertLess(self.ramp('s_center_ramp'), 1000)
+        # nothing built since: the center ramp pays no jackpot, only its
+        # own 1,000
+        self.assertLessEqual(self.ramp('s_center_ramp'), 1000)
         self.assertEqual(1, self.machine.game.player.mutation_jackpots_collected)
         self.spin(4)
         self.assertGreaterEqual(self.ramp('s_center_ramp'), 2000)
