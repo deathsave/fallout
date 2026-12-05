@@ -89,6 +89,12 @@ class TestSkillShot(BallHelpers):
         self.advance_time_and_run(.1)
         self.assertEqual(frozen, self.lit_one())
 
+    def test_display_shows_the_flipper_hint_until_the_plunge(self):
+        self.start_game()
+        self.assertEqual(1, self.machine.game.player.skill_selecting)
+        self.plunge()
+        self.assertEqual(0, self.machine.game.player.skill_selecting)
+
     def test_every_shot_is_worth_its_value(self):
         """Each shot sets its own value (all 50,000 for now)."""
         self.start_game()

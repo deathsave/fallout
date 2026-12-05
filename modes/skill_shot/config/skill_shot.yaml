@@ -138,6 +138,19 @@ event_player:
     s_rspinner_active{not device.shots.skill_right_spinner.enabled}: skill_shot_over
 
 variable_player:
+    # display 1 shows the flipper arrows and hint only while this is 1
+    mode_skill_shot_started:
+        skill_selecting:
+            action: set
+            int: 1
+    s_shooter_lane_active:
+        skill_selecting:
+            action: set
+            int: 1
+    s_shooter_lane_inactive:
+        skill_selecting:
+            action: set
+            int: 0
     # what each shot is worth: all equal for now, to be set by difficulty
     # (base awards skill_shot_value when skill_shot_made posts)
     skill_light_cross1:
@@ -195,7 +208,8 @@ shows:
         - lights:
               (crosshair): 9933FF   # purple
 
-# display 1: which shot to aim for (this mode's widget, so it goes with it)
+# display 1: which shot to aim for, what it is worth, and (until the plunge)
+# a flipper hint; this mode's widget, so it goes with it
 widget_player:
     mode_skill_shot_started:
         skill_shot_prompt:
