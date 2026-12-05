@@ -25,3 +25,19 @@ class TestGeneral(FalloutMachineTestCase):
         self.hit_and_release_switch('s_rspinner')
         self.advance_time_and_run(1)
         self.assertEqual(100, self.machine.game.player.score)
+
+    def test_player_rows_condition(self):
+        """The score rows' condition reads the game's player count."""
+        cond = self.machine.placeholder_manager.build_bool_template(
+            "game.num_players>=2")
+        self.hit_and_release_switch('s_start')
+        self.advance_time_and_run(4)
+        self.assertFalse(cond.evaluate({}))
+        self.hit_and_release_switch('s_start')     # player 2 joins
+        self.advance_time_and_run(1)
+        self.assertEqual(2, self.machine.game.num_players)
+        self.assertTrue(cond.evaluate({}))
+        # what display 1 posts back each ball; must not trip anything
+        self.post_event('slide_base_slide_created')
+        self.advance_time_and_run(.1)
+        self.assertModeRunning('base')

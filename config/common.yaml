@@ -649,17 +649,32 @@ modes:
     - attract
 #    - stim_pack_save
 
+# Score rows for every player, top right of display 1, in multiplayer games
+# only (one player already has the score on base_slide). Players 2-4 join
+# during ball 1, when base_slide exists, so their rows go on as they join
+# (player 1's with player 2's). base_slide is rebuilt every ball, which
+# wipes the rows, so they are put back each time it is created.
 widget_player:
-    player_added{num==1}:
+    player_added{num==2}:
         player1_scoring:
             slide: base_slide
-    player_added{num==2}:
         player2_scoring:
             slide: base_slide
     player_added{num==3}:
         player3_scoring:
             slide: base_slide
     player_added{num==4}:
+        player4_scoring:
+            slide: base_slide
+    slide_base_slide_created{game.num_players>=2}:
+        player1_scoring:
+            slide: base_slide
+        player2_scoring:
+            slide: base_slide
+    slide_base_slide_created{game.num_players>=3}:
+        player3_scoring:
+            slide: base_slide
+    slide_base_slide_created{game.num_players>=4}:
         player4_scoring:
             slide: base_slide
 
