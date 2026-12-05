@@ -95,13 +95,35 @@ class TestSkillShot(BallHelpers):
         self.plunge()
         self.assertEqual(0, self.machine.game.player.skill_selecting)
 
+    # each shot's value, by difficulty from the plunger
+    VALUES = {
+        'cross1': 50000,    # left spinner
+        'cross2': 100000,   # left ramp
+        'cross3': 200000,   # vault
+        'cross4': 100000,   # center ramp
+        'cross5': 150000,   # scoop
+        'cross6': 100000,   # right ramp
+        'cross7': 50000,    # right spinner
+    }
+
     def test_every_shot_is_worth_its_value(self):
-        """Each shot sets its own value (all 50,000 for now)."""
         self.start_game()
         for _ in range(7):
-            self.assertEqual(50000, self.machine.game.player.skill_shot_value)
+            self.assertEqual(self.VALUES[self.lit_one()],
+                             self.machine.game.player.skill_shot_value)
             self.hit_and_release_switch('s_right_flipper')
             self.advance_time_and_run(.1)
+
+    def test_making_it_scores_that_shots_value(self):
+        self.start_game()
+        self.plunge()
+        target = self.lit_one()
+        self.mock_event('skill_shot_made')
+        before = self.machine.game.player.score
+        self.post_event('skill_shot_made')
+        self.advance_time_and_run(.1)
+        self.assertEqual(self.VALUES[target],
+                         self.machine.game.player.score - before)
 
     def test_plunge_freezes_it(self):
         self.start_game()

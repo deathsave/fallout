@@ -6,8 +6,9 @@
 # one to start); the left flipper button moves it one shot left, the right
 # one moves it one shot right, wrapping around the ends. Plunging freezes
 # it. Hit that shot as your first shot (within 10 seconds of the plunge)
-# for its value (see variable_player below) and 5 caps. Hitting any of the
-# other six first, or letting the 10 seconds run out, ends it with no award.
+# for its value (50,000 to 200,000 by difficulty; see variable_player
+# below) and 5 caps. Hitting any of the other six first, or letting the
+# 10 seconds run out, ends it with no award.
 
 mode:
     start_events: ball_started
@@ -151,7 +152,8 @@ variable_player:
         skill_selecting:
             action: set
             int: 0
-    # what each shot is worth: all equal for now, to be set by difficulty
+    # what each shot is worth, by how hard it is from the plunger:
+    # spinners 50,000, ramps 100,000, scoop 150,000, vault 200,000
     # (base awards skill_shot_value when skill_shot_made posts)
     skill_light_cross1:
         skill_target_name:
@@ -166,35 +168,35 @@ variable_player:
             string: LEFT RAMP
         skill_shot_value:
             action: set
-            int: 50000
+            int: 100000
     skill_light_cross3:
         skill_target_name:
             action: set
             string: VAULT
         skill_shot_value:
             action: set
-            int: 50000
+            int: 200000
     skill_light_cross4:
         skill_target_name:
             action: set
             string: CENTER RAMP
         skill_shot_value:
             action: set
-            int: 50000
+            int: 100000
     skill_light_cross5:
         skill_target_name:
             action: set
             string: SCOOP
         skill_shot_value:
             action: set
-            int: 50000
+            int: 150000
     skill_light_cross6:
         skill_target_name:
             action: set
             string: RIGHT RAMP
         skill_shot_value:
             action: set
-            int: 50000
+            int: 100000
     skill_light_cross7:
         skill_target_name:
             action: set
