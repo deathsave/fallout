@@ -169,8 +169,9 @@ variable_player:
             string: 100,000
         score: 100000
     # Bloody Mess / Fortune Finder: whatever else scores, score it again.
-    # (This mode's own scoring is left out, so it doesn't double itself.)
-    player_score{current_player.perk_name=="BLOODY MESS" and change>0 and source!="perks"}:
+    # (This mode's own scoring and power armor's doubling are left out, so
+    # they don't feed each other.)
+    player_score{current_player.perk_name=="BLOODY MESS" and change>0 and source!="perks" and source!="power_armor"}:
         score:
             int: change
     player_caps_collected{current_player.perk_name=="FORTUNE FINDER" and change>0 and source!="perks"}:

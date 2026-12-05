@@ -611,6 +611,20 @@ player_vars:
         initial_value: 0
     perks_earned:
         initial_value: 0
+    # power armor (modes/power_armor): fusion core charge 0-5, seconds of
+    # armor left, a 2X waiting for the next mode, the mode being doubled,
+    # and how many times it's been engaged
+    fusion_charge:
+        initial_value: 0
+    armor_time:
+        initial_value: 0
+    armor_boost_ready:
+        initial_value: 0
+    armor_boost:
+        initial_value: ""
+        value_type: str
+    power_armors:
+        initial_value: 0
     # skill shot (modes/skill_shot)
     skill_target_name:
         initial_value: ""
@@ -626,6 +640,7 @@ modes:
     - skill_shot
     - radstorm
     - perks
+    - power_armor
     - vending
     - vending_store
     - loops

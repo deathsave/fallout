@@ -1,0 +1,350 @@
+#config_version=6
+##! mode: power_armor
+#
+# Power armor - the right ramp charges a fusion core. Each right ramp adds
+# a fifth of a charge, shown on the 9 helmet lights (power1-power9, which
+# fill cyan: 2, 4, 6, 8, then all 9) and briefly on display 1. The charge
+# is kept per player from ball to ball. Right ramps don't charge it during
+# a multiball (the multiballs use the ramps for their jackpots).
+#
+# The fifth charge engages POWER ARMOR for 20 seconds:
+#   - every drain is saved
+#   - the next mode you start (VATS, Radstorm, mutation multiball or
+#     vault multiball) scores double for as long as it runs; it waits for
+#     that mode, even across balls
+# The helmet chases cyan while the armor is on; then the core is empty
+# again.
+
+mode:
+    start_events: ball_started
+    priority: 135
+
+event_player:
+    right_ramp_hit{not mode.mutation_jackpot.active and not mode.vault_evacuation.active and current_player.state_machine_fusion_core!="armor"}: power_armor_charge
+
+state_machines:
+    # the fusion core's charge, kept across balls; each state lights the
+    # helmet to match (so it comes back on at the start of every ball)
+    fusion_core:
+        persist_state: true
+        starting_state: core0
+        states:
+            core0:
+                label: Empty
+            core1:
+                show_when_active:
+                    show: fusion_core_1_show
+            core2:
+                show_when_active:
+                    show: fusion_core_2_show
+            core3:
+                show_when_active:
+                    show: fusion_core_3_show
+            core4:
+                show_when_active:
+                    show: fusion_core_4_show
+            armor:
+                show_when_active:
+                    show: power_armor_chase
+                events_when_started: power_armor_engaged
+        transitions:
+            - source: core0
+              target: core1
+              events: power_armor_charge
+              events_when_transitioning: fusion_core_charged
+            - source: core1
+              target: core2
+              events: power_armor_charge
+              events_when_transitioning: fusion_core_charged
+            - source: core2
+              target: core3
+              events: power_armor_charge
+              events_when_transitioning: fusion_core_charged
+            - source: core3
+              target: core4
+              events: power_armor_charge
+              events_when_transitioning: fusion_core_charged
+            - source: core4
+              target: armor
+              events: power_armor_charge
+            # the armor comes off when its time runs out, or with the ball
+            - source: armor
+              target: core0
+              events: timer_power_armor_timer_complete, ball_will_end
+
+timers:
+    power_armor_timer:
+        start_value: 20
+        end_value: 0
+        direction: down
+        tick_interval: 1s
+        start_running: false
+        control_events:
+            - event: power_armor_engaged
+              action: restart
+
+ball_saves:
+    power_armor_save:
+        active_time: 20s
+        balls_to_save: -1
+        auto_launch: true
+        enable_events: power_armor_engaged
+
+shows:
+    fusion_core_1_show:
+        - lights:
+              power1: 00DDFF
+              powers: 00DDFF
+    fusion_core_2_show:
+        - lights:
+              power1: 00DDFF
+              powers: 00DDFF
+              power3: 00DDFF
+              power4: 00DDFF
+    fusion_core_3_show:
+        - lights:
+              power1: 00DDFF
+              powers: 00DDFF
+              power3: 00DDFF
+              power4: 00DDFF
+              power5: 00DDFF
+              power6: 00DDFF
+    fusion_core_4_show:
+        - lights:
+              power1: 00DDFF
+              powers: 00DDFF
+              power3: 00DDFF
+              power4: 00DDFF
+              power5: 00DDFF
+              power6: 00DDFF
+              power7: 00DDFF
+              power8: 00DDFF
+    # armor on: a white pulse runs round the cyan helmet
+    power_armor_chase:
+        - duration: 70ms
+          lights:
+              power1: FFFFFF
+              powers: 00DDFF
+              power3: 00DDFF
+              power4: 00DDFF
+              power5: 00DDFF
+              power6: 00DDFF
+              power7: 00DDFF
+              power8: 00DDFF
+              power9: 00DDFF
+        - duration: 70ms
+          lights:
+              power1: 00DDFF
+              powers: FFFFFF
+              power3: 00DDFF
+              power4: 00DDFF
+              power5: 00DDFF
+              power6: 00DDFF
+              power7: 00DDFF
+              power8: 00DDFF
+              power9: 00DDFF
+        - duration: 70ms
+          lights:
+              power1: 00DDFF
+              powers: 00DDFF
+              power3: FFFFFF
+              power4: 00DDFF
+              power5: 00DDFF
+              power6: 00DDFF
+              power7: 00DDFF
+              power8: 00DDFF
+              power9: 00DDFF
+        - duration: 70ms
+          lights:
+              power1: 00DDFF
+              powers: 00DDFF
+              power3: 00DDFF
+              power4: FFFFFF
+              power5: 00DDFF
+              power6: 00DDFF
+              power7: 00DDFF
+              power8: 00DDFF
+              power9: 00DDFF
+        - duration: 70ms
+          lights:
+              power1: 00DDFF
+              powers: 00DDFF
+              power3: 00DDFF
+              power4: 00DDFF
+              power5: FFFFFF
+              power6: 00DDFF
+              power7: 00DDFF
+              power8: 00DDFF
+              power9: 00DDFF
+        - duration: 70ms
+          lights:
+              power1: 00DDFF
+              powers: 00DDFF
+              power3: 00DDFF
+              power4: 00DDFF
+              power5: 00DDFF
+              power6: FFFFFF
+              power7: 00DDFF
+              power8: 00DDFF
+              power9: 00DDFF
+        - duration: 70ms
+          lights:
+              power1: 00DDFF
+              powers: 00DDFF
+              power3: 00DDFF
+              power4: 00DDFF
+              power5: 00DDFF
+              power6: 00DDFF
+              power7: FFFFFF
+              power8: 00DDFF
+              power9: 00DDFF
+        - duration: 70ms
+          lights:
+              power1: 00DDFF
+              powers: 00DDFF
+              power3: 00DDFF
+              power4: 00DDFF
+              power5: 00DDFF
+              power6: 00DDFF
+              power7: 00DDFF
+              power8: FFFFFF
+              power9: 00DDFF
+        - duration: 70ms
+          lights:
+              power1: 00DDFF
+              powers: 00DDFF
+              power3: 00DDFF
+              power4: 00DDFF
+              power5: 00DDFF
+              power6: 00DDFF
+              power7: 00DDFF
+              power8: 00DDFF
+              power9: FFFFFF
+    # shoot again lit while the armor saves balls (a show, so the light goes
+    # back to whatever it was when the save ends)
+    power_armor_save_light:
+        - lights:
+              shoot_again: lime
+
+show_player:
+    ball_save_power_armor_save_enabled:
+        power_armor_save_light:
+            action: play
+    ball_save_power_armor_save_disabled:
+        power_armor_save_light:
+            action: stop
+
+variable_player:
+    # fusion core charge 0-5 for display 1, and the armor's state:
+    # armor_time while it's on, armor_boost_ready until the next mode
+    # starts, armor_boost naming the mode it's doubling
+    fusion_core_charged:
+        fusion_charge: 1
+    power_armor_engaged:
+        fusion_charge:
+            action: set
+            int: 5
+        armor_boost_ready:
+            action: set
+            int: 1
+        power_armors: 1
+    timer_power_armor_timer_tick:
+        armor_time:
+            action: set
+            int: ticks
+    timer_power_armor_timer_complete:
+        fusion_charge:
+            action: set
+            int: 0
+        armor_time:
+            action: set
+            int: 0
+    mode_power_armor_started:
+        armor_boost:
+            action: set
+            string: ""
+        armor_time:
+            action: set
+            int: 0
+    ball_will_end{current_player.state_machine_fusion_core=="armor"}:
+        fusion_charge:
+            action: set
+            int: 0
+    mode_vats_started{current_player.armor_boost_ready==1}:
+        armor_boost:
+            action: set
+            string: VATS
+        armor_boost_ready:
+            action: set
+            int: 0
+    mode_vats_stopped{current_player.armor_boost=="VATS"}:
+        armor_boost:
+            action: set
+            string: ""
+    mode_radstorm_started{current_player.armor_boost_ready==1}:
+        armor_boost:
+            action: set
+            string: RADSTORM
+        armor_boost_ready:
+            action: set
+            int: 0
+    mode_radstorm_stopped{current_player.armor_boost=="RADSTORM"}:
+        armor_boost:
+            action: set
+            string: ""
+    mode_mutation_jackpot_started{current_player.armor_boost_ready==1}:
+        armor_boost:
+            action: set
+            string: MUTATION
+        armor_boost_ready:
+            action: set
+            int: 0
+    mode_mutation_jackpot_stopped{current_player.armor_boost=="MUTATION"}:
+        armor_boost:
+            action: set
+            string: ""
+    mode_vault_evacuation_started{current_player.armor_boost_ready==1}:
+        armor_boost:
+            action: set
+            string: VAULT
+        armor_boost_ready:
+            action: set
+            int: 0
+    mode_vault_evacuation_stopped{current_player.armor_boost=="VAULT"}:
+        armor_boost:
+            action: set
+            string: ""
+    # the boosted mode scores double: whatever else scores, score it again
+    # (perks' and this mode's own doubling are left out, so they don't feed
+    # each other; with Bloody Mess too, that's triple)
+    player_score{current_player.armor_boost!="" and change>0 and source!="power_armor" and source!="perks"}:
+        score:
+            int: change
+
+widget_player:
+    # display 1: the core charging (not on the charge that engages)
+    fusion_core_charged:
+        fusion_core_charge:
+            slide: base_slide
+            priority: 11
+            expire: 2s
+    power_armor_engaged:
+        power_armor_engaged:
+            slide: base_slide
+            priority: 12
+            expire: 3s
+    # top right, under the perk: armor time / 2X waiting / the boosted mode
+    mode_power_armor_started:
+        power_armor_status:
+            slide: base_slide
+            priority: 3
+
+sound_player:
+    fusion_core_charged:
+        clicks:
+            action: play
+            bus: sfx
+    power_armor_engaged:
+        vault_door:
+            action: play
+            bus: sfx
