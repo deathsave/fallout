@@ -211,7 +211,10 @@ shows:
 # display 1: which shot to aim for, what it is worth, and (until the plunge)
 # a flipper hint; this mode's widget, so it goes with it
 widget_player:
-    mode_skill_shot_started:
+    # added once base_slide exists: this mode starts on ball_started ahead
+    # of base (higher priority), so on its own start event base_slide isn't
+    # there yet and display 1 drops the widget
+    slide_base_slide_created:
         skill_shot_prompt:
             slide: base_slide
             priority: 4

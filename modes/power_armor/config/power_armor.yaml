@@ -334,7 +334,10 @@ widget_player:
             priority: 12
             expire: 3s
     # top right, under the perk: armor time / 2X waiting / the boosted mode
-    mode_power_armor_started:
+    # added once base_slide exists: this mode starts on ball_started ahead
+    # of base (higher priority), so on its own start event base_slide isn't
+    # there yet and display 1 drops the widget
+    slide_base_slide_created:
         power_armor_status:
             slide: base_slide
             priority: 3
