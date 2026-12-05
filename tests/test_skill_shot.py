@@ -45,14 +45,57 @@ class TestSkillShot(BallHelpers):
             self.hit_and_release_switch(how)
             self.advance_time_and_run(.5)
 
-    def test_cycles_while_in_the_shooter_lane(self):
+    def step(self, crosshair, by):
+        n = int(crosshair[-1]) - 1
+        return 'cross%d' % ((n + by) % 7 + 1)
+
+    def test_holds_still_until_a_flipper_moves_it(self):
+        self.start_game()
+        start = self.lit_one()
+        self.advance_time_and_run(5)
+        self.assertEqual(start, self.lit_one(), "no auto-cycling")
+        self.assertTrue(self.machine.game.player.skill_target_name)
+
+    def test_flippers_select_the_shot(self):
+        self.start_game()
+        start = self.lit_one()
+        self.hit_and_release_switch('s_right_flipper')
+        self.advance_time_and_run(.1)
+        self.assertEqual(self.step(start, 1), self.lit_one())
+        self.hit_and_release_switch('s_left_flipper')
+        self.advance_time_and_run(.1)
+        self.hit_and_release_switch('s_left_flipper')
+        self.advance_time_and_run(.1)
+        self.assertEqual(self.step(start, -1), self.lit_one())
+
+    def test_selection_wraps_around_the_ends(self):
         self.start_game()
         seen = set()
-        for _ in range(30):
-            self.advance_time_and_run(.2)
+        for _ in range(7):
             seen.add(self.lit_one())
-        self.assertGreater(len(seen), 3, "the crosshair moves along")
-        self.assertTrue(self.machine.game.player.skill_target_name)
+            self.hit_and_release_switch('s_right_flipper')
+            self.advance_time_and_run(.1)
+        self.assertEqual(set(self.SHOTS), seen, "every shot can be picked")
+
+    def test_flippers_do_nothing_after_the_plunge(self):
+        self.start_game()
+        self.plunge()
+        frozen = self.lit_one()
+        self.hit_and_release_switch('s_right_flipper')
+        self.advance_time_and_run(.1)
+        self.hit_and_release_switch('s_left_flipper')
+        self.advance_time_and_run(.1)
+        self.hit_and_release_switch('s_left_flipper')
+        self.advance_time_and_run(.1)
+        self.assertEqual(frozen, self.lit_one())
+
+    def test_every_shot_is_worth_its_value(self):
+        """Each shot sets its own value (all 50,000 for now)."""
+        self.start_game()
+        for _ in range(7):
+            self.assertEqual(50000, self.machine.game.player.skill_shot_value)
+            self.hit_and_release_switch('s_right_flipper')
+            self.advance_time_and_run(.1)
 
     def test_plunge_freezes_it(self):
         self.start_game()
@@ -70,7 +113,8 @@ class TestSkillShot(BallHelpers):
         self.mock_event('skill_shot_made')
         self.shoot(target)
         self.assertEventCalled('skill_shot_made')
-        self.assertGreaterEqual(self.machine.game.player.score - before, 50000)
+        self.assertGreaterEqual(self.machine.game.player.score - before,
+                                self.machine.game.player.skill_shot_value)
         self.assertGreaterEqual(self.machine.game.player.caps_collected - caps, 5)
         self.assertEqual(1, self.machine.game.player.skill_shots_made)
         self.assertModeNotRunning('skill_shot')

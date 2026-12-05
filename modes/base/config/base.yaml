@@ -186,7 +186,8 @@ light_player:
 
 variable_player:
     skill_shot_made:
-        score: 50000
+        # the value of the shot that was lit, set in skill_shot.yaml
+        score: current_player.skill_shot_value
         caps_collected: 5
         skill_shots_made: 1
     # ramps toward the next Radstorm, shown on display 2 (status_monitor);

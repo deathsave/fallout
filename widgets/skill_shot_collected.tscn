@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_widget.gd" id="1"]
 [ext_resource type="FontFile" path="res://fonts/Wideg.ttf" id="2"]
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_variable.gd" id="3"]
 [ext_resource type="Script" path="res://scripts/jackpot_burst.gd" id="4"]
 
 [node name="skill_shot_collected" type="Control"]
@@ -61,3 +62,7 @@ theme_override_font_sizes/font_size = 100
 text = "50,000  +5 CAPS"
 horizontal_alignment = 1
 vertical_alignment = 1
+script = ExtResource("3")
+variable_name = "skill_shot_value"
+comma_separate = true
+template_string = "%s  +5 CAPS"
