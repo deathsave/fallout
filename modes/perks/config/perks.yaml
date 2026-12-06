@@ -7,7 +7,7 @@
 #   BLOODY MESS          double scoring        30 seconds
 #   FORTUNE FINDER       double caps           30 seconds
 #   LEAD BELLY           no rads               30 seconds
-#   TOUGHNESS            ball save             15 seconds
+#   IRON CLAD            ball save             15 seconds
 #   MYSTERIOUS STRANGER  100,000 at once
 #
 # One perk at a time: a new one replaces the one running. The perk's name
@@ -26,7 +26,7 @@ random_event_player:
             - perk_bloody_mess
             - perk_fortune_finder
             - perk_lead_belly
-            - perk_toughness
+            - perk_iron_clad
             - perk_mysterious_stranger
         force_different: true
         force_all: false
@@ -55,11 +55,11 @@ timers:
               action: restart
             - event: perk_lead_belly
               action: restart
-            - event: perk_toughness
+            - event: perk_iron_clad
               action: stop
             - event: perk_mysterious_stranger
               action: stop
-    # Toughness (the length of its ball save)
+    # Iron Clad (the length of its ball save)
     perk_save_timer:
         start_value: 15
         end_value: 0
@@ -73,7 +73,7 @@ timers:
               action: stop
             - event: perk_lead_belly
               action: stop
-            - event: perk_toughness
+            - event: perk_iron_clad
               action: restart
             - event: perk_mysterious_stranger
               action: stop
@@ -91,17 +91,17 @@ timers:
               action: stop
             - event: perk_lead_belly
               action: stop
-            - event: perk_toughness
+            - event: perk_iron_clad
               action: stop
             - event: perk_mysterious_stranger
               action: restart
 
 ball_saves:
-    perk_toughness_save:
+    perk_iron_clad_save:
         active_time: 15s
         balls_to_save: -1
         auto_launch: true
-        enable_events: perk_toughness
+        enable_events: perk_iron_clad
 
 variable_player:
     mode_perks_started:
@@ -153,10 +153,10 @@ variable_player:
         perk_desc:
             action: set
             string: NO RADS
-    perk_toughness:
+    perk_iron_clad:
         perk_name:
             action: set
-            string: TOUGHNESS
+            string: IRON CLAD
         perk_desc:
             action: set
             string: BALL SAVE
@@ -178,7 +178,7 @@ variable_player:
         caps_collected:
             int: change
 
-# shoot again lit while the Toughness save runs (a show, so the light goes
+# shoot again lit while the Iron Clad save runs (a show, so the light goes
 # back to whatever it was when the save ends)
 shows:
     perk_save_light:
@@ -186,10 +186,10 @@ shows:
               shoot_again: lime
 
 show_player:
-    ball_save_perk_toughness_save_enabled:
+    ball_save_perk_iron_clad_save_enabled:
         perk_save_light:
             action: play
-    ball_save_perk_toughness_save_disabled:
+    ball_save_perk_iron_clad_save_disabled:
         perk_save_light:
             action: stop
 

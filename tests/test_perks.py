@@ -2,7 +2,7 @@
 
 from tests.test_vault_multiball import BallHelpers
 
-PERKS = {'BLOODY MESS', 'FORTUNE FINDER', 'LEAD BELLY', 'TOUGHNESS',
+PERKS = {'BLOODY MESS', 'FORTUNE FINDER', 'LEAD BELLY', 'IRON CLAD',
          'MYSTERIOUS STRANGER'}
 
 
@@ -79,19 +79,19 @@ class TestPerks(BallHelpers):
         self.advance_time_and_run(.1)
         self.assertEqual('rads1', self.rads())
 
-    def test_toughness_saves_the_ball(self):
+    def test_iron_clad_saves_the_ball(self):
         self.start_game_and_plunge()
         self.advance_time_and_run(15)      # ball start save over
-        self.perk('toughness')
+        self.perk('iron_clad')
         self.assertEqual(15, self.player().perk_time)
-        self.assertTrue(self.machine.ball_saves.perk_toughness_save.enabled)
+        self.assertTrue(self.machine.ball_saves.perk_iron_clad_save.enabled)
         self.assertLightColor('shoot_again', 'lime')
         self.drain_ball()
         self.advance_time_and_run(5)
         self.assertEqual(1, self.player().ball)
         self.release_switch_and_run('s_shooter_lane', 1)
         self.advance_time_and_run(15)      # save over
-        self.assertFalse(self.machine.ball_saves.perk_toughness_save.enabled)
+        self.assertFalse(self.machine.ball_saves.perk_iron_clad_save.enabled)
         self.assertLightColor('shoot_again', 'off')
 
     def test_mysterious_stranger_pays_100000_once(self):
