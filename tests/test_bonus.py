@@ -52,3 +52,49 @@ class TestBonus(BallHelpers):
         self.machine.game.tilted = True
         self.end_ball()
         self.assertEqual([], self.entries)
+
+    # Dogmeat multiplier: the left stand-up
+
+    def stand(self, n=1):
+        for _ in range(n):
+            self.hit_and_release_switch('s_l_stand')
+            self.advance_time_and_run(.2)
+
+    def test_three_left_stand_up_hits_raise_the_multiplier(self):
+        self.start_game_and_plunge()
+        self.assertEqual(1, self.player().bonus_multiplier)
+        self.stand(2)
+        self.assertEqual(1, self.player().bonus_multiplier)
+        self.stand()
+        self.assertEqual(2, self.player().bonus_multiplier)
+        self.stand(3)
+        self.assertEqual(3, self.player().bonus_multiplier)
+
+    def test_multiplier_tops_out_at_5x(self):
+        self.start_game_and_plunge()
+        self.stand(20)
+        self.assertEqual(5, self.player().bonus_multiplier)
+
+    def test_multiplier_multiplies_the_bonus(self):
+        self.start_game_and_plunge()
+        self.stand(6)                       # 3X
+        self.player().loops = 3
+        self.player().caps_collected = 10
+        score = self.player().score
+        self.advance_time_and_run(15)
+        self.drain_ball()
+        self.advance_time_and_run(15)
+        self.assertEqual([('loops', 3000), ('caps', 1000), ('subtotal', 4000),
+                          ('multiplier', 3), ('total', 12000)], self.entries)
+        self.assertEqual(score + 12000, self.player().score)
+
+    def test_multiplier_starts_over_every_ball(self):
+        self.start_game_and_plunge()
+        self.stand(5)                       # 2X, and 2 hits toward 3X
+        self.end_ball()
+        self.advance_time_and_run(5)
+        self.assertEqual(2, self.player().ball)
+        self.assertEqual(1, self.player().bonus_multiplier)
+        self.release_switch_and_run('s_shooter_lane', 1)
+        self.stand()                        # progress didn't carry over
+        self.assertEqual(1, self.player().bonus_multiplier)

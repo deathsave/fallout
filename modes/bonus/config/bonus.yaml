@@ -8,6 +8,10 @@
 # Scoring is a placeholder until the real values are decided:
 #   - loops: 1,000 per loop (current_player.loops, a running total for the game)
 #   - caps: 100 per cap (current_player.caps_collected, the caps on hand)
+#
+# The intro (before the first entry) shows the Dogmeat multiplier
+# (bonus_multiplier, raised by the left stand-up in base.yaml). Above 1X,
+# MPF adds a subtotal and the multiplier before the total.
 mode_settings:
     display_delay_ms: 2000
     bonus_entries:
@@ -29,3 +33,12 @@ slide_player:
     bonus_entry:
         bonus_slide:
             action: update
+
+# The intro: the Dogmeat multiplier until the first entry, which comes
+# display_delay_ms after bonus_start. Added once bonus_slide exists, so it
+# isn't dropped for a slide that isn't there yet.
+widget_player:
+    slide_bonus_slide_created:
+        bonus_intro:
+            slide: bonus_slide
+            expire: 2s

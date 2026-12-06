@@ -53,6 +53,12 @@ slide_player:
             target: display2
 
 widget_player:
+    # Dogmeat multiplier going up: middle of display 1
+    logicblock_dogmeat_counter_complete:
+        dogmeat_multiplier:
+            slide: base_slide
+            priority: 11
+            expire: 2s
     # right ramp streak: above the fusion core popup, which the same ramp
     # may also bring up
     right_ramp_streak_award:
@@ -281,6 +287,13 @@ variable_player:
         right_ramp_streak:
             action: set
             int: 0
+        # the Dogmeat multiplier starts every ball at 1X
+        bonus_multiplier:
+            action: set
+            int: 1
+    # Dogmeat multiplier: every 3 left stand-up hits (dogmeat_counter)
+    logicblock_dogmeat_counter_complete:
+        bonus_multiplier: 1
     # Right ramp streak: back-to-back right ramps, each within 5 seconds of
     # the last (right_ramp_streak_timer), score 10,000 for the second, 20,000
     # for the third and so on, up to 100,000 a ramp
@@ -681,6 +694,17 @@ counters:
         starting_count: 0
         count_interval: 1
         count_complete_value: current_player.rad_spins_needed
+        reset_on_complete: true
+        disable_on_complete: false
+
+    # Dogmeat multiplier: every 3 hits on the left stand-up raise the
+    # end-of-ball bonus multiplier by 1X, up to 5X. Hits don't count at 5X.
+    # Starts over every ball, as the multiplier does.
+    dogmeat_counter:
+        count_events: l_stand_hit{current_player.bonus_multiplier<5}
+        starting_count: 0
+        count_interval: 1
+        count_complete_value: 3
         reset_on_complete: true
         disable_on_complete: false
 

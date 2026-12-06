@@ -536,6 +536,11 @@ machine_vars:
 player_vars:
     spinner_hits:
         initial_value: 0
+    # Dogmeat multiplier (base.yaml): the end-of-ball bonus multiplier,
+    # 1X-5X, raised by the left stand-up. MPF's bonus mode reads it by
+    # this name.
+    bonus_multiplier:
+        initial_value: 1
     # shown on display 2's status monitor (status_monitor slide)
     caps_collected:
         initial_value: 0
