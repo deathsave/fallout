@@ -10,7 +10,7 @@ class TestMutationMultiball(BallHelpers):
 
     def fill_rad_meter(self):
         for _ in range(10):
-            self.post_event('logicblock_rad_spin_sequence_complete')
+            self.post_event('logicblock_rad_level_counter_complete')
             self.advance_time_and_run(.1)
 
     def assertMultiballWithTwoBalls(self):

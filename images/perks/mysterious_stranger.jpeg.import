@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ca2dt1gt1uudl"
-path="res://.godot/imported/fortune_finder.png-f22a1b171be66a42fc4daab0589cffae.ctex"
+uid="uid://bg62l56e8wxac"
+path="res://.godot/imported/mysterious_stranger.jpeg-8062c61c95fa600671e2ee81c05b2c62.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://images/perks/fortune_finder.png"
-dest_files=["res://.godot/imported/fortune_finder.png-f22a1b171be66a42fc4daab0589cffae.ctex"]
+source_file="res://images/perks/mysterious_stranger.jpeg"
+dest_files=["res://.godot/imported/mysterious_stranger.jpeg-8062c61c95fa600671e2ee81c05b2c62.ctex"]
 
 [params]
 

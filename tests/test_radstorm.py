@@ -108,7 +108,7 @@ class TestRadstorm(BallHelpers):
         self.start_game_and_plunge()
         self.advance_time_and_run(15)
         for _ in range(8):
-            self.post_event('logicblock_rad_spin_sequence_complete')
+            self.post_event('logicblock_rad_level_counter_complete')
             self.advance_time_and_run(.1)
         self.assertEqual('rads8', self.rads())
         self.ramp(5)

@@ -1,11 +1,11 @@
 extends Control
 ## Perk roulette (widgets/perk_roulette.tscn): the perk names flicker past,
 ## slowing down, then land on the perk MPF picked (the hidden PerkVar /
-## DescVar labels, perk_name / perk_desc) with a little pop. Each perk's
+## DescVar labels, perk_spun / perk_spun_desc) with a little pop. Each perk's
 ## picture (images/perks, see PerkImages) flips along with its name.
 
-const PERKS := ["BLOODY MESS", "FORTUNE FINDER", "LEAD BELLY", "IRON CLAD",
-		"MYSTERIOUS STRANGER"]
+const PERKS := ["BLOODY MESS", "FORTUNE FINDER", "LEAD BELLY", "IRONCLAD",
+		"MYSTERIOUS STRANGER", "PERCEPTI-BOBBLE"]
 const SPIN_TIME := 1.4
 
 @onready var _name: Label = $Name

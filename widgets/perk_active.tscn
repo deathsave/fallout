@@ -83,3 +83,36 @@ offset_bottom = 10.0
 text = ""
 script = ExtResource("3")
 variable_name = "perk_time"
+
+[node name="BobbleIcon" type="TextureRect" parent="Hud"]
+layout_mode = 0
+offset_left = 900.0
+offset_top = 128.0
+offset_right = 960.0
+offset_bottom = 192.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BobbleName" type="Label" parent="Hud"]
+layout_mode = 0
+offset_left = 1040.0
+offset_top = 132.0
+offset_right = 1890.0
+offset_bottom = 188.0
+theme_override_colors/font_color = Color(0.67, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("2")
+theme_override_font_sizes/font_size = 30
+text = "PERCEPTI-BOBBLE"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="BobbleVar" type="Label" parent="Hud"]
+layout_mode = 0
+offset_right = 10.0
+offset_bottom = 10.0
+text = ""
+script = ExtResource("3")
+variable_name = "perk_bobble"

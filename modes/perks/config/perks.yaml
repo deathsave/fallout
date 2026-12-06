@@ -7,11 +7,20 @@
 #   BLOODY MESS          double scoring        30 seconds
 #   FORTUNE FINDER       double caps           30 seconds
 #   LEAD BELLY           no rads               30 seconds
-#   IRON CLAD            ball save             15 seconds
+#   IRONCLAD             ball save             15 seconds
 #   MYSTERIOUS STRANGER  100,000 at once
+#   PERCEPTI-BOBBLE      easier mode starts    rest of the ball
 #
-# One perk at a time: a new one replaces the one running. The perk's name
-# and time left show top right on display 1. Perks end with the ball.
+# One timed perk at a time: a new one replaces the one running. The perk's
+# name and time left show top right on display 1. Perks end with the ball.
+#
+# Percepti-Bobble isn't timed: it runs alongside whichever timed perk is
+# running (a new timed perk doesn't replace it) and lasts until the ball
+# ends. It cuts the shots to start VATS (1 bank drop instead of 2),
+# Radstorm (3 ramps instead of 5) and the rad meter (5 spins a level
+# instead of 10), by lowering the *_needed player variables the counters
+# in base.yaml read. Vault multiball is left alone. It doesn't come up
+# again on the roulette while it runs.
 #
 # Lead Belly is checked by the rad meter itself (base.yaml), which skips
 # its transitions while it runs.
@@ -26,8 +35,9 @@ random_event_player:
             - perk_bloody_mess
             - perk_fortune_finder
             - perk_lead_belly
-            - perk_iron_clad
+            - perk_ironclad
             - perk_mysterious_stranger
+            - perk_percepti_bobble{current_player.perk_bobble==0}
         force_different: true
         force_all: false
 
@@ -55,11 +65,11 @@ timers:
               action: restart
             - event: perk_lead_belly
               action: restart
-            - event: perk_iron_clad
+            - event: perk_ironclad
               action: stop
             - event: perk_mysterious_stranger
               action: stop
-    # Iron Clad (the length of its ball save)
+    # Ironclad (the length of its ball save)
     perk_save_timer:
         start_value: 15
         end_value: 0
@@ -73,7 +83,7 @@ timers:
               action: stop
             - event: perk_lead_belly
               action: stop
-            - event: perk_iron_clad
+            - event: perk_ironclad
               action: restart
             - event: perk_mysterious_stranger
               action: stop
@@ -91,17 +101,17 @@ timers:
               action: stop
             - event: perk_lead_belly
               action: stop
-            - event: perk_iron_clad
+            - event: perk_ironclad
               action: stop
             - event: perk_mysterious_stranger
               action: restart
 
 ball_saves:
-    perk_iron_clad_save:
+    perk_ironclad_save:
         active_time: 15s
         balls_to_save: -1
         auto_launch: true
-        enable_events: perk_iron_clad
+        enable_events: perk_ironclad
 
 variable_player:
     mode_perks_started:
@@ -111,6 +121,18 @@ variable_player:
         perk_desc:
             action: set
             string: ""
+        perk_bobble:
+            action: set
+            int: 0
+        vats_drops_needed:
+            action: set
+            int: 2
+        radstorm_ramps_needed:
+            action: set
+            int: 5
+        rad_spins_needed:
+            action: set
+            int: 10
     perk_over:
         perk_name:
             action: set
@@ -139,11 +161,23 @@ variable_player:
         perk_desc:
             action: set
             string: DOUBLE SCORING
+        perk_spun:
+            action: set
+            string: BLOODY MESS
+        perk_spun_desc:
+            action: set
+            string: DOUBLE SCORING
     perk_fortune_finder:
         perk_name:
             action: set
             string: FORTUNE FINDER
         perk_desc:
+            action: set
+            string: DOUBLE CAPS
+        perk_spun:
+            action: set
+            string: FORTUNE FINDER
+        perk_spun_desc:
             action: set
             string: DOUBLE CAPS
     perk_lead_belly:
@@ -153,11 +187,23 @@ variable_player:
         perk_desc:
             action: set
             string: NO RADS
-    perk_iron_clad:
+        perk_spun:
+            action: set
+            string: LEAD BELLY
+        perk_spun_desc:
+            action: set
+            string: NO RADS
+    perk_ironclad:
         perk_name:
             action: set
-            string: IRON CLAD
+            string: IRONCLAD
         perk_desc:
+            action: set
+            string: BALL SAVE
+        perk_spun:
+            action: set
+            string: IRONCLAD
+        perk_spun_desc:
             action: set
             string: BALL SAVE
     perk_mysterious_stranger:
@@ -167,7 +213,33 @@ variable_player:
         perk_desc:
             action: set
             string: 100,000
+        perk_spun:
+            action: set
+            string: MYSTERIOUS STRANGER
+        perk_spun_desc:
+            action: set
+            string: 100,000
         score: 100000
+    # leaves the timed perk (perk_name) alone
+    perk_percepti_bobble:
+        perk_spun:
+            action: set
+            string: PERCEPTI-BOBBLE
+        perk_spun_desc:
+            action: set
+            string: EASIER MODE STARTS
+        perk_bobble:
+            action: set
+            int: 1
+        vats_drops_needed:
+            action: set
+            int: 1
+        radstorm_ramps_needed:
+            action: set
+            int: 3
+        rad_spins_needed:
+            action: set
+            int: 5
     # Bloody Mess / Fortune Finder: whatever else scores, score it again.
     # (This mode's own scoring and power armor's doubling are left out, so
     # they don't feed each other.)
@@ -178,7 +250,7 @@ variable_player:
         caps_collected:
             int: change
 
-# shoot again lit while the Iron Clad save runs (a show, so the light goes
+# shoot again lit while the Ironclad save runs (a show, so the light goes
 # back to whatever it was when the save ends)
 shows:
     perk_save_light:
@@ -186,10 +258,10 @@ shows:
               shoot_again: lime
 
 show_player:
-    ball_save_perk_iron_clad_save_enabled:
+    ball_save_perk_ironclad_save_enabled:
         perk_save_light:
             action: play
-    ball_save_perk_iron_clad_save_disabled:
+    ball_save_perk_ironclad_save_disabled:
         perk_save_light:
             action: stop
 

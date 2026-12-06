@@ -2,8 +2,9 @@
 
 from tests.test_vault_multiball import BallHelpers
 
-PERKS = {'BLOODY MESS', 'FORTUNE FINDER', 'LEAD BELLY', 'IRON CLAD',
+TIMED = {'BLOODY MESS', 'FORTUNE FINDER', 'LEAD BELLY', 'IRONCLAD',
          'MYSTERIOUS STRANGER'}
+PERKS = TIMED | {'PERCEPTI-BOBBLE'}
 
 
 class TestPerks(BallHelpers):
@@ -32,7 +33,7 @@ class TestPerks(BallHelpers):
         self.mock_event('perk_spin')
         self.drop_bank()
         self.assertEventCalled('perk_spin')
-        self.assertIn(self.player().perk_name, PERKS)
+        self.assertIn(self.player().perk_spun, PERKS)
         self.assertEqual(1, self.player().perks_earned)
 
     def test_every_perk_comes_up(self):
@@ -41,7 +42,7 @@ class TestPerks(BallHelpers):
         for _ in range(40):
             self.post_event('perk_spin')
             self.advance_time_and_run(.1)
-            seen.add(self.player().perk_name)
+            seen.add(self.player().perk_spun)
         self.assertEqual(PERKS, seen)
 
     def test_bloody_mess_doubles_scoring_for_30_seconds(self):
@@ -70,28 +71,28 @@ class TestPerks(BallHelpers):
     def test_lead_belly_stops_rads(self):
         self.start_game_and_plunge()
         self.perk('lead_belly')
-        self.post_event('logicblock_rad_spin_sequence_complete')
+        self.post_event('logicblock_rad_level_counter_complete')
         self.post_event('radstorm_rad_dose')
         self.advance_time_and_run(.1)
         self.assertEqual('rads0', self.rads())
         self.advance_time_and_run(31)      # perk over: rads count again
-        self.post_event('logicblock_rad_spin_sequence_complete')
+        self.post_event('logicblock_rad_level_counter_complete')
         self.advance_time_and_run(.1)
         self.assertEqual('rads1', self.rads())
 
-    def test_iron_clad_saves_the_ball(self):
+    def test_ironclad_saves_the_ball(self):
         self.start_game_and_plunge()
         self.advance_time_and_run(15)      # ball start save over
-        self.perk('iron_clad')
+        self.perk('ironclad')
         self.assertEqual(15, self.player().perk_time)
-        self.assertTrue(self.machine.ball_saves.perk_iron_clad_save.enabled)
+        self.assertTrue(self.machine.ball_saves.perk_ironclad_save.enabled)
         self.assertLightColor('shoot_again', 'lime')
         self.drain_ball()
         self.advance_time_and_run(5)
         self.assertEqual(1, self.player().ball)
         self.release_switch_and_run('s_shooter_lane', 1)
         self.advance_time_and_run(15)      # save over
-        self.assertFalse(self.machine.ball_saves.perk_iron_clad_save.enabled)
+        self.assertFalse(self.machine.ball_saves.perk_ironclad_save.enabled)
         self.assertLightColor('shoot_again', 'off')
 
     def test_mysterious_stranger_pays_100000_once(self):
@@ -133,3 +134,89 @@ class TestPerks(BallHelpers):
         self.advance_time_and_run(5)
         self.assertEqual(2, self.player().ball)
         self.assertEqual('', self.player().perk_name)
+
+    # Percepti-Bobble
+
+    def ramp(self, n=1):
+        for _ in range(n):
+            self.hit_and_release_switch('s_left_ramp')
+            self.advance_time_and_run(.5)
+
+    def drop_vats_bank(self):
+        for letter in 'vats':
+            self.hit_switch_and_run('s_' + letter, 1)
+
+    def test_percepti_bobble_three_ramps_start_radstorm(self):
+        self.start_game_and_plunge()
+        self.advance_time_and_run(15)      # ball start save over
+        self.perk('percepti_bobble')
+        self.assertEqual('PERCEPTI-BOBBLE', self.player().perk_spun)
+        self.assertEqual('', self.player().perk_name, "not a timed perk")
+        self.ramp(2)
+        self.assertModeNotRunning('radstorm')
+        self.ramp()
+        self.assertModeRunning('radstorm')
+
+    def test_percepti_bobble_one_drop_starts_vats(self):
+        self.start_game_and_plunge()
+        self.perk('percepti_bobble')
+        self.drop_vats_bank()
+        self.assertModeRunning('vats')
+
+    def test_percepti_bobble_five_spins_a_rad(self):
+        self.start_game_and_plunge()
+        self.perk('percepti_bobble')
+        for _ in range(5):
+            self.hit_and_release_switch('s_rspinner')
+            self.advance_time_and_run(.1)
+        self.assertEqual('rads1', self.rads())
+
+    def test_percepti_bobble_counts_progress_already_made(self):
+        self.start_game_and_plunge()
+        self.advance_time_and_run(15)
+        self.ramp(4)
+        self.assertModeNotRunning('radstorm')
+        self.perk('percepti_bobble')
+        self.ramp()
+        self.assertModeRunning('radstorm')
+
+    def test_percepti_bobble_leaves_vault_multiball_alone(self):
+        self.start_game_and_plunge()
+        self.perk('percepti_bobble')
+        self.assertEqual(3, self.machine.multiball_locks.v_lock.config['balls_to_lock'])
+
+    def test_percepti_bobble_stacks_with_a_timed_perk(self):
+        self.start_game_and_plunge()
+        self.perk('bloody_mess')
+        self.perk('percepti_bobble')
+        self.assertEqual('BLOODY MESS', self.player().perk_name)
+        self.assertEqual(1, self.player().perk_bobble)
+        self.advance_time_and_run(5)
+        self.perk('lead_belly')            # replaces Bloody Mess only
+        self.assertEqual('LEAD BELLY', self.player().perk_name)
+        self.assertEqual(1, self.player().perk_bobble)
+        self.advance_time_and_run(40)      # timed perk over, bobble isn't
+        self.assertEqual('', self.player().perk_name)
+        self.assertEqual(1, self.player().perk_bobble)
+        self.assertEqual(3, self.player().radstorm_ramps_needed)
+
+    def test_percepti_bobble_not_spun_again_while_running(self):
+        self.start_game_and_plunge()
+        self.perk('percepti_bobble')
+        self.mock_event('perk_percepti_bobble')
+        for _ in range(40):
+            self.post_event('perk_spin')
+            self.advance_time_and_run(.1)
+        self.assertEventNotCalled('perk_percepti_bobble')
+
+    def test_percepti_bobble_ends_with_the_ball(self):
+        self.start_game_and_plunge()
+        self.advance_time_and_run(15)
+        self.perk('percepti_bobble')
+        self.drain_ball()
+        self.advance_time_and_run(5)
+        self.assertEqual(2, self.player().ball)
+        self.assertEqual(0, self.player().perk_bobble)
+        self.assertEqual(2, self.player().vats_drops_needed)
+        self.assertEqual(5, self.player().radstorm_ramps_needed)
+        self.assertEqual(10, self.player().rad_spins_needed)

@@ -23,7 +23,7 @@ cap per 5 spins). Each also drives a meter:
 
 | Spinner | Shot | Meter |
 | --- | --- | --- |
-| Right | `rad_spin` | `rad_spin_sequence`: 10 spins per rad level, 10 levels |
+| Right | `rad_spin` | `rad_level_counter`: 10 spins per rad level (5 with Percepti-Bobble), 10 levels |
 | Left | `med_spin` | `med_spin_sequence`: 15 spins per med level, 5 levels |
 | Center | `gun_spin` | sound only (`gat`) |
 

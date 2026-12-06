@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="1"]
 [ext_resource type="FontFile" path="res://fonts/ShareTechMono-Regular.ttf" id="2"]
 [ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_variable.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/goal_label.gd" id="4"]
 
 [node name="status_monitor" type="Control"]
 layout_mode = 3
@@ -116,10 +117,11 @@ theme_override_font_sizes/font_size = 220
 text = "0/5"
 horizontal_alignment = 1
 vertical_alignment = 1
-script = ExtResource("3")
-variable_name = "radstorm_ramps"
-template_string = "%s/5"
-initialize_empty = false
+script = ExtResource("4")
+count_var = "radstorm_ramps"
+goal_var = "radstorm_ramps_needed"
+default_goal = 5
+template = "%s/%s"
 
 [node name="VatsDrops" type="Label" parent="."]
 layout_mode = 0
@@ -133,10 +135,11 @@ theme_override_font_sizes/font_size = 60
 text = "VATS DROPS 0 / 2"
 horizontal_alignment = 1
 vertical_alignment = 1
-script = ExtResource("3")
-variable_name = "vats_drops"
-template_string = "VATS DROPS %s / 2"
-initialize_empty = false
+script = ExtResource("4")
+count_var = "vats_drops"
+goal_var = "vats_drops_needed"
+default_goal = 2
+template = "VATS DROPS %s / %s"
 
 [node name="DimV" type="Label" parent="."]
 layout_mode = 0

@@ -81,7 +81,7 @@ offset_right = 10.0
 offset_bottom = 10.0
 text = ""
 script = ExtResource("3")
-variable_name = "perk_name"
+variable_name = "perk_spun"
 
 [node name="DescVar" type="Label" parent="Roulette"]
 layout_mode = 0
@@ -89,4 +89,4 @@ offset_right = 10.0
 offset_bottom = 10.0
 text = ""
 script = ExtResource("3")
-variable_name = "perk_desc"
+variable_name = "perk_spun_desc"

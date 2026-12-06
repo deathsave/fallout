@@ -607,7 +607,8 @@ counters:
         count_events: left_ramp_hit{not mode.radstorm.active and not mode.vats.active and not mode.mutation_jackpot.active and not mode.vault_evacuation.active}, center_ramp_hit{not mode.radstorm.active and not mode.vats.active and not mode.mutation_jackpot.active and not mode.vault_evacuation.active}, right_ramp_hit{not mode.radstorm.active and not mode.vats.active and not mode.mutation_jackpot.active and not mode.vault_evacuation.active}
         starting_count: 0
         count_interval: 1
-        count_complete_value: 5
+        # 5, or 3 while Percepti-Bobble runs (modes/perks)
+        count_complete_value: current_player.radstorm_ramps_needed
         persist_state: true
         reset_on_complete: true
         disable_on_complete: false
@@ -619,13 +620,25 @@ counters:
         count_events: drop_target_bank_vats_down
         starting_count: 0
         count_interval: 1
-        count_complete_value: 2
+        # 2, or 1 while Percepti-Bobble runs (modes/perks)
+        count_complete_value: current_player.vats_drops_needed
         persist_state: true
         reset_on_complete: true
         disable_on_complete: false
 
     # Caps (from the 0.57 config): every 5 spins on any spinner collects
     # a cap, shown on display 2's status monitor
+    # Rad meter: right spinner spins per rad level (rad_meter_status). 10,
+    # or 5 while Percepti-Bobble runs (modes/perks). Not kept from ball to
+    # ball.
+    rad_level_counter:
+        count_events: rad_spin_hit
+        starting_count: 0
+        count_interval: 1
+        count_complete_value: current_player.rad_spins_needed
+        reset_on_complete: true
+        disable_on_complete: false
+
     caps_counter:
         count_events: s_lspinner_active, s_cspinner_active, s_rspinner_active
         starting_count: 0
@@ -733,34 +746,34 @@ state_machines:
         transitions:
             - source: rads0
               target: rads1
-              events: logicblock_rad_spin_sequence_complete{current_player.perk_name!="LEAD BELLY"}, radstorm_rad_dose{current_player.perk_name!="LEAD BELLY"}
+              events: logicblock_rad_level_counter_complete{current_player.perk_name!="LEAD BELLY"}, radstorm_rad_dose{current_player.perk_name!="LEAD BELLY"}
             - source: rads1
               target: rads2
-              events: logicblock_rad_spin_sequence_complete{current_player.perk_name!="LEAD BELLY"}, radstorm_rad_dose{current_player.perk_name!="LEAD BELLY"}
+              events: logicblock_rad_level_counter_complete{current_player.perk_name!="LEAD BELLY"}, radstorm_rad_dose{current_player.perk_name!="LEAD BELLY"}
             - source: rads2
               target: rads3
-              events: logicblock_rad_spin_sequence_complete{current_player.perk_name!="LEAD BELLY"}, radstorm_rad_dose{current_player.perk_name!="LEAD BELLY"}
+              events: logicblock_rad_level_counter_complete{current_player.perk_name!="LEAD BELLY"}, radstorm_rad_dose{current_player.perk_name!="LEAD BELLY"}
             - source: rads3
               target: rads4
-              events: logicblock_rad_spin_sequence_complete{current_player.perk_name!="LEAD BELLY"}, radstorm_rad_dose{current_player.perk_name!="LEAD BELLY"}
+              events: logicblock_rad_level_counter_complete{current_player.perk_name!="LEAD BELLY"}, radstorm_rad_dose{current_player.perk_name!="LEAD BELLY"}
             - source: rads4
               target: rads5
-              events: logicblock_rad_spin_sequence_complete{current_player.perk_name!="LEAD BELLY"}, radstorm_rad_dose{current_player.perk_name!="LEAD BELLY"}
+              events: logicblock_rad_level_counter_complete{current_player.perk_name!="LEAD BELLY"}, radstorm_rad_dose{current_player.perk_name!="LEAD BELLY"}
             - source: rads5
               target: rads6
-              events: logicblock_rad_spin_sequence_complete{current_player.perk_name!="LEAD BELLY"}, radstorm_rad_dose{current_player.perk_name!="LEAD BELLY"}
+              events: logicblock_rad_level_counter_complete{current_player.perk_name!="LEAD BELLY"}, radstorm_rad_dose{current_player.perk_name!="LEAD BELLY"}
             - source: rads6
               target: rads7
-              events: logicblock_rad_spin_sequence_complete{current_player.perk_name!="LEAD BELLY"}, radstorm_rad_dose{current_player.perk_name!="LEAD BELLY"}
+              events: logicblock_rad_level_counter_complete{current_player.perk_name!="LEAD BELLY"}, radstorm_rad_dose{current_player.perk_name!="LEAD BELLY"}
             - source: rads7
               target: rads8
-              events: logicblock_rad_spin_sequence_complete{current_player.perk_name!="LEAD BELLY"}, radstorm_rad_dose{current_player.perk_name!="LEAD BELLY"}
+              events: logicblock_rad_level_counter_complete{current_player.perk_name!="LEAD BELLY"}, radstorm_rad_dose{current_player.perk_name!="LEAD BELLY"}
             - source: rads8
               target: rads9
-              events: logicblock_rad_spin_sequence_complete{current_player.perk_name!="LEAD BELLY"}, radstorm_rad_dose{current_player.perk_name!="LEAD BELLY"}
+              events: logicblock_rad_level_counter_complete{current_player.perk_name!="LEAD BELLY"}, radstorm_rad_dose{current_player.perk_name!="LEAD BELLY"}
             - source: rads9
               target: rads10
-              events: logicblock_rad_spin_sequence_complete{current_player.perk_name!="LEAD BELLY"}, radstorm_rad_dose{current_player.perk_name!="LEAD BELLY"}
+              events: logicblock_rad_level_counter_complete{current_player.perk_name!="LEAD BELLY"}, radstorm_rad_dose{current_player.perk_name!="LEAD BELLY"}
             - source: rads10
               target: rads0
               events: reset_rad_meter, multiball_mutation_multiball_started, multiball_mutation_vault_multiball_started
@@ -819,20 +832,6 @@ state_machines:
 #additional logic or event flags
 
 sequences:
-    rad_spin_sequence:
-        reset_on_complete: true
-        disable_on_complete: false
-        events:  #counts 5 hits of the rad_spin shot (spinner rotatations)/completion
-            - rad_spin_hit
-            - rad_spin_hit
-            - rad_spin_hit
-            - rad_spin_hit
-            - rad_spin_hit
-            - rad_spin_hit
-            - rad_spin_hit
-            - rad_spin_hit
-            - rad_spin_hit
-            - rad_spin_hit
     med_spin_sequence:
         reset_on_complete: true
         disable_on_complete: false

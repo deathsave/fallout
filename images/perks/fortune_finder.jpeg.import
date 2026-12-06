@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dvc0ip1bg65ap"
-path="res://.godot/imported/bloody_mess.jpg-f10dc3b9cc42040f54edecd23042a2fa.ctex"
+uid="uid://cjyja26cbup6d"
+path="res://.godot/imported/fortune_finder.jpeg-96509248a3a193a427aee312b5ba1336.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://images/perks/bloody_mess.jpg"
-dest_files=["res://.godot/imported/bloody_mess.jpg-f10dc3b9cc42040f54edecd23042a2fa.ctex"]
+source_file="res://images/perks/fortune_finder.jpeg"
+dest_files=["res://.godot/imported/fortune_finder.jpeg-96509248a3a193a427aee312b5ba1336.ctex"]
 
 [params]
 
