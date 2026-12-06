@@ -6,7 +6,7 @@
 #
 #   BLOODY MESS          double scoring        30 seconds
 #   FORTUNE FINDER       double caps           30 seconds
-#   LEAD BELLY           no rads               30 seconds
+#   RADIATION POWER      +10% per rad level    30 seconds
 #   IRONCLAD             ball save             15 seconds
 #   MYSTERIOUS STRANGER  100,000 at once
 #   PERCEPTI-BOBBLE      easier mode starts    rest of the ball
@@ -22,8 +22,8 @@
 # in base.yaml read. Vault multiball is left alone. It doesn't come up
 # again on the roulette while it runs.
 #
-# Lead Belly is checked by the rad meter itself (base.yaml), which skips
-# its transitions while it runs.
+# Radiation Power scores 10% more for every level lit on the rad meter
+# (rad_level, set by the rad meter in base.yaml): 3 levels, +30%.
 
 mode:
     start_events: ball_started
@@ -34,7 +34,7 @@ random_event_player:
         events:
             - perk_bloody_mess
             - perk_fortune_finder
-            - perk_lead_belly
+            - perk_radiation_power
             - perk_ironclad
             - perk_mysterious_stranger
             - perk_percepti_bobble{current_player.perk_bobble==0}
@@ -51,7 +51,7 @@ timers:
     # Seconds left on the current perk, one timer per length so a restart
     # reports the right time at once. Each perk starts its own and stops
     # the others (a new perk replaces the running one).
-    # Bloody Mess, Fortune Finder, Lead Belly
+    # Bloody Mess, Fortune Finder, Radiation Power
     perk_long_timer:
         start_value: 30
         end_value: 0
@@ -63,7 +63,7 @@ timers:
               action: restart
             - event: perk_fortune_finder
               action: restart
-            - event: perk_lead_belly
+            - event: perk_radiation_power
               action: restart
             - event: perk_ironclad
               action: stop
@@ -81,7 +81,7 @@ timers:
               action: stop
             - event: perk_fortune_finder
               action: stop
-            - event: perk_lead_belly
+            - event: perk_radiation_power
               action: stop
             - event: perk_ironclad
               action: restart
@@ -99,7 +99,7 @@ timers:
               action: stop
             - event: perk_fortune_finder
               action: stop
-            - event: perk_lead_belly
+            - event: perk_radiation_power
               action: stop
             - event: perk_ironclad
               action: stop
@@ -180,19 +180,19 @@ variable_player:
         perk_spun_desc:
             action: set
             string: DOUBLE CAPS
-    perk_lead_belly:
+    perk_radiation_power:
         perk_name:
             action: set
-            string: LEAD BELLY
+            string: RADIATION POWER
         perk_desc:
             action: set
-            string: NO RADS
+            string: +10% PER RAD LEVEL
         perk_spun:
             action: set
-            string: LEAD BELLY
+            string: RADIATION POWER
         perk_spun_desc:
             action: set
-            string: NO RADS
+            string: +10% PER RAD LEVEL
     perk_ironclad:
         perk_name:
             action: set
@@ -246,6 +246,11 @@ variable_player:
     player_score{current_player.perk_name=="BLOODY MESS" and change>0 and source!="perks" and source!="power_armor"}:
         score:
             int: change
+    # Radiation Power: 10% of whatever else scores per rad level (left out
+    # as above)
+    player_score{current_player.perk_name=="RADIATION POWER" and change>0 and source!="perks" and source!="power_armor"}:
+        score:
+            int: change * current_player.rad_level // 10
     player_caps_collected{current_player.perk_name=="FORTUNE FINDER" and change>0 and source!="perks"}:
         caps_collected:
             int: change

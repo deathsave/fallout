@@ -619,6 +619,9 @@ player_vars:
     perk_spun_desc:
         initial_value: ""
         value_type: str
+    # rad meter level 0-10 (rad_meter_status in base.yaml)
+    rad_level:
+        initial_value: 0
     # Percepti-Bobble: 1 while it runs (the rest of the ball)
     perk_bobble:
         initial_value: 0

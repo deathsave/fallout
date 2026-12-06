@@ -4,7 +4,7 @@ extends Control
 ## DescVar labels, perk_spun / perk_spun_desc) with a little pop. Each perk's
 ## picture (images/perks, see PerkImages) flips along with its name.
 
-const PERKS := ["BLOODY MESS", "FORTUNE FINDER", "LEAD BELLY", "IRONCLAD",
+const PERKS := ["BLOODY MESS", "FORTUNE FINDER", "RADIATION POWER", "IRONCLAD",
 		"MYSTERIOUS STRANGER", "PERCEPTI-BOBBLE"]
 const SPIN_TIME := 1.4
 

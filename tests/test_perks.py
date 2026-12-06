@@ -2,7 +2,7 @@
 
 from tests.test_vault_multiball import BallHelpers
 
-TIMED = {'BLOODY MESS', 'FORTUNE FINDER', 'LEAD BELLY', 'IRONCLAD',
+TIMED = {'BLOODY MESS', 'FORTUNE FINDER', 'RADIATION POWER', 'IRONCLAD',
          'MYSTERIOUS STRANGER'}
 PERKS = TIMED | {'PERCEPTI-BOBBLE'}
 
@@ -68,17 +68,34 @@ class TestPerks(BallHelpers):
         self.advance_time_and_run(.1)
         self.assertEqual(before + 10, self.player().caps_collected)
 
-    def test_lead_belly_stops_rads(self):
+    def spin_score(self):
+        """Points for one right spinner spin."""
+        before = self.player().score
+        self.hit_and_release_switch('s_rspinner')
+        self.advance_time_and_run(.1)
+        return self.player().score - before
+
+    def test_radiation_power_adds_10_percent_per_rad_level(self):
         self.start_game_and_plunge()
-        self.perk('lead_belly')
+        for _ in range(3):
+            self.post_event('logicblock_rad_level_counter_complete')
+            self.advance_time_and_run(.1)
+        self.assertEqual('rads3', self.rads())
+        self.assertEqual(3, self.player().rad_level)
+        self.perk('radiation_power')
+        self.assertEqual('+10% PER RAD LEVEL', self.player().perk_desc)
+        self.assertEqual(30, self.player().perk_time)
+        self.assertEqual(130, self.spin_score())
         self.post_event('logicblock_rad_level_counter_complete')
-        self.post_event('radstorm_rad_dose')
         self.advance_time_and_run(.1)
-        self.assertEqual('rads0', self.rads())
-        self.advance_time_and_run(31)      # perk over: rads count again
-        self.post_event('logicblock_rad_level_counter_complete')
-        self.advance_time_and_run(.1)
-        self.assertEqual('rads1', self.rads())
+        self.assertEqual(140, self.spin_score(), "rads still go up")
+        self.advance_time_and_run(31)      # perk over
+        self.assertEqual(100, self.spin_score())
+
+    def test_radiation_power_adds_nothing_with_no_rads(self):
+        self.start_game_and_plunge()
+        self.perk('radiation_power')
+        self.assertEqual(100, self.spin_score())
 
     def test_ironclad_saves_the_ball(self):
         self.start_game_and_plunge()
@@ -109,10 +126,10 @@ class TestPerks(BallHelpers):
         self.start_game_and_plunge()
         self.perk('bloody_mess')
         self.advance_time_and_run(20)
-        self.perk('lead_belly')
-        self.assertEqual('LEAD BELLY', self.player().perk_name)
+        self.perk('radiation_power')
+        self.assertEqual('RADIATION POWER', self.player().perk_name)
         self.advance_time_and_run(20)      # a fresh 30 seconds
-        self.assertEqual('LEAD BELLY', self.player().perk_name)
+        self.assertEqual('RADIATION POWER', self.player().perk_name)
         before = self.player().score
         self.hit_and_release_switch('s_rspinner')
         self.advance_time_and_run(.1)
@@ -192,8 +209,8 @@ class TestPerks(BallHelpers):
         self.assertEqual('BLOODY MESS', self.player().perk_name)
         self.assertEqual(1, self.player().perk_bobble)
         self.advance_time_and_run(5)
-        self.perk('lead_belly')            # replaces Bloody Mess only
-        self.assertEqual('LEAD BELLY', self.player().perk_name)
+        self.perk('radiation_power')            # replaces Bloody Mess only
+        self.assertEqual('RADIATION POWER', self.player().perk_name)
         self.assertEqual(1, self.player().perk_bobble)
         self.advance_time_and_run(40)      # timed perk over, bobble isn't
         self.assertEqual('', self.player().perk_name)

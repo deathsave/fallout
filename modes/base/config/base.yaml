@@ -192,6 +192,51 @@ light_player:
 
 
 variable_player:
+    # the rad meter's level as a number (rad_meter_status below)
+    rad_level_0:
+        rad_level:
+            action: set
+            int: 0
+    rad_level_1:
+        rad_level:
+            action: set
+            int: 1
+    rad_level_2:
+        rad_level:
+            action: set
+            int: 2
+    rad_level_3:
+        rad_level:
+            action: set
+            int: 3
+    rad_level_4:
+        rad_level:
+            action: set
+            int: 4
+    rad_level_5:
+        rad_level:
+            action: set
+            int: 5
+    rad_level_6:
+        rad_level:
+            action: set
+            int: 6
+    rad_level_7:
+        rad_level:
+            action: set
+            int: 7
+    rad_level_8:
+        rad_level:
+            action: set
+            int: 8
+    rad_level_9:
+        rad_level:
+            action: set
+            int: 9
+    rad_level_10:
+        rad_level:
+            action: set
+            int: 10
     skill_shot_made:
         # the value of the shot that was lit, set in skill_shot.yaml
         score: current_player.skill_shot_value
@@ -691,7 +736,9 @@ multiball_locks:
         disable_events: multiball_lock_v_lock_full, multiball_mutation_multiball_started, multiball_mutation_vault_multiball_started
 
 state_machines:
-    # Rads don't go up while the Lead Belly perk (modes/perks) runs
+    # Each level posts rad_level_<n> when it starts, which sets the
+    # rad_level player variable (the Radiation Power perk, modes/perks,
+    # scores 10% more per level)
     rad_meter_status:
         persist_state: true #so this will hold state across balls
         starting_state: rads0
@@ -701,79 +748,89 @@ state_machines:
                 show_when_active:
                     show: rad_level0_show
                     show_tokens: None
+                events_when_started: rad_level_0
             rads1:
                 show_when_active:
                     show: rad_level1_show
                     show_tokens: None
+                events_when_started: rad_level_1
             rads2:
                 show_when_active:
                     show: rad_level2_show
                     show_tokens: None
+                events_when_started: rad_level_2
             rads3:
                 show_when_active:
                     show: rad_level3_show
                     show_tokens: None
+                events_when_started: rad_level_3
             rads4:
                 show_when_active:
                     show: rad_level4_show
                     show_tokens: None
+                events_when_started: rad_level_4
             rads5:
                 show_when_active:
                     show: rad_level5_show
                     show_tokens: None
+                events_when_started: rad_level_5
             rads6:
                 show_when_active:
                     show: rad_level6_show
                     show_tokens: None
+                events_when_started: rad_level_6
             rads7:
                 show_when_active:
                     show: rad_level7_show
                     show_tokens: None
+                events_when_started: rad_level_7
             rads8:
                 show_when_active:
                     show: rad_level8_show
                     show_tokens: None
+                events_when_started: rad_level_8
             rads9:
                 show_when_active:
                     show: rad_level9_show
                     show_tokens: None
+                events_when_started: rad_level_9
             rads10:
                 show_when_active:
                     show: rad_level10_show
                     show_tokens: None
-                events_when_started: rad_meter_full
+                events_when_started: rad_level_10, rad_meter_full
                 #etc
         transitions:
             - source: rads0
               target: rads1
-              events: logicblock_rad_level_counter_complete{current_player.perk_name!="LEAD BELLY"}, radstorm_rad_dose{current_player.perk_name!="LEAD BELLY"}
+              events: logicblock_rad_level_counter_complete, radstorm_rad_dose
             - source: rads1
               target: rads2
-              events: logicblock_rad_level_counter_complete{current_player.perk_name!="LEAD BELLY"}, radstorm_rad_dose{current_player.perk_name!="LEAD BELLY"}
+              events: logicblock_rad_level_counter_complete, radstorm_rad_dose
             - source: rads2
               target: rads3
-              events: logicblock_rad_level_counter_complete{current_player.perk_name!="LEAD BELLY"}, radstorm_rad_dose{current_player.perk_name!="LEAD BELLY"}
+              events: logicblock_rad_level_counter_complete, radstorm_rad_dose
             - source: rads3
               target: rads4
-              events: logicblock_rad_level_counter_complete{current_player.perk_name!="LEAD BELLY"}, radstorm_rad_dose{current_player.perk_name!="LEAD BELLY"}
+              events: logicblock_rad_level_counter_complete, radstorm_rad_dose
             - source: rads4
               target: rads5
-              events: logicblock_rad_level_counter_complete{current_player.perk_name!="LEAD BELLY"}, radstorm_rad_dose{current_player.perk_name!="LEAD BELLY"}
+              events: logicblock_rad_level_counter_complete, radstorm_rad_dose
             - source: rads5
               target: rads6
-              events: logicblock_rad_level_counter_complete{current_player.perk_name!="LEAD BELLY"}, radstorm_rad_dose{current_player.perk_name!="LEAD BELLY"}
+              events: logicblock_rad_level_counter_complete, radstorm_rad_dose
             - source: rads6
               target: rads7
-              events: logicblock_rad_level_counter_complete{current_player.perk_name!="LEAD BELLY"}, radstorm_rad_dose{current_player.perk_name!="LEAD BELLY"}
+              events: logicblock_rad_level_counter_complete, radstorm_rad_dose
             - source: rads7
               target: rads8
-              events: logicblock_rad_level_counter_complete{current_player.perk_name!="LEAD BELLY"}, radstorm_rad_dose{current_player.perk_name!="LEAD BELLY"}
+              events: logicblock_rad_level_counter_complete, radstorm_rad_dose
             - source: rads8
               target: rads9
-              events: logicblock_rad_level_counter_complete{current_player.perk_name!="LEAD BELLY"}, radstorm_rad_dose{current_player.perk_name!="LEAD BELLY"}
+              events: logicblock_rad_level_counter_complete, radstorm_rad_dose
             - source: rads9
               target: rads10
-              events: logicblock_rad_level_counter_complete{current_player.perk_name!="LEAD BELLY"}, radstorm_rad_dose{current_player.perk_name!="LEAD BELLY"}
+              events: logicblock_rad_level_counter_complete, radstorm_rad_dose
             - source: rads10
               target: rads0
               events: reset_rad_meter, multiball_mutation_multiball_started, multiball_mutation_vault_multiball_started
