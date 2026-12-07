@@ -1,8 +1,9 @@
 #config_version=6
 ##! mode: radstorm
 #
-# Radstorm - a hurry-up. Every 5 ramps (any of the three, counted per player
-# across balls by radstorm_ramp_counter in base) starts a storm.
+# Radstorm - a hurry-up. Every 5 left ramps (only the left ramp counts;
+# counted per player across balls by radstorm_ramp_counter in base) starts
+# a storm.
 #
 # The storm is worth 500,000 and falls by 16,000 a second to 100,000 over
 # 25 seconds; any ramp collects it (display 1 shows the value). Meanwhile
@@ -13,7 +14,7 @@
 #
 # The storm blows over when the 25 seconds run out (no award). It also ends
 # when a multiball starts, since the multiballs use the ramps for jackpots.
-# Ramps don't count toward the next storm during a storm, VATS or a
+# Left ramps don't count toward the next storm during a storm, VATS or a
 # multiball.
 
 mode:

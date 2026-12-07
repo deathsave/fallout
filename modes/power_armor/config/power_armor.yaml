@@ -7,16 +7,17 @@
 # per player from ball to ball. Right ramps don't collect cores during a
 # multiball (the multiballs use the ramps for their jackpots).
 #
-# The third core engages POWER ARMOR for 20 seconds:
+# The third core engages POWER ARMOR with a full core, 30 seconds:
 #   - every drain is saved
 #   - the next mode you start (VATS, Radstorm, mutation multiball or
 #     vault multiball) scores double for as long as it runs; it waits for
 #     that mode, even across balls
 # The armor runs on the core: the helmet lights show its time left (all 9
 # = 30 seconds, about 3 seconds a light) and go out one by one as it runs
-# down. Each right ramp while the armor is on adds 3 seconds (up to 30),
-# lighting the helmet back up; drain saves included. When the time runs
-# out the core is empty again.
+# down, and display 1 shows it as a percentage (POWER ARMOR 80%). Each
+# right ramp while the armor is on tops the core back up by 3 seconds (up
+# to full), lighting the helmet back up; drain saves included. When the
+# core runs out it's empty again.
 #
 # The first time a player engages it, display 1 plays the suit-up clip
 # (animations/power_armor_suit_up, 3.2 seconds, with its sound) before
@@ -74,7 +75,7 @@ state_machines:
 
 timers:
     power_armor_timer:
-        start_value: 20
+        start_value: 30
         end_value: 0
         direction: down
         tick_interval: 1s
@@ -187,10 +188,10 @@ shows:
 show_player:
     # armor on: one helmet light per ~3.3 seconds left (all 9 = 30
     # seconds). Every level plays under the same key, so each replaces the
-    # last. Engaging (20 seconds) lights 6; a ramp's 3 seconds adds about
-    # one; the timer's time_added event redraws it at once.
+    # last. Engaging (a full core) lights all 9; a ramp's 3 seconds adds
+    # about one; the timer's time_added event redraws it at once.
     power_armor_engaged:
-        armor_core_6:
+        armor_core_9:
             key: armor_core
     timer_power_armor_timer_tick{ticks>0 and ticks<=3}:
         armor_core_1:

@@ -74,7 +74,7 @@ class TestRightRampArmor(BallHelpers):
     def engage(self):
         self.start_game_and_plunge()
         self.advance_time_and_run(15)       # ball start save over
-        for _ in range(5):
+        for _ in range(3):
             self.post_event('power_armor_charge')
             self.advance_time_and_run(.1)
         self.assertEqual('armor', self.machine.state_machines.fusion_core.state)
@@ -100,9 +100,10 @@ class TestRightRampArmor(BallHelpers):
 
     def test_extended_armor_keeps_saving_drains(self):
         self.engage()
-        self.hit_and_release_switch('s_right_ramp')   # 23 seconds
+        self.advance_time_and_run(10)                 # 20 seconds left
+        self.hit_and_release_switch('s_right_ramp')   # 23
         self.advance_time_and_run(.1)
-        self.hit_and_release_switch('s_right_ramp')   # 26 seconds
+        self.hit_and_release_switch('s_right_ramp')   # 26
         self.advance_time_and_run(21)                 # past the old 20
         self.assertEqual('armor', self.machine.state_machines.fusion_core.state)
         self.assertTrue(self.machine.ball_saves.power_armor_save.enabled)

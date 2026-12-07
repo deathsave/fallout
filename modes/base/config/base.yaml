@@ -658,11 +658,12 @@ counters:
         reset_on_complete: true
         disable_on_complete: false
 
-    # Radstorm (modes/radstorm): every 5 ramps starts a storm. Kept per
-    # player from ball to ball; ramps don't count during a storm, VATS or a
-    # multiball (the multiballs use the ramps for their jackpots).
+    # Radstorm (modes/radstorm): every 5 left ramps starts a storm (the
+    # center and right ramps don't count). Kept per player from ball to
+    # ball; left ramps don't count during a storm, VATS or a multiball (the
+    # multiballs use the ramps for their jackpots).
     radstorm_ramp_counter:
-        count_events: left_ramp_hit{not mode.radstorm.active and not mode.vats.active and not mode.mutation_jackpot.active and not mode.vault_evacuation.active}, center_ramp_hit{not mode.radstorm.active and not mode.vats.active and not mode.mutation_jackpot.active and not mode.vault_evacuation.active}, right_ramp_hit{not mode.radstorm.active and not mode.vats.active and not mode.mutation_jackpot.active and not mode.vault_evacuation.active}
+        count_events: left_ramp_hit{not mode.radstorm.active and not mode.vats.active and not mode.mutation_jackpot.active and not mode.vault_evacuation.active}
         starting_count: 0
         count_interval: 1
         # 5, or 3 while Percepti-Bobble runs (modes/perks)

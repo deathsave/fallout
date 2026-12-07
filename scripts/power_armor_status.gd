@@ -1,10 +1,13 @@
 extends Control
 ## Power armor status, top right on display 1 under the running perk
 ## (widgets/power_armor_status.tscn). Reads the hidden MPFVariable labels:
-##   armor on:           POWER ARMOR  17s
+##   armor on:           POWER ARMOR  57%   (core left: 30 s is 100%)
 ##   2X waiting:         POWER ARMOR: NEXT MODE 2X
 ##   doubling a mode:    POWER ARMOR: VATS 2X
 ## and hides itself otherwise.
+
+## a full fusion core: the armor's 30 seconds (modes/power_armor)
+const FULL_CORE := 30.0
 
 @onready var _line: Label = $Line
 @onready var _time_var: Label = $TimeVar
@@ -20,10 +23,16 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	var text := ""
 	if _time_var.text.is_valid_int() and int(_time_var.text) > 0:
-		text = "POWER ARMOR  %ss" % _time_var.text
+		text = "POWER ARMOR  %d%%" % percent_left(int(_time_var.text))
 	elif _boost_var.text != "":
 		text = "POWER ARMOR: %s 2X" % _boost_var.text
 	elif _ready_var.text == "1":
 		text = "POWER ARMOR: NEXT MODE 2X"
 	_line.text = text
 	_line.visible = text != ""
+
+
+## Seconds of armor left as a percentage of a full core, rounded up so
+## the last second still reads 4%.
+static func percent_left(seconds: int) -> int:
+	return clampi(ceili(seconds * 100.0 / FULL_CORE), 0, 100)

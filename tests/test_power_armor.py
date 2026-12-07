@@ -49,7 +49,7 @@ class TestPowerArmor(BallHelpers):
         self.assertEqual(1, self.player().armor_boost_ready)
         self.assertTrue(self.machine.ball_saves.power_armor_save.enabled)
         self.assertLightColor('shoot_again', 'lime')
-        self.assertTrue(self.player().armor_time >= 19)
+        self.assertTrue(self.player().armor_time >= 29)
 
     def test_third_right_ramp_engages_it(self):
         self.start_game_and_plunge()
@@ -57,8 +57,11 @@ class TestPowerArmor(BallHelpers):
         self.assertEqual('core2', self.core())
         self.right_ramp()
         self.assertEqual('armor', self.core())
-        # two more ramps (5 in all) start a Radstorm, which takes the 2X
-        self.right_ramp(2)
+        self.assertModeNotRunning('radstorm')   # right ramps don't count
+        # 5 left ramps start a Radstorm, which takes the 2X
+        for _ in range(5):
+            self.hit_and_release_switch('s_left_ramp')
+            self.advance_time_and_run(.5)
         self.assertModeRunning('radstorm')
         self.assertEqual('RADSTORM', self.player().armor_boost)
 
@@ -68,7 +71,7 @@ class TestPowerArmor(BallHelpers):
         self.advance_time_and_run(5)
         self.assertEqual(1, self.player().ball)
         self.release_switch_and_run('s_shooter_lane', 1)
-        self.advance_time_and_run(16)     # 20 seconds up
+        self.advance_time_and_run(26)     # 30 seconds up
         self.assertEqual('core0', self.core())
         self.assertEqual(0, self.player().fusion_charge)
         self.assertFalse(self.machine.ball_saves.power_armor_save.enabled)
@@ -78,6 +81,7 @@ class TestPowerArmor(BallHelpers):
 
     def test_ramps_dont_charge_while_the_armor_is_on(self):
         self.engage()
+        self.advance_time_and_run(10)
         self.right_ramp(2)                # no charge, but +3 seconds each
         self.assertEqual('armor', self.core())
         self.advance_time_and_run(27)
@@ -104,7 +108,7 @@ class TestPowerArmor(BallHelpers):
 
     def test_next_mode_scores_double(self):
         self.engage()
-        self.advance_time_and_run(21)     # armor off, 2X still waiting
+        self.advance_time_and_run(31)     # armor off, 2X still waiting
         self.machine.modes.vats.start()   # the center spinner is never its target
         self.advance_time_and_run(.1)
         self.assertEqual('VATS', self.player().armor_boost)
@@ -123,7 +127,7 @@ class TestPowerArmor(BallHelpers):
 
     def test_double_waits_across_balls_for_the_next_mode(self):
         self.engage()
-        self.advance_time_and_run(21)
+        self.advance_time_and_run(31)
         self.drain_ball()
         self.advance_time_and_run(5)
         self.release_switch_and_run('s_shooter_lane', 1)
@@ -169,7 +173,7 @@ class TestPowerArmor(BallHelpers):
 
     def test_later_engages_skip_the_clip(self):
         self.engage()
-        self.advance_time_and_run(25)      # first armor over
+        self.advance_time_and_run(35)      # first armor over
         self.assertEqual(1, self.player().power_armor_suited)
         self.mock_event('power_armor_suit_up')
         for _ in range(3):
@@ -182,7 +186,7 @@ class TestPowerArmor(BallHelpers):
         self.engage()
         self.advance_time_and_run(4)
         self.assertEqual(1, self.player().power_armor_suited)
-        self.advance_time_and_run(20)
+        self.advance_time_and_run(30)
         self.drain_ball()
         self.advance_time_and_run(5)
         self.assertEqual(2, self.player().ball)
@@ -199,8 +203,8 @@ class TestPowerArmor(BallHelpers):
 
     def test_helmet_shows_the_armor_time_left(self):
         self.engage()
-        self.assertEqual(HELMET[:6], self.cyan())      # 20 s
-        self.advance_time_and_run(5)                   # about 15 s left
+        self.assertEqual(HELMET, self.cyan())          # full core, 30 s
+        self.advance_time_and_run(15)                  # about 15 s left
         self.assertEqual(HELMET[:5], self.cyan())
         self.right_ramp(2)                             # +6 s
         self.assertIn(len(self.cyan()), (6, 7))
@@ -208,7 +212,7 @@ class TestPowerArmor(BallHelpers):
 
     def test_helmet_runs_down_to_dark(self):
         self.engage()
-        self.advance_time_and_run(18.5)                # about 1 s left
+        self.advance_time_and_run(28.5)                # about 1 s left
         self.assertEqual(HELMET[:1], self.cyan())
         self.advance_time_and_run(2)
         self.assertEqual('core0', self.core())

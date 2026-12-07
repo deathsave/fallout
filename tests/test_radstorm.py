@@ -32,18 +32,24 @@ class TestRadstorm(BallHelpers):
             seen.add(str(self.machine.lights[light].get_color()))
         return seen
 
-    def test_five_ramps_start_a_storm(self):
+    def test_five_left_ramps_start_a_storm(self):
         self.start_game_and_plunge()
-        for n, switch in enumerate(self.RAMPS * 2, 1):
-            if n == 5:
-                break
-            self.ramp(switch=switch)
+        for n in range(1, 5):
+            self.ramp()
             self.assertEqual(n, self.player().radstorm_ramps)
         self.assertModeNotRunning('radstorm')
         self.ramp()
         self.assertModeRunning('radstorm')
         self.assertEqual(0, self.player().radstorm_ramps)
         self.assertTrue(self.player().radstorm_value >= 490000)
+
+    def test_center_and_right_ramps_dont_count(self):
+        self.start_game_and_plunge()
+        self.advance_time_and_run(15)
+        self.ramp(5, 's_center_ramp')
+        self.ramp(2, 's_right_ramp')
+        self.assertEqual(0, self.player().radstorm_ramps)
+        self.assertModeNotRunning('radstorm')
 
     def test_ramps_flash_during_the_storm(self):
         self.start_storm()
