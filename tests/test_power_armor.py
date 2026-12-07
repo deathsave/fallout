@@ -150,3 +150,38 @@ class TestPowerArmor(BallHelpers):
         self.assertEqual(2, self.player().ball)
         self.assertEqual('core0', self.core())
         self.assertEqual(0, self.player().fusion_charge)
+
+    # suit-up clip and the dashboard (first engage only)
+
+    def test_first_engage_plays_the_suit_up_clip_then_suits_up(self):
+        self.start_game_and_plunge()
+        self.mock_event('power_armor_suit_up')
+        self.advance_time_and_run(15)
+        for _ in range(5):
+            self.post_event('power_armor_charge')
+            self.advance_time_and_run(.1)
+        self.assertEventCalled('power_armor_suit_up')
+        self.assertEqual(0, self.player().power_armor_suited, "clip playing")
+        self.advance_time_and_run(3.5)
+        self.assertEqual(1, self.player().power_armor_suited)
+
+    def test_later_engages_skip_the_clip(self):
+        self.engage()
+        self.advance_time_and_run(25)      # first armor over
+        self.assertEqual(1, self.player().power_armor_suited)
+        self.mock_event('power_armor_suit_up')
+        for _ in range(5):
+            self.post_event('power_armor_charge')
+            self.advance_time_and_run(.1)
+        self.assertEqual('armor', self.core())
+        self.assertEventNotCalled('power_armor_suit_up')
+
+    def test_suited_holds_across_balls(self):
+        self.engage()
+        self.advance_time_and_run(4)
+        self.assertEqual(1, self.player().power_armor_suited)
+        self.advance_time_and_run(20)
+        self.drain_ball()
+        self.advance_time_and_run(5)
+        self.assertEqual(2, self.player().ball)
+        self.assertEqual(1, self.player().power_armor_suited)

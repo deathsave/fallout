@@ -15,6 +15,13 @@
 # While the armor is on, each right ramp adds 3 seconds to it (up to 30
 # seconds left), drain saves included. The helmet chases cyan while the
 # armor is on; then the core is empty again.
+#
+# The first time a player engages it, display 1 plays the suit-up clip
+# (animations/power_armor_suit_up, 3.2 seconds, with its sound) before
+# the POWER ARMOR ENGAGED popup, and then swaps the bottom of the screen
+# from the HUD strip to the power armor dashboard for the rest of the
+# game (power_armor_suited, read by scripts/base_dashboard.gd). Later
+# engages skip the clip.
 
 mode:
     start_events: ball_started
@@ -24,6 +31,9 @@ event_player:
     right_ramp_hit{not mode.mutation_jackpot.active and not mode.vault_evacuation.active and current_player.state_machine_fusion_core!="armor"}: power_armor_charge
     # armor on: more time (not the ramp that engages it, which reads core4)
     right_ramp_hit{current_player.state_machine_fusion_core=="armor"}: power_armor_extend
+    # first engage: the suit-up clip, then suited when it's over
+    power_armor_engaged{current_player.power_armor_suited==0}: power_armor_suit_up
+    power_armor_suit_up: power_armor_suited|3200ms
 
 state_machines:
     # the fusion core's charge, kept across balls; each state lights the
@@ -245,6 +255,10 @@ show_player:
             action: stop
 
 variable_player:
+    power_armor_suited:
+        power_armor_suited:
+            action: set
+            int: 1
     # fusion core charge 0-5 for display 1, and the armor's state:
     # armor_time while it's on, armor_boost_ready until the next mode
     # starts, armor_boost naming the mode it's doubling
@@ -342,7 +356,18 @@ widget_player:
             slide: base_slide
             priority: 11
             expire: 2s
-    power_armor_engaged:
+    # first engage: the suit-up clip over everything, then the popup
+    power_armor_suit_up:
+        power_armor_suit_up:
+            slide: base_slide
+            priority: 20
+            expire: 3200ms
+    power_armor_engaged{current_player.power_armor_suited==1}:
+        power_armor_engaged:
+            slide: base_slide
+            priority: 12
+            expire: 3s
+    power_armor_suited:
         power_armor_engaged:
             slide: base_slide
             priority: 12
@@ -361,8 +386,13 @@ sound_player:
         clicks:
             action: play
             bus: sfx
-    power_armor_engaged:
+    # the clip has its own sound; the door is for later engages
+    power_armor_engaged{current_player.power_armor_suited==1}:
         vault_door:
+            action: play
+            bus: sfx
+    power_armor_suit_up:
+        power_armor_suit_up:
             action: play
             bus: sfx
     power_armor_extend:

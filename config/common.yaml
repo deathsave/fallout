@@ -653,6 +653,10 @@ player_vars:
         value_type: str
     power_armors:
         initial_value: 0
+    # 1 once the suit-up clip has played (first engage): display 1 shows
+    # the power armor dashboard instead of the HUD strip from then on
+    power_armor_suited:
+        initial_value: 0
     # right ramp streak (base): ramps in the current streak, and what the
     # last one in it scored
     right_ramp_streak:
