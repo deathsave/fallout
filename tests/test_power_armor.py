@@ -27,9 +27,8 @@ class TestPowerArmor(BallHelpers):
     def engage(self):
         self.start_game_and_plunge()
         self.advance_time_and_run(15)     # ball start save over
-        # charge it directly: five real ramps would also start a Radstorm,
-        # which would take the 2X straight away
-        for _ in range(5):
+        # charge it directly: real ramps would also count toward a Radstorm
+        for _ in range(3):
             self.post_event('power_armor_charge')
             self.advance_time_and_run(.1)
         self.assertEqual('armor', self.core())
@@ -37,26 +36,29 @@ class TestPowerArmor(BallHelpers):
     def test_right_ramps_charge_the_core_on_the_helmet(self):
         self.start_game_and_plunge()
         self.assertEqual([], self.cyan())
-        for n, lit in enumerate([2, 4, 6, 8], 1):
+        for n, lit in enumerate([3, 6], 1):
             self.right_ramp()
             self.assertEqual('core{}'.format(n), self.core())
             self.assertEqual(n, self.player().fusion_charge)
             self.assertEqual(HELMET[:lit], self.cyan())
 
-    def test_fifth_ramp_engages_power_armor(self):
+    def test_third_core_engages_power_armor(self):
         self.engage()
-        self.assertEqual(5, self.player().fusion_charge)
+        self.assertEqual(3, self.player().fusion_charge)
         self.assertEqual(1, self.player().power_armors)
         self.assertEqual(1, self.player().armor_boost_ready)
         self.assertTrue(self.machine.ball_saves.power_armor_save.enabled)
         self.assertLightColor('shoot_again', 'lime')
         self.assertTrue(self.player().armor_time >= 19)
 
-    def test_fifth_right_ramp_engages_it_and_doubles_the_radstorm(self):
-        # 5 ramps also start a Radstorm, which takes the 2X at once
+    def test_third_right_ramp_engages_it(self):
         self.start_game_and_plunge()
-        self.right_ramp(5)
+        self.right_ramp(2)
+        self.assertEqual('core2', self.core())
+        self.right_ramp()
         self.assertEqual('armor', self.core())
+        # two more ramps (5 in all) start a Radstorm, which takes the 2X
+        self.right_ramp(2)
         self.assertModeRunning('radstorm')
         self.assertEqual('RADSTORM', self.player().armor_boost)
 
@@ -93,11 +95,11 @@ class TestPowerArmor(BallHelpers):
     def test_charge_carries_to_the_next_ball(self):
         self.start_game_and_plunge()
         self.advance_time_and_run(15)
-        self.right_ramp(3)
+        self.right_ramp(2)
         self.drain_ball()
         self.advance_time_and_run(5)
         self.assertEqual(2, self.player().ball)
-        self.assertEqual('core3', self.core())
+        self.assertEqual('core2', self.core())
         self.assertEqual(HELMET[:6], self.cyan())
 
     def test_next_mode_scores_double(self):
@@ -157,7 +159,7 @@ class TestPowerArmor(BallHelpers):
         self.start_game_and_plunge()
         self.mock_event('power_armor_suit_up')
         self.advance_time_and_run(15)
-        for _ in range(5):
+        for _ in range(3):
             self.post_event('power_armor_charge')
             self.advance_time_and_run(.1)
         self.assertEventCalled('power_armor_suit_up')
@@ -170,7 +172,7 @@ class TestPowerArmor(BallHelpers):
         self.advance_time_and_run(25)      # first armor over
         self.assertEqual(1, self.player().power_armor_suited)
         self.mock_event('power_armor_suit_up')
-        for _ in range(5):
+        for _ in range(3):
             self.post_event('power_armor_charge')
             self.advance_time_and_run(.1)
         self.assertEqual('armor', self.core())
@@ -185,3 +187,29 @@ class TestPowerArmor(BallHelpers):
         self.advance_time_and_run(5)
         self.assertEqual(2, self.player().ball)
         self.assertEqual(1, self.player().power_armor_suited)
+
+    def test_cores_dont_drain(self):
+        self.start_game_and_plunge()
+        self.right_ramp(2)
+        self.advance_time_and_run(60)
+        self.assertEqual('core2', self.core())
+        self.assertEqual(2, self.player().fusion_charge)
+
+    # the armor runs the core down on the helmet
+
+    def test_helmet_shows_the_armor_time_left(self):
+        self.engage()
+        self.assertEqual(HELMET[:6], self.cyan())      # 20 s
+        self.advance_time_and_run(5)                   # about 15 s left
+        self.assertEqual(HELMET[:5], self.cyan())
+        self.right_ramp(2)                             # +6 s
+        self.assertIn(len(self.cyan()), (6, 7))
+        self.assertEqual(self.cyan(), HELMET[:len(self.cyan())])
+
+    def test_helmet_runs_down_to_dark(self):
+        self.engage()
+        self.advance_time_and_run(18.5)                # about 1 s left
+        self.assertEqual(HELMET[:1], self.cyan())
+        self.advance_time_and_run(2)
+        self.assertEqual('core0', self.core())
+        self.assertEqual([], self.cyan())

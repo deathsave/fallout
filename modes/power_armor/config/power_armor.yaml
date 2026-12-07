@@ -1,20 +1,22 @@
 #config_version=6
 ##! mode: power_armor
 #
-# Power armor - the right ramp charges a fusion core. Each right ramp adds
-# a fifth of a charge, shown on the 9 helmet lights (power1-power9, which
-# fill cyan: 2, 4, 6, 8, then all 9) and briefly on display 1. The charge
-# is kept per player from ball to ball. Right ramps don't charge it during
-# a multiball (the multiballs use the ramps for their jackpots).
+# Power armor - the right ramp collects fusion cores. Each right ramp adds
+# a core, shown on the 9 helmet lights (power1-power9, which fill cyan in
+# thirds: 3, 6, then the armor) and briefly on display 1. Cores are kept
+# per player from ball to ball. Right ramps don't collect cores during a
+# multiball (the multiballs use the ramps for their jackpots).
 #
-# The fifth charge engages POWER ARMOR for 20 seconds:
+# The third core engages POWER ARMOR for 20 seconds:
 #   - every drain is saved
 #   - the next mode you start (VATS, Radstorm, mutation multiball or
 #     vault multiball) scores double for as long as it runs; it waits for
 #     that mode, even across balls
-# While the armor is on, each right ramp adds 3 seconds to it (up to 30
-# seconds left), drain saves included. The helmet chases cyan while the
-# armor is on; then the core is empty again.
+# The armor runs on the core: the helmet lights show its time left (all 9
+# = 30 seconds, about 3 seconds a light) and go out one by one as it runs
+# down. Each right ramp while the armor is on adds 3 seconds (up to 30),
+# lighting the helmet back up; drain saves included. When the time runs
+# out the core is empty again.
 #
 # The first time a player engages it, display 1 plays the suit-up clip
 # (animations/power_armor_suit_up, 3.2 seconds, with its sound) before
@@ -29,7 +31,7 @@ mode:
 
 event_player:
     right_ramp_hit{not mode.mutation_jackpot.active and not mode.vault_evacuation.active and current_player.state_machine_fusion_core!="armor"}: power_armor_charge
-    # armor on: more time (not the ramp that engages it, which reads core4)
+    # armor on: more time (not the ramp that engages it, which reads core2)
     right_ramp_hit{current_player.state_machine_fusion_core=="armor"}: power_armor_extend
     # first engage: the suit-up clip, then suited when it's over
     power_armor_engaged{current_player.power_armor_suited==0}: power_armor_suit_up
@@ -50,15 +52,8 @@ state_machines:
             core2:
                 show_when_active:
                     show: fusion_core_2_show
-            core3:
-                show_when_active:
-                    show: fusion_core_3_show
-            core4:
-                show_when_active:
-                    show: fusion_core_4_show
+            # on: the helmet shows the time left (armor_core_* shows below)
             armor:
-                show_when_active:
-                    show: power_armor_chase
                 events_when_started: power_armor_engaged
         transitions:
             - source: core0
@@ -70,14 +65,6 @@ state_machines:
               events: power_armor_charge
               events_when_transitioning: fusion_core_charged
             - source: core2
-              target: core3
-              events: power_armor_charge
-              events_when_transitioning: fusion_core_charged
-            - source: core3
-              target: core4
-              events: power_armor_charge
-              events_when_transitioning: fusion_core_charged
-            - source: core4
               target: armor
               events: power_armor_charge
             # the armor comes off when its time runs out, or with the ball
@@ -111,17 +98,49 @@ ball_saves:
         disable_events: timer_power_armor_timer_complete, ball_will_end, service_mode_entered
 
 shows:
+    # cores collected: a third of the helmet each
     fusion_core_1_show:
         - lights:
               power1: 00DDFF
               powers: 00DDFF
+              power3: 00DDFF
     fusion_core_2_show:
         - lights:
               power1: 00DDFF
               powers: 00DDFF
               power3: 00DDFF
               power4: 00DDFF
-    fusion_core_3_show:
+              power5: 00DDFF
+              power6: 00DDFF
+    # armor on: the helmet shows the core's time left, lights going out
+    # from the top as it runs down (shows armor_core_1 to armor_core_9,
+    # played by show_player as the armor timer ticks)
+    armor_core_1:
+        - lights:
+              power1: 00DDFF
+    armor_core_2:
+        - lights:
+              power1: 00DDFF
+              powers: 00DDFF
+    armor_core_3:
+        - lights:
+              power1: 00DDFF
+              powers: 00DDFF
+              power3: 00DDFF
+    armor_core_4:
+        - lights:
+              power1: 00DDFF
+              powers: 00DDFF
+              power3: 00DDFF
+              power4: 00DDFF
+    armor_core_5:
+        - lights:
+              power1: 00DDFF
+              powers: 00DDFF
+              power3: 00DDFF
+              power4: 00DDFF
+              power5: 00DDFF
+    armor_core_6:
         - lights:
               power1: 00DDFF
               powers: 00DDFF
@@ -129,7 +148,16 @@ shows:
               power4: 00DDFF
               power5: 00DDFF
               power6: 00DDFF
-    fusion_core_4_show:
+    armor_core_7:
+        - lights:
+              power1: 00DDFF
+              powers: 00DDFF
+              power3: 00DDFF
+              power4: 00DDFF
+              power5: 00DDFF
+              power6: 00DDFF
+              power7: 00DDFF
+    armor_core_8:
         - lights:
               power1: 00DDFF
               powers: 00DDFF
@@ -139,98 +167,8 @@ shows:
               power6: 00DDFF
               power7: 00DDFF
               power8: 00DDFF
-    # armor on: a white pulse runs round the cyan helmet
-    power_armor_chase:
-        - duration: 70ms
-          lights:
-              power1: FFFFFF
-              powers: 00DDFF
-              power3: 00DDFF
-              power4: 00DDFF
-              power5: 00DDFF
-              power6: 00DDFF
-              power7: 00DDFF
-              power8: 00DDFF
-              power9: 00DDFF
-        - duration: 70ms
-          lights:
-              power1: 00DDFF
-              powers: FFFFFF
-              power3: 00DDFF
-              power4: 00DDFF
-              power5: 00DDFF
-              power6: 00DDFF
-              power7: 00DDFF
-              power8: 00DDFF
-              power9: 00DDFF
-        - duration: 70ms
-          lights:
-              power1: 00DDFF
-              powers: 00DDFF
-              power3: FFFFFF
-              power4: 00DDFF
-              power5: 00DDFF
-              power6: 00DDFF
-              power7: 00DDFF
-              power8: 00DDFF
-              power9: 00DDFF
-        - duration: 70ms
-          lights:
-              power1: 00DDFF
-              powers: 00DDFF
-              power3: 00DDFF
-              power4: FFFFFF
-              power5: 00DDFF
-              power6: 00DDFF
-              power7: 00DDFF
-              power8: 00DDFF
-              power9: 00DDFF
-        - duration: 70ms
-          lights:
-              power1: 00DDFF
-              powers: 00DDFF
-              power3: 00DDFF
-              power4: 00DDFF
-              power5: FFFFFF
-              power6: 00DDFF
-              power7: 00DDFF
-              power8: 00DDFF
-              power9: 00DDFF
-        - duration: 70ms
-          lights:
-              power1: 00DDFF
-              powers: 00DDFF
-              power3: 00DDFF
-              power4: 00DDFF
-              power5: 00DDFF
-              power6: FFFFFF
-              power7: 00DDFF
-              power8: 00DDFF
-              power9: 00DDFF
-        - duration: 70ms
-          lights:
-              power1: 00DDFF
-              powers: 00DDFF
-              power3: 00DDFF
-              power4: 00DDFF
-              power5: 00DDFF
-              power6: 00DDFF
-              power7: FFFFFF
-              power8: 00DDFF
-              power9: 00DDFF
-        - duration: 70ms
-          lights:
-              power1: 00DDFF
-              powers: 00DDFF
-              power3: 00DDFF
-              power4: 00DDFF
-              power5: 00DDFF
-              power6: 00DDFF
-              power7: 00DDFF
-              power8: FFFFFF
-              power9: 00DDFF
-        - duration: 70ms
-          lights:
+    armor_core_9:
+        - lights:
               power1: 00DDFF
               powers: 00DDFF
               power3: 00DDFF
@@ -239,7 +177,7 @@ shows:
               power6: 00DDFF
               power7: 00DDFF
               power8: 00DDFF
-              power9: FFFFFF
+              power9: 00DDFF
     # shoot again lit while the armor saves balls (a show, so the light goes
     # back to whatever it was when the save ends)
     power_armor_save_light:
@@ -247,6 +185,75 @@ shows:
               shoot_again: lime
 
 show_player:
+    # armor on: one helmet light per ~3.3 seconds left (all 9 = 30
+    # seconds). Every level plays under the same key, so each replaces the
+    # last. Engaging (20 seconds) lights 6; a ramp's 3 seconds adds about
+    # one; the timer's time_added event redraws it at once.
+    power_armor_engaged:
+        armor_core_6:
+            key: armor_core
+    timer_power_armor_timer_tick{ticks>0 and ticks<=3}:
+        armor_core_1:
+            key: armor_core
+    timer_power_armor_timer_tick{ticks>3 and ticks<=6}:
+        armor_core_2:
+            key: armor_core
+    timer_power_armor_timer_tick{ticks>6 and ticks<=10}:
+        armor_core_3:
+            key: armor_core
+    timer_power_armor_timer_tick{ticks>10 and ticks<=13}:
+        armor_core_4:
+            key: armor_core
+    timer_power_armor_timer_tick{ticks>13 and ticks<=16}:
+        armor_core_5:
+            key: armor_core
+    timer_power_armor_timer_tick{ticks>16 and ticks<=20}:
+        armor_core_6:
+            key: armor_core
+    timer_power_armor_timer_tick{ticks>20 and ticks<=23}:
+        armor_core_7:
+            key: armor_core
+    timer_power_armor_timer_tick{ticks>23 and ticks<=26}:
+        armor_core_8:
+            key: armor_core
+    timer_power_armor_timer_tick{ticks>26 and ticks<=30}:
+        armor_core_9:
+            key: armor_core
+    timer_power_armor_timer_time_added{ticks>0 and ticks<=3}:
+        armor_core_1:
+            key: armor_core
+    timer_power_armor_timer_time_added{ticks>3 and ticks<=6}:
+        armor_core_2:
+            key: armor_core
+    timer_power_armor_timer_time_added{ticks>6 and ticks<=10}:
+        armor_core_3:
+            key: armor_core
+    timer_power_armor_timer_time_added{ticks>10 and ticks<=13}:
+        armor_core_4:
+            key: armor_core
+    timer_power_armor_timer_time_added{ticks>13 and ticks<=16}:
+        armor_core_5:
+            key: armor_core
+    timer_power_armor_timer_time_added{ticks>16 and ticks<=20}:
+        armor_core_6:
+            key: armor_core
+    timer_power_armor_timer_time_added{ticks>20 and ticks<=23}:
+        armor_core_7:
+            key: armor_core
+    timer_power_armor_timer_time_added{ticks>23 and ticks<=26}:
+        armor_core_8:
+            key: armor_core
+    timer_power_armor_timer_time_added{ticks>26 and ticks<=30}:
+        armor_core_9:
+            key: armor_core
+    timer_power_armor_timer_complete:
+        armor_core:
+            action: stop
+            key: armor_core
+    ball_will_end:
+        armor_core:
+            action: stop
+            key: armor_core
     ball_save_power_armor_save_enabled:
         power_armor_save_light:
             action: play
@@ -259,7 +266,7 @@ variable_player:
         power_armor_suited:
             action: set
             int: 1
-    # fusion core charge 0-5 for display 1, and the armor's state:
+    # fusion cores 0-3 for display 1, and the armor's state:
     # armor_time while it's on, armor_boost_ready until the next mode
     # starts, armor_boost naming the mode it's doubling
     fusion_core_charged:
@@ -267,7 +274,7 @@ variable_player:
     power_armor_engaged:
         fusion_charge:
             action: set
-            int: 5
+            int: 3
         armor_boost_ready:
             action: set
             int: 1

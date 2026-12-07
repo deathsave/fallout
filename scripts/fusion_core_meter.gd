@@ -1,10 +1,10 @@
 extends Control
-## Fusion core charge for display 1 (widgets/fusion_core_charge.tscn): five
-## cells, filled cyan up to the charge in the hidden ChargeVar label
+## Fusion cores for display 1 (widgets/fusion_core_charge.tscn): three
+## cells, filled cyan up to the cores in the hidden ChargeVar label
 ## (fusion_charge), the newest one flashing in.
 
-const CELLS := 5
-const CELL := Vector2(110, 54)
+const CELLS := 3
+const CELL := Vector2(180, 54)
 const GAP := 14.0
 const CYAN := Color(0.0, 0.87, 1.0)
 const DIM := Color(0.0, 0.2, 0.25, 0.85)
