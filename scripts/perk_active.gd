@@ -1,15 +1,20 @@
 extends Control
-## The running perk, top right on display 1 (widgets/perk_active.tscn):
-## its name, then what it does and the seconds left. Reads the hidden
-## MPFVariable labels (perk_name, perk_desc, perk_time) and hides itself
-## while no perk runs. The perk's picture (PerkImages) sits just left of
-## the text. Percepti-Bobble, which runs alongside the timed perk until
-## the ball ends, gets a smaller row of its own: under the timed perk, or
-## in its place when no timed perk runs.
+## The running perks, top right on display 1 (widgets/perk_active.tscn).
+## Reads the hidden MPFVariable labels (perk_name, perk_desc, perk_time,
+## perk_bobble) and hides what isn't running.
+##
+##   y 18   timed perk name, then what it does and the seconds left
+##   y 124  (power armor's line, widgets/power_armor_status.tscn)
+##   y 174  PERCEPTI-BOBBLE, or at y 18 when no timed perk runs
+##   y 232  the perk cards, as big as on the roulette: the timed perk's in
+##          the corner, Percepti-Bobble's just left of it (or in the
+##          corner on its own)
 
 const BOBBLE := "PERCEPTI-BOBBLE"
-const BOBBLE_ROW_Y := 132.0    # under the timed perk
+const BOBBLE_ROW_Y := 174.0    # under the timed perk and power armor
 const BOBBLE_TOP_Y := 18.0     # no timed perk
+const CARD_RIGHT := 1890.0
+const CARD_GAP := 16.0
 
 @onready var _name: Label = $Name
 @onready var _info: Label = $Info
@@ -43,9 +48,6 @@ func _update_timed() -> void:
 	_name.text = perk
 	_info.text = "%s  %ss" % [_desc_var.text, _time_var.text]
 	_icon.texture = PerkImages.for_perk(perk)
-	# just left of the wider line of text (both are right-aligned)
-	var text_w: float = max(_text_width(_name), _text_width(_info))
-	_icon.position.x = _name.position.x + _name.size.x - text_w - 16.0 - _icon.size.x
 
 
 func _update_bobble() -> void:
@@ -54,14 +56,8 @@ func _update_bobble() -> void:
 	_bobble_icon.visible = on
 	if not on:
 		return
-	var y := BOBBLE_ROW_Y if _name.visible else BOBBLE_TOP_Y
-	_bobble_name.position.y = y
-	_bobble_icon.position.y = y - 4.0
-	_bobble_icon.position.x = _bobble_name.position.x + _bobble_name.size.x \
-		- _text_width(_bobble_name) - 16.0 - _bobble_icon.size.x
-
-
-func _text_width(label: Label) -> float:
-	var font := label.get_theme_font("font")
-	var size := label.get_theme_font_size("font_size")
-	return font.get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
+	_bobble_name.position.y = BOBBLE_ROW_Y if _name.visible else BOBBLE_TOP_Y
+	var right := CARD_RIGHT
+	if _icon.visible and _icon.texture:
+		right = _icon.position.x - CARD_GAP
+	_bobble_icon.position.x = right - _bobble_icon.size.x

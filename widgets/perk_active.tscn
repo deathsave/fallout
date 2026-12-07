@@ -22,10 +22,10 @@ script = ExtResource("4")
 
 [node name="Icon" type="TextureRect" parent="Hud"]
 layout_mode = 0
-offset_left = 900.0
-offset_top = 14.0
-offset_right = 1000.0
-offset_bottom = 120.0
+offset_left = 1634.0
+offset_top = 232.0
+offset_right = 1890.0
+offset_bottom = 552.0
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
@@ -86,10 +86,10 @@ variable_name = "perk_time"
 
 [node name="BobbleIcon" type="TextureRect" parent="Hud"]
 layout_mode = 0
-offset_left = 900.0
-offset_top = 128.0
-offset_right = 960.0
-offset_bottom = 192.0
+offset_left = 1362.0
+offset_top = 232.0
+offset_right = 1618.0
+offset_bottom = 552.0
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
@@ -97,9 +97,9 @@ stretch_mode = 5
 [node name="BobbleName" type="Label" parent="Hud"]
 layout_mode = 0
 offset_left = 1040.0
-offset_top = 132.0
+offset_top = 174.0
 offset_right = 1890.0
-offset_bottom = 188.0
+offset_bottom = 222.0
 theme_override_colors/font_color = Color(0.67, 1, 0, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 10
