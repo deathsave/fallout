@@ -9,6 +9,8 @@ extends Control
 ##           swings back up when a right ramp tops the core up.
 ##   tubes:  the core left in %, two digits, so a full core reads 99;
 ##           00 with the armor off.
+##   low:    under 10 seconds left the whole dial flashes red, and the
+##           digits turn red with it.
 ##
 ## The needle and the 05 painted into the dashboard image are covered or
 ## removed so these can move.
@@ -26,6 +28,13 @@ const GLASS := Color(0.22, 0.05, 0.02)
 const GLOW := Color(1.0, 0.35, 0.05, 0.35)
 const DIGIT := Color(1.0, 0.78, 0.45)
 const DIGIT_SIZE := 30
+## the dial face (for the low-core flash), and the flash
+const FACE_CENTER := Vector2(1432, 963)
+const FACE_RADIUS := 67.0
+const LOW_SECONDS := 10.0
+const FLASH := Color(1.0, 0.05, 0.02, 0.45)
+const FLASH_HZ := 3.0
+const LOW_DIGIT := Color(1.0, 0.25, 0.15)
 
 var _font: Font = preload("res://fonts/ShareTechMono-Regular.ttf")
 ## armor_time as last reported, and seconds since it changed
@@ -33,9 +42,11 @@ var _reported := 0.0
 var _since := 0.0
 ## seconds the gauge shows now
 var _shown := 0.0
+var _clock := 0.0
 
 
 func _process(delta: float) -> void:
+	_clock += delta
 	var t := float(MPF.game.player.get("armor_time", 0))
 	if t != _reported:
 		_reported = t
@@ -60,6 +71,11 @@ static func percent_shown(seconds: float) -> int:
 
 
 func _draw() -> void:
+	# low core: the dial flashes red, FLASH_HZ times a second
+	var low := _reported > 0.0 and _shown < LOW_SECONDS
+	var flash_on := low and fmod(_clock * FLASH_HZ, 1.0) < 0.5
+	if flash_on:
+		draw_circle(FACE_CENTER, FACE_RADIUS, FLASH)
 	# needle
 	var f := clampf(_shown / FULL_CORE, 0.0, 1.0)
 	var a := PI + f * PI            # left (0%) over the top to right (100%)
@@ -78,4 +94,4 @@ func _draw() -> void:
 			draw_string(_font, base + o, digits[i], HORIZONTAL_ALIGNMENT_CENTER,
 				r.size.x, DIGIT_SIZE, GLOW)
 		draw_string(_font, base, digits[i], HORIZONTAL_ALIGNMENT_CENTER,
-			r.size.x, DIGIT_SIZE, DIGIT)
+			r.size.x, DIGIT_SIZE, LOW_DIGIT if flash_on else DIGIT)
