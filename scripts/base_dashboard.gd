@@ -9,6 +9,15 @@ extends Control
 @export var hud_strip: CanvasItem
 @export var power_armor_ui: CanvasItem
 
+const SUIT_UP_CLIP := "res://animations/power_armor_suit_up"
+
+
+func _ready() -> void:
+	# the suit-up clip (widgets/power_armor_suit_up.tscn) plays over this
+	# slide on the first engage: load its frames now so it starts on time
+	if int(MPF.game.player.get("power_armor_suited", 0)) == 0:
+		FrameClipPlayer.preload_frames(SUIT_UP_CLIP)
+
 
 func _process(_delta: float) -> void:
 	var worn: bool = int(MPF.game.player.get("power_armor_suited", 0)) > 0
