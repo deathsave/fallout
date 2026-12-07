@@ -2,9 +2,11 @@ extends Control
 ## Bottom of display 1 (slides/base_slide.tscn): the Fallout HUD strip
 ## (images/fallout_hud_lower.png, HP / compass / AP) until the player first
 ## engages power armor and the suit-up clip has played, then the power
-## armor dashboard (FalloutUi) for the rest of their game. That's the
-## power_armor_suited player variable (modes/power_armor), so it holds
-## from ball to ball.
+## armor dashboard (FalloutUi) while the armor is on: the fusion core state
+## machine (modes/power_armor) is in its armor state. When the core runs
+## out, or the armor comes off with the ball, the HUD strip comes back.
+## Later engages switch straight to the dashboard (no clip): the
+## power_armor_suited player variable holds for the rest of the game.
 
 @export var hud_strip: CanvasItem
 @export var power_armor_ui: CanvasItem
@@ -20,6 +22,8 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
-	var worn: bool = int(MPF.game.player.get("power_armor_suited", 0)) > 0
+	var player = MPF.game.player
+	var worn: bool = int(player.get("power_armor_suited", 0)) > 0 \
+		and str(player.get("state_machine_fusion_core", "")) == "armor"
 	power_armor_ui.visible = worn
 	hud_strip.visible = not worn

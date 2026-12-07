@@ -10,11 +10,12 @@
 # The third core engages POWER ARMOR with a full core, 30 seconds:
 #   - every drain is saved
 #   - the next mode you start (VATS, Radstorm, mutation multiball or
-#     vault multiball) scores double for as long as it runs; it waits for
-#     that mode, even across balls
+#     vault multiball) while the armor is on scores double; the 2X ends
+#     when the core runs out (or the armor comes off with the ball),
+#     whether it's still waiting for a mode or doubling one
 # The armor runs on the core: the helmet lights show its time left (all 9
 # = 30 seconds, about 3 seconds a light) and go out one by one as it runs
-# down, and display 1 shows it as a percentage (POWER ARMOR 80%). Each
+# down, and the dashboard's CORE gauge shows it as a percentage. Each
 # right ramp while the armor is on tops the core back up by 3 seconds (up
 # to full), lighting the helmet back up; drain saves included. When the
 # core runs out it's empty again.
@@ -22,9 +23,10 @@
 # The first time a player engages it, display 1 plays the suit-up clip
 # (animations/power_armor_suit_up, 3.2 seconds, with its sound) before
 # the POWER ARMOR ENGAGED popup, and then swaps the bottom of the screen
-# from the HUD strip to the power armor dashboard for the rest of the
-# game (power_armor_suited, read by scripts/base_dashboard.gd). Later
-# engages skip the clip.
+# from the HUD strip to the power armor dashboard for as long as the
+# armor is on (power_armor_suited, read by scripts/base_dashboard.gd);
+# when the core runs out the HUD strip comes back. Later engages skip the
+# clip and switch straight to the dashboard.
 
 mode:
     start_events: ball_started
@@ -269,7 +271,8 @@ variable_player:
             int: 1
     # fusion cores 0-3 for display 1, and the armor's state:
     # armor_time while it's on, armor_boost_ready until the next mode
-    # starts, armor_boost naming the mode it's doubling
+    # starts, armor_boost naming the mode it's doubling; the core running
+    # out (or the armor coming off with the ball) ends both
     fusion_core_charged:
         fusion_charge: 1
     power_armor_engaged:
@@ -295,6 +298,12 @@ variable_player:
         armor_time:
             action: set
             int: 0
+        armor_boost_ready:
+            action: set
+            int: 0
+        armor_boost:
+            action: set
+            string: ""
     mode_power_armor_started:
         armor_boost:
             action: set
@@ -306,6 +315,12 @@ variable_player:
         fusion_charge:
             action: set
             int: 0
+        armor_boost_ready:
+            action: set
+            int: 0
+        armor_boost:
+            action: set
+            string: ""
     mode_vats_started{current_player.armor_boost_ready==1}:
         armor_boost:
             action: set

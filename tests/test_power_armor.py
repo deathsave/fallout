@@ -77,7 +77,7 @@ class TestPowerArmor(BallHelpers):
         self.assertFalse(self.machine.ball_saves.power_armor_save.enabled)
         self.assertLightColor('shoot_again', 'off')
         self.assertEqual([], self.cyan())
-        self.assertEqual(1, self.player().armor_boost_ready, "2X still waits")
+        self.assertEqual(0, self.player().armor_boost_ready, "2X gone too")
 
     def test_ramps_dont_charge_while_the_armor_is_on(self):
         self.engage()
@@ -108,7 +108,6 @@ class TestPowerArmor(BallHelpers):
 
     def test_next_mode_scores_double(self):
         self.engage()
-        self.advance_time_and_run(31)     # armor off, 2X still waiting
         self.machine.modes.vats.start()   # the center spinner is never its target
         self.advance_time_and_run(.1)
         self.assertEqual('VATS', self.player().armor_boost)
@@ -125,18 +124,38 @@ class TestPowerArmor(BallHelpers):
         self.advance_time_and_run(.1)
         self.assertEqual(before + 100, self.player().score)
 
-    def test_double_waits_across_balls_for_the_next_mode(self):
+    def test_waiting_double_ends_when_the_core_runs_out(self):
         self.engage()
         self.advance_time_and_run(31)
-        self.drain_ball()
-        self.advance_time_and_run(5)
-        self.release_switch_and_run('s_shooter_lane', 1)
-        self.post_event('skill_shot_over')
-        self.advance_time_and_run(1)
-        self.assertEqual(1, self.player().armor_boost_ready)
+        self.assertEqual('core0', self.core())
+        self.assertEqual(0, self.player().armor_boost_ready)
         self.machine.modes.radstorm.start()
         self.advance_time_and_run(.1)
-        self.assertEqual('RADSTORM', self.player().armor_boost)
+        self.assertEqual('', self.player().armor_boost)
+
+    def test_double_ends_mid_mode_when_the_core_runs_out(self):
+        self.engage()
+        self.advance_time_and_run(20)     # 10 seconds of core left
+        self.machine.modes.vats.start()
+        self.advance_time_and_run(.1)
+        self.assertEqual('VATS', self.player().armor_boost)
+        self.advance_time_and_run(11)
+        self.assertEqual('core0', self.core())
+        self.assertModeRunning('vats')
+        self.assertEqual('', self.player().armor_boost)
+        before = self.player().score
+        self.hit_and_release_switch('s_cspinner')
+        self.advance_time_and_run(.1)
+        self.assertEqual(before + 100, self.player().score)
+
+    def test_double_ends_when_the_armor_comes_off_with_the_ball(self):
+        self.engage()
+        self.machine.ball_saves.power_armor_save.disable()
+        self.drain_ball()
+        self.advance_time_and_run(5)
+        self.assertEqual(2, self.player().ball)
+        self.assertEqual(0, self.player().armor_boost_ready)
+        self.assertEqual('', self.player().armor_boost)
 
     def test_with_bloody_mess_it_triples(self):
         self.engage()
