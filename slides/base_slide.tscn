@@ -7,6 +7,7 @@
 [ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_variable.gd" id="5"]
 [ext_resource type="Texture2D" path="res://images/fallout_hud_lower.png" id="6"]
 [ext_resource type="Script" path="res://scripts/base_dashboard.gd" id="7"]
+[ext_resource type="Script" path="res://scripts/core_gauge.gd" id="8"]
 
 [sub_resource type="Gradient" id="Gradient_fade"]
 offsets = PackedFloat32Array(0, 0.45, 1)
@@ -53,6 +54,13 @@ offset_bottom = 1080.0
 texture = ExtResource("3")
 expand_mode = 1
 stretch_mode = 5
+
+[node name="CoreGauge" type="Control" parent="FalloutUi"]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+script = ExtResource("8")
 
 [node name="Hud" type="Control" parent="."]
 layout_mode = 0

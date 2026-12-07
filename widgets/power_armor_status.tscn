@@ -35,15 +35,6 @@ text = ""
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="TimeVar" type="Label" parent="Status"]
-layout_mode = 0
-offset_right = 10.0
-offset_bottom = 10.0
-text = "0"
-script = ExtResource("3")
-variable_name = "armor_time"
-initialize_empty = false
-
 [node name="ReadyVar" type="Label" parent="Status"]
 layout_mode = 0
 offset_right = 10.0
