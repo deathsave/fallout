@@ -5,6 +5,18 @@
 [ext_resource type="Texture2D" path="res://images/fallout_ui_clear.png" id="3"]
 [ext_resource type="FontFile" path="res://fonts/Wideg.ttf" id="4"]
 [ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_variable.gd" id="5"]
+[ext_resource type="Texture2D" path="res://images/fallout_hud_lower.png" id="6"]
+[ext_resource type="Script" path="res://scripts/base_dashboard.gd" id="7"]
+
+[sub_resource type="Gradient" id="Gradient_fade"]
+offsets = PackedFloat32Array(0, 0.45, 1)
+colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 0.6, 0, 0, 0, 0.85)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_fade"]
+gradient = SubResource("Gradient_fade")
+width = 8
+height = 256
+fill_to = Vector2(0, 1)
 
 [node name="base_slide" type="Control"]
 layout_mode = 3
@@ -41,6 +53,39 @@ offset_bottom = 1080.0
 texture = ExtResource("3")
 expand_mode = 1
 stretch_mode = 5
+
+[node name="Hud" type="Control" parent="."]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+
+[node name="Fade" type="TextureRect" parent="Hud"]
+layout_mode = 0
+offset_top = 600.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_fade")
+expand_mode = 1
+
+[node name="Strip" type="TextureRect" parent="Hud"]
+layout_mode = 0
+offset_top = 721.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+texture = ExtResource("6")
+expand_mode = 1
+
+[node name="Dashboard" type="Control" parent="." node_paths=PackedStringArray("hud_strip", "power_armor_ui")]
+layout_mode = 0
+offset_right = 10.0
+offset_bottom = 10.0
+mouse_filter = 2
+script = ExtResource("7")
+hud_strip = NodePath("../Hud")
+power_armor_ui = NodePath("../FalloutUi")
 
 [node name="Score" type="Label" parent="."]
 layout_mode = 0
