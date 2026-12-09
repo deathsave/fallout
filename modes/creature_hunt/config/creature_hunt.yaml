@@ -310,8 +310,9 @@ show_player:
             show_tokens:
                 crosshair: cross7
                 color: FF2000
+    # gunfire: the player is the one shooting
     hunt_shots_hit:
-        hit_slash:
+        hit_gunfire:
             loops: 0
             priority: 40
             show_tokens:

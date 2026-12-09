@@ -8,11 +8,13 @@ extends Control
 ##   RADIATION  Mutation       - a radiation trefoil spins up, rings pulse out
 ##   VAULT      Vault          - a vault cog rolls in, rays fan out behind it
 ##   SPARKS     Skill shot     - a firework burst from the centre
+##   BULLETS    Hunt wound     - bloody bullet holes: red burst, splatter, drips
 ##
 ## `color` tints it; `big` is for a kill / completion / super (more of it).
 ## Drawn in code from one clock; the widget_player's expire takes it away.
 
-enum Style { CLAW, RETICLE, LIGHTNING, RADIATION, VAULT, SPARKS }
+# (new styles go on the end: widgets store the style as its number)
+enum Style { CLAW, RETICLE, LIGHTNING, RADIATION, VAULT, SPARKS, BULLETS }
 
 @export var style: Style = Style.SPARKS
 @export var color: Color = Color(1, 1, 1)
@@ -28,6 +30,7 @@ var _rng := RandomNumberGenerator.new()
 var _slashes: Array = []      # [from, to, bend, width, start time]
 var _bolts: Array = []        # [points, branches, strike time]
 var _sparks: Array = []       # [direction, speed, size, hue shift]
+var _holes: Array = []        # [centre, radius, blob, spikes, specks, drips, hit time, fog]
 
 
 func _ready() -> void:
@@ -53,6 +56,49 @@ func _ready() -> void:
 					var s: Vector2 = pts[_rng.randi_range(3, pts.size() - 4)]
 					branches.append(_bolt(s, s + Vector2(_rng.randf_range(-300, 300), _rng.randf_range(150, 320)), 5, 60.0))
 				_bolts.append([pts, branches, [0.0, 0.12, 0.22, 0.34][i % 4] + _rng.randf_range(0, 0.05)])
+		Style.BULLETS:
+			# spread around the title, a gap between shots
+			# the corners first (clear of the title and amount), the bottom
+			# middle only for a fifth shot
+			var spots := [Vector2(470, 175), Vector2(1450, 175), Vector2(280, 840),
+				Vector2(1640, 840)]
+			spots.shuffle()
+			spots.append(Vector2(960, 990))
+			for i in (5 if big else 3):
+				var c: Vector2 = spots[i] + Vector2(_rng.randf_range(-80, 80), _rng.randf_range(-40, 40))
+				var r := _rng.randf_range(32, 38) * (1.15 if big else 1.0)
+				# the blood burst: a ragged blob with long thin spikes
+				var blob := PackedVector2Array()
+				for k in 40:
+					var a := TAU * k / 40.0
+					var d := r * _rng.randf_range(2.0, 2.6)
+					if k % 4 == 0:
+						d = r * _rng.randf_range(2.8, 3.6)
+					blob.append(Vector2.from_angle(a) * d)
+				var spikes: Array = []
+				for k in _rng.randi_range(9, 13):
+					spikes.append([TAU * k / 11.0 + _rng.randf_range(-0.2, 0.2),
+						r * _rng.randf_range(3.8, 6.2), r * _rng.randf_range(0.18, 0.32)])
+				# the pale splatter halo: speckles, thicker near the burst
+				var specks: Array = []
+				for k in 700:
+					var d := r * (1.8 + 3.6 * pow(_rng.randf(), 1.3))
+					specks.append([Vector2.from_angle(_rng.randf() * TAU) * d,
+						_rng.randf_range(1.5, 6.0), _rng.randf() < 0.18])
+				# drips run down from the bottom of the burst
+				var drips: Array = []
+				# (the top holes' drips run down over the title)
+				for k in _rng.randi_range(3, 4):
+					var start := r * _rng.randf_range(1.6, 2.2)
+					var length := r * _rng.randf_range(4.0, 9.0)
+					drips.append([lerpf(-1.4, 1.4, k / 3.0) * r + _rng.randf_range(-0.2, 0.2) * r,
+						start, length, _rng.randf_range(7.0, 11.0)])
+				# soft fog puffs under the speckles, so the halo has no hard edge
+				var fog: Array = []
+				for k in 36:
+					fog.append([Vector2.from_angle(_rng.randf() * TAU) * r * _rng.randf_range(1.2, 4.2),
+						r * _rng.randf_range(0.7, 1.5)])
+				_holes.append([c, r, blob, spikes, specks, drips, 0.04 + i * 0.13, fog])
 		Style.SPARKS, Style.VAULT, Style.RADIATION:
 			var n := 140 if big else 80
 			for i in n:
@@ -74,6 +120,7 @@ func _draw() -> void:
 		Style.RADIATION: _draw_radiation()
 		Style.VAULT: _draw_vault()
 		Style.SPARKS: _draw_sparks(1.0)
+		Style.BULLETS: _draw_bullets()
 
 
 # --- claw ------------------------------------------------------------------
@@ -306,3 +353,53 @@ func _draw_sparks(fade: float) -> void:
 		draw_circle(p, s[2] * 0.6, Color(1, 1, 1, life))
 	if style == Style.SPARKS and k < 0.1:
 		draw_circle(C, 220.0 * (1.0 - k / 0.1), Color(1, 1, 1, 0.8))
+
+
+# --- bullet holes ----------------------------------------------------------
+
+const BLOOD := Color(0.72, 0.02, 0.06)
+const SPLATTER := Color(0.95, 0.85, 0.86)
+
+
+func _draw_bullets() -> void:
+	var fade := clampf(1.0 - (_t - 1.0) / 0.5, 0, 1)
+	for h in _holes:
+		var c: Vector2 = h[0]
+		var r: float = h[1]
+		var k := _t - float(h[6])
+		if k < 0:
+			continue
+		# the shot: a muzzle-flash pop, then the burst blows out from it
+		if k < 0.08:
+			draw_circle(c, r * (5.0 - 40.0 * k), Color(1, 0.95, 0.75, 1.0 - k / 0.08))
+		var out := 1.0 - pow(1.0 - clampf(k / 0.09, 0, 1), 3)
+		# pale splatter halo: a soft cloud under dense speckles, red flecks
+		for puff in h[7]:
+			draw_circle(c + puff[0] * out, puff[1] * out, Color(SPLATTER, 0.07 * fade))
+		for sp in h[4]:
+			var p: Vector2 = c + sp[0] * out
+			var col := BLOOD if sp[2] else SPLATTER
+			draw_circle(p, sp[1], Color(col, (0.9 if sp[2] else 0.7) * fade))
+		# red spikes and the ragged red blob
+		for sp in h[3]:
+			var dir := Vector2.from_angle(sp[0])
+			var tip: Vector2 = c + dir * sp[1] * out
+			var side := dir.orthogonal() * float(sp[2])
+			draw_colored_polygon(PackedVector2Array([c + side, tip, c - side]), Color(BLOOD, fade))
+		var blob := PackedVector2Array()
+		for v in h[2]:
+			blob.append(c + v * out)
+		draw_colored_polygon(blob, Color(BLOOD, fade))
+		draw_circle(c, r * 1.6 * out, Color(BLOOD.darkened(0.15), fade))
+		# drips run down after the hit
+		var run := clampf((k - 0.08) / 0.7, 0, 1)
+		for d in h[5]:
+			var top: Vector2 = c + Vector2(d[0], r * 1.2)
+			var bottom := c + Vector2(d[0], float(d[1]) + float(d[2]) * run)
+			draw_line(top, bottom, Color(BLOOD, fade), d[3])
+			draw_circle(bottom, d[3] * 0.75, Color(BLOOD, fade))
+		# the hole: a pale glowing rim, a black core
+		draw_circle(c, r * 1.22, Color(1, 0.8, 0.8, 0.9 * fade))
+		draw_circle(c, r * 1.08, Color(1, 0.95, 0.95, fade))
+		draw_circle(c, r, Color(0.02, 0, 0, fade))
+		draw_circle(c + Vector2(0, r * 0.25), r * 0.7, Color(0.12, 0.02, 0.03, fade))

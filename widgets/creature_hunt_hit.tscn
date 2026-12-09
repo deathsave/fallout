@@ -40,7 +40,7 @@ offset_right = 1920.0
 offset_bottom = 1080.0
 mouse_filter = 2
 script = ExtResource("5")
-style = 0
+style = 6
 color = Color(1, 0.13, 0, 1)
 
 [node name="Title" type="Label" parent="Burst"]

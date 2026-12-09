@@ -36,7 +36,7 @@ class TestHitEffects(BallHelpers):
                                      'tools/gen_hit_shows.py' % name)
                 self.assertIn(name, self.machine.shows)
 
-    def test_hunt_hit_bursts_the_crosshair_and_slashes(self):
+    def test_hunt_hit_bursts_the_crosshair_and_fires(self):
         self.start_game_and_plunge()
         self.advance_time_and_run(15)
         for _ in range(30):
@@ -45,12 +45,20 @@ class TestHitEffects(BallHelpers):
         self.assertModeRunning('creature_hunt')
         self.machine.shots['hunt_left_ramp'].enable()
         self.machine.shots['hunt_left_ramp'].hit()
-        self.advance_time_and_run(.01)
-        burst = self.colors('cross2')
+        burst, left, right = [], [], []
+        for _ in range(30):
+            self.advance_time_and_run(.02)
+            burst.append(self.machine.lights.cross2.get_color().hex.upper())
+            left.append(self.machine.lights.sling_left_top.get_color().hex.upper())
+            right.append(self.machine.lights.sling_right_top.get_color().hex.upper())
         self.assertIn('FFFFFF', burst)
         self.assertIn('FF2000', burst)
-        self.post_event('hunt_shots_hit', shot='hunt_left_ramp')
-        self.assertIn('FF2000', self.colors('sling_right_bottom'))
+        # gunfire on the slings: left fires, then right, a beat apart (all
+        # four go dark between shots; the lights fade, so look for red)
+        def first_red(colors):
+            return next(i for i, c in enumerate(colors)
+                        if int(c[:2], 16) > 0xB0 and int(c[2:4], 16) < 0x60)
+        self.assertGreaterEqual(first_red(right) - first_red(left), 5)  # >= 100ms
 
     def test_finishers_light_the_playfield(self):
         self.start_game_and_plunge()
