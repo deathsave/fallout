@@ -66,8 +66,33 @@ widget_player:
             slide: base_slide
             priority: 11
             expire: 2s
-    # vault door rolls open over display 1 as the locked balls are released
-    multiball_vault_multiball_started:
+    # BALL 1 / 2 / 3 LOCKED! over display 1 as each ball goes into the vault
+    # (widgets/ball_locked.tscn, scripts/ball_locked.gd); the third is
+    # short, since the vault door follows it
+    multiball_lock_v_lock_locked_ball{total_balls_locked==1}:
+        ball_locked:
+            slide: base_slide
+            priority: 11
+            expire: 2500ms
+            tokens:
+                ball: 1
+    multiball_lock_v_lock_locked_ball{total_balls_locked==2}:
+        ball_locked:
+            slide: base_slide
+            priority: 11
+            expire: 2500ms
+            tokens:
+                ball: 2
+    multiball_lock_v_lock_locked_ball{total_balls_locked==3}:
+        ball_locked:
+            slide: base_slide
+            priority: 11
+            expire: 1500ms
+            tokens:
+                ball: 3
+    # vault door rolls open over display 1 as the locked balls are released,
+    # once BALL 3 LOCKED! is done (vault_door_open, event_player below)
+    vault_door_open:
         vault_multiball_started:
             slide: base_slide
             priority: 10
@@ -615,6 +640,11 @@ sound_player:
             action: play
             bus: voice
     # VATS (modes/vats) stops itself on this event, so play it from here
+    # a ball locked in the vault
+    multiball_lock_v_lock_locked_ball:
+        clicks:
+            action: play
+            bus: sfx
     vats_shots_hit_complete:
         voicy_objective_completed:
             action: play
@@ -1293,6 +1323,9 @@ shows:
 
 # Each stand-up hit relights the first unlit cap, in this order
 event_player:
+    # the vault door clip waits for BALL 3 LOCKED! (1.5 seconds); the balls
+    # are released straight away
+    multiball_vault_multiball_started: vault_door_open|1500ms
     # right ramp streak (see variable_player): read the streak after this
     # ramp has counted, then award it (each a queued event, so in order)
     right_ramp_hit: right_ramp_streak_check

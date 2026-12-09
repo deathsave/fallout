@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_widget.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/ball_locked.gd" id="2"]
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_variable.gd" id="3"]
+
+[node name="ball_locked" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+script = ExtResource("1")
+
+[node name="Anim" type="Control" parent="."]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+script = ExtResource("2")
+
+[node name="BallVar" type="Label" parent="Anim"]
+visible = false
+layout_mode = 0
+offset_right = 10.0
+offset_bottom = 10.0
+script = ExtResource("3")
+variable_type = 1
+variable_name = "ball"

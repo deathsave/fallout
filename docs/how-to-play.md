@@ -72,8 +72,9 @@ Vault Multiball
 ---------------
 
 Lock balls in the **vault**. The vault lights show how many are locked, and
-locked balls stay put from ball to ball. Lock the **3rd ball** to start
-**Vault Multiball** with 3 balls.
+locked balls stay put from ball to ball. The main monitor shows **BALL 1
+LOCKED!**, **BALL 2 LOCKED!** and so on as each one goes in. Lock the **3rd
+ball** to start **Vault Multiball** with 3 balls.
 
 V.A.T.S.
 --------

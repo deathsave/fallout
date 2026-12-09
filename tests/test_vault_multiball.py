@@ -139,3 +139,21 @@ class TestVaultMultiball(BallHelpers):
         self.drain_ball()
         self.assertEqual(1, self.machine.game.balls_in_play)
         self.assertVaultLights('off', 'off', 'off')
+
+    def test_vault_door_waits_for_ball_3_locked(self):
+        """BALL 3 LOCKED! plays first; the vault door clip 1.5 s later."""
+        self.mock_event('vault_door_open')
+        self.mock_event('multiball_lock_v_lock_locked_ball')
+        self.start_game_and_plunge()
+        for _ in range(2):
+            self.lock_ball()
+        self.assertEventCalledWith('multiball_lock_v_lock_locked_ball',
+                                   total_balls_locked=2)
+        self.machine.default_platform.add_ball_to_device(
+            self.machine.ball_devices.bd_lock)
+        self.advance_time_and_run(1)
+        self.assertEventCalledWith('multiball_lock_v_lock_locked_ball',
+                                   total_balls_locked=3)
+        self.assertEventNotCalled('vault_door_open')
+        self.advance_time_and_run(1)
+        self.assertEventCalled('vault_door_open', times=1)
