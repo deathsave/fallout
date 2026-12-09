@@ -96,11 +96,12 @@ Creature Hunt
 Every **30 spins** of the **center spinner** sends a creature out of the
 wasteland. Your spins carry over from ball to ball.
 
-- The creature lurks at one of the seven **crosshair shots**, flashing red.
+- The creature lights one **crosshair shot** per HP, picked at random (never
+  the center ramp). Its crosshairs **pulse red** and stay lit where they are.
   You have **40 seconds** to kill it.
-- Each hit **wounds** it, scores its hit value and adds **5 seconds** to the
-  clock. The wounded creature then runs to a different crosshair.
-- Take all its HP to **kill** it for the **bounty**, in points and caps.
+- Each lit shot you hit **wounds** it, scores its hit value, adds **5
+  seconds** to the clock and goes out.
+- Hit every lit shot to **kill** it for the **bounty**, in points and caps.
 - Run out of time and it gets away. The same creature comes back next hunt.
 
 Every kill sends a tougher creature next time:

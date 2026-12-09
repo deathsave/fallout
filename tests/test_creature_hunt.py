@@ -9,7 +9,6 @@ class TestCreatureHunt(BallHelpers):
     LAIRS = {
         'hunt_left_spinner': 's_lspinner',
         'hunt_left_ramp': 's_left_ramp',
-        'hunt_center': 's_center_ramp',
         'hunt_scoop': 's_scoop',
         'hunt_right_ramp': 's_right_ramp',
         'hunt_right_spinner': 's_rspinner',
@@ -29,21 +28,28 @@ class TestCreatureHunt(BallHelpers):
         self.spin(30)
         self.assertModeRunning('creature_hunt')
 
-    def lit_lairs(self):
-        return [name for name in self.LAIRS
-                if self.machine.shots[name].enabled] + \
-            (['hunt_vault_lock']
-             if self.machine.shots.hunt_vault_lock.enabled else [])
+    LAIR_CROSSHAIRS = {
+        'hunt_left_spinner': 'cross1', 'hunt_left_ramp': 'cross2',
+        'hunt_vault_lock': 'cross3', 'hunt_scoop': 'cross5',
+        'hunt_right_ramp': 'cross6', 'hunt_right_spinner': 'cross7',
+    }
 
-    def hit_creature(self):
-        """Hit wherever the creature is now."""
-        lit = self.lit_lairs()
-        self.assertEqual(1, len(lit), lit)
-        if lit[0] == 'hunt_vault_lock':
+    def lit_lairs(self):
+        return [name for name in self.LAIR_CROSSHAIRS
+                if self.machine.shots[name].enabled]
+
+    def hit_lair(self, name):
+        if name == 'hunt_vault_lock':
             self.post_event('balldevice_bd_lock_ball_entered')
         else:
-            self.hit_and_release_switch(self.LAIRS[lit[0]])
+            self.hit_and_release_switch(self.LAIRS[name])
         self.advance_time_and_run(.5)
+
+    def hit_creature(self):
+        """Hit one of the creature's lit shots."""
+        lit = self.lit_lairs()
+        self.assertTrue(lit)
+        self.hit_lair(lit[0])
         return lit[0]
 
     def test_thirty_center_spins_start_a_hunt(self):
@@ -58,20 +64,57 @@ class TestCreatureHunt(BallHelpers):
         self.assertEqual(2, self.player().hunt_hp)
         self.assertEqual(50000, self.player().hunt_bounty)
 
-    def test_the_creature_lurks_at_one_crosshair(self):
-        self.start_hunt()
-        self.assertEqual(1, len(self.lit_lairs()))
+    def test_one_shot_lit_per_hp_never_the_center_ramp(self):
+        self.start_game_and_plunge()
+        self.advance_time_and_run(15)
+        for level, hp in enumerate((2, 2, 3, 3, 4, 5)):
+            with self.subTest(level=level):
+                self.player().hunt_level = level
+                self.spin(30)
+                self.assertModeRunning('creature_hunt')
+                self.assertEqual(hp, len(self.lit_lairs()))
+                self.assertNotIn('hunt_center', self.machine.shots)
+                self.post_event('hunt_escaped')
+                self.advance_time_and_run(.5)
+                self.assertModeNotRunning('creature_hunt')
 
-    def test_a_hit_wounds_it_and_it_flees(self):
+    def test_the_center_ramp_doesnt_hit_it(self):
         self.start_hunt()
+        self.hit_and_release_switch('s_center_ramp')
+        self.advance_time_and_run(.5)
+        self.assertEqual(2, self.player().hunt_hp)
+
+    def test_shots_stay_put_and_go_out_when_hit(self):
+        self.start_hunt()
+        lit = self.lit_lairs()
+        self.advance_time_and_run(15)
+        self.assertEqual(lit, self.lit_lairs(), "the shots don't move")
         before = self.player().score
-        first = self.hit_creature()
+        hit = self.hit_creature()
         self.assertModeRunning('creature_hunt')
         self.assertEqual(1, self.player().hunt_hp)
         self.assertTrue(self.player().score - before >= 20000)
-        lit = self.lit_lairs()
-        self.assertEqual(1, len(lit))
-        self.assertNotEqual(first, lit[0])
+        self.assertEqual([n for n in lit if n != hit], self.lit_lairs())
+
+    def test_an_unlit_shot_doesnt_hit_it(self):
+        self.start_hunt()
+        unlit = [n for n in self.LAIR_CROSSHAIRS if n not in self.lit_lairs()]
+        self.hit_lair(unlit[0])
+        self.assertEqual(2, self.player().hunt_hp)
+
+    def test_lit_crosshairs_pulse_red(self):
+        self.start_hunt()
+        light = self.machine.lights[self.LAIR_CROSSHAIRS[self.lit_lairs()[0]]]
+        reds = []
+        for _ in range(20):
+            self.advance_time_and_run(.05)
+            r, g, b = light.get_color().rgb
+            self.assertEqual((0, 0), (g, b))
+            reds.append(r)
+        self.assertTrue(max(reds) > 200, reds)
+        self.assertTrue(min(reds) < 80, reds)
+        # in-between levels: a fade, not an on/off flash
+        self.assertTrue(any(80 <= r <= 200 for r in reds), reds)
 
     def test_a_hit_adds_five_seconds(self):
         self.start_hunt()

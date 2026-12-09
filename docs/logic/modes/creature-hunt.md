@@ -7,11 +7,13 @@ Creature Hunt
 count per player from ball to ball, and spins don't count during a hunt,
 VATS or a multiball. `hunt_spins` shows the progress on display 2.
 
-- The creature lurks at one of the seven crosshair shots, picked at random
-  (`hunt_lair_any`). Only that shot counts, and its crosshair flashes red.
-- A hit scores `hunt_hit_value`, takes 1 from `hunt_hp` and adds 5 seconds to
-  `hunt_timer` (40 seconds, never more than 40). The creature then flees to
-  one of the other six crosshairs (`hunt_flee_from_cross<n>`).
+- When the hunt starts, `code/creature_hunt.py` lights one crosshair shot
+  per HP (`hunt_hp_max`), picked at random from the six crosshairs other than
+  the center ramp. The lit crosshairs pulse red (`hunt_creature_lit`) and
+  stay put for the whole hunt.
+- Hitting a lit shot scores `hunt_hit_value`, takes 1 from `hunt_hp`, adds 5
+  seconds to `hunt_timer` (40 seconds, never more than 40) and puts that shot
+  out. Unlit shots don't count.
 - `hunt_wound_counter` completes when the creature's HP runs out
   (`hunt_hp_max`) and posts `hunt_creature_killed`. That pays `hunt_bounty`
   in points, adds 1 cap per 10,000 of bounty, adds 1 to
@@ -32,8 +34,16 @@ VATS or a multiball. `hunt_spins` shows the progress on display 2.
 
 After the first Deathclaw, every hunt is a Deathclaw.
 
-The crosshairs are the same as VATS's: the center crosshair is the center
-ramp, not the center spinner.
+| Crosshair | Shot |
+| --- | --- |
+| `cross1` | left spinner |
+| `cross2` | left ramp |
+| `cross3` | vault lock |
+| `cross5` | scoop |
+| `cross6` | right ramp |
+| `cross7` | right spinner |
+
+The center crosshair (`cross4`, center ramp) is never used.
 
 Display 1 shows `creature_hunt_hud` (creature, HP, bounty, seconds left)
 for as long as the hunt runs, with the creature's picture on the left

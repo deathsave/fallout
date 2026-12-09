@@ -5,11 +5,12 @@
 # player across balls by hunt_spin_counter in base; 15 with
 # Percepti-Bobble) sends a creature out of the wasteland.
 #
-# The creature lurks at one of the seven crosshair shots (flashing red;
-# the center crosshair is the center ramp, not the spinner). Each hit
-# wounds it, scores its hit value and adds 5 seconds to the clock (up to
-# 40); the wounded creature then flees to a different crosshair. Take all
-# its HP to kill it for the bounty, paid in points and caps.
+# The creature lights one crosshair shot per HP, picked at random from the
+# six crosshairs other than the center ramp (code/creature_hunt.py). The
+# lit crosshairs pulse red and stay put for the whole hunt. Each lit shot
+# hit wounds the creature, scores its hit value, adds 5 seconds to the
+# clock (up to 40) and goes out. Hit them all to kill it for the bounty,
+# paid in points and caps.
 #
 # The creatures get tougher through the game, one step per kill (per
 # player, kept from ball to ball):
@@ -34,6 +35,7 @@ mode:
         multiball_mutation_vault_multiball_started,
         multiball_vault_multiball_started
     priority: 160
+    code: creature_hunt.CreatureHunt
 
 timers:
     # seconds before the creature gets away; each hit adds 5, up to 40
@@ -58,14 +60,16 @@ shot_profiles:
         advance_on_hit: false
         show_when_disabled: false
 
-# one shot per crosshair insert (see the map in config/common.yaml)
+# one shot per crosshair insert (see the map in config/common.yaml), the
+# center ramp left out. code/creature_hunt.py enables the creature's; each
+# goes out when it's hit.
 shots:
     hunt_left_spinner:
         switch: s_lspinner
         profile: hunt_lair
         persist_enable: false
         start_enabled: false
-        enable_events: hunt_lair_cross1
+        disable_events: hunt_left_spinner_hit
         show_tokens:
             crosshair: cross1
     hunt_left_ramp:
@@ -73,7 +77,7 @@ shots:
         profile: hunt_lair
         persist_enable: false
         start_enabled: false
-        enable_events: hunt_lair_cross2
+        disable_events: hunt_left_ramp_hit
         show_tokens:
             crosshair: cross2
     hunt_vault_lock:
@@ -81,23 +85,15 @@ shots:
         profile: hunt_lair
         persist_enable: false
         start_enabled: false
-        enable_events: hunt_lair_cross3
+        disable_events: hunt_vault_lock_hit
         show_tokens:
             crosshair: cross3
-    hunt_center:
-        switch: s_center_ramp     # the center spinner starts hunts; it doesn't hit
-        profile: hunt_lair
-        persist_enable: false
-        start_enabled: false
-        enable_events: hunt_lair_cross4
-        show_tokens:
-            crosshair: cross4
     hunt_scoop:
         switch: s_scoop
         profile: hunt_lair
         persist_enable: false
         start_enabled: false
-        enable_events: hunt_lair_cross5
+        disable_events: hunt_scoop_hit
         show_tokens:
             crosshair: cross5
     hunt_right_ramp:
@@ -105,7 +101,7 @@ shots:
         profile: hunt_lair
         persist_enable: false
         start_enabled: false
-        enable_events: hunt_lair_cross6
+        disable_events: hunt_right_ramp_hit
         show_tokens:
             crosshair: cross6
     hunt_right_spinner:
@@ -113,15 +109,14 @@ shots:
         profile: hunt_lair
         persist_enable: false
         start_enabled: false
-        enable_events: hunt_lair_cross7
+        disable_events: hunt_right_spinner_hit
         show_tokens:
             crosshair: cross7
 
 shot_groups:
     hunt_shots:
-        shots: hunt_left_spinner, hunt_left_ramp, hunt_vault_lock, hunt_center,
+        shots: hunt_left_spinner, hunt_left_ramp, hunt_vault_lock,
             hunt_scoop, hunt_right_ramp, hunt_right_spinner
-        disable_events: hunt_shots_hit   # it's wounded and flees
 
 # the creature's HP: the hit that takes the last of it kills it
 counters:
@@ -130,93 +125,10 @@ counters:
         count_complete_value: current_player.hunt_hp_max
         events_when_complete: hunt_creature_killed
 
-# The creature appears at a random crosshair, and after every hit flees to
-# one of the other six.
+# (code/creature_hunt.py lights the creature's shots once the mode has
+# started and its HP is set)
 event_player:
-    mode_creature_hunt_started: hunt_lair_any
-    hunt_shots_hit{shot=="hunt_left_spinner"}: hunt_flee_from_cross1
-    hunt_shots_hit{shot=="hunt_left_ramp"}: hunt_flee_from_cross2
-    hunt_shots_hit{shot=="hunt_vault_lock"}: hunt_flee_from_cross3
-    hunt_shots_hit{shot=="hunt_center"}: hunt_flee_from_cross4
-    hunt_shots_hit{shot=="hunt_scoop"}: hunt_flee_from_cross5
-    hunt_shots_hit{shot=="hunt_right_ramp"}: hunt_flee_from_cross6
-    hunt_shots_hit{shot=="hunt_right_spinner"}: hunt_flee_from_cross7
     timer_hunt_timer_complete: hunt_escaped
-
-random_event_player:
-    hunt_lair_any:
-        events:
-            - hunt_lair_cross1
-            - hunt_lair_cross2
-            - hunt_lair_cross3
-            - hunt_lair_cross4
-            - hunt_lair_cross5
-            - hunt_lair_cross6
-            - hunt_lair_cross7
-        force_all: false
-    hunt_flee_from_cross1:
-        events:
-            - hunt_lair_cross2
-            - hunt_lair_cross3
-            - hunt_lair_cross4
-            - hunt_lair_cross5
-            - hunt_lair_cross6
-            - hunt_lair_cross7
-        force_all: false
-    hunt_flee_from_cross2:
-        events:
-            - hunt_lair_cross1
-            - hunt_lair_cross3
-            - hunt_lair_cross4
-            - hunt_lair_cross5
-            - hunt_lair_cross6
-            - hunt_lair_cross7
-        force_all: false
-    hunt_flee_from_cross3:
-        events:
-            - hunt_lair_cross1
-            - hunt_lair_cross2
-            - hunt_lair_cross4
-            - hunt_lair_cross5
-            - hunt_lair_cross6
-            - hunt_lair_cross7
-        force_all: false
-    hunt_flee_from_cross4:
-        events:
-            - hunt_lair_cross1
-            - hunt_lair_cross2
-            - hunt_lair_cross3
-            - hunt_lair_cross5
-            - hunt_lair_cross6
-            - hunt_lair_cross7
-        force_all: false
-    hunt_flee_from_cross5:
-        events:
-            - hunt_lair_cross1
-            - hunt_lair_cross2
-            - hunt_lair_cross3
-            - hunt_lair_cross4
-            - hunt_lair_cross6
-            - hunt_lair_cross7
-        force_all: false
-    hunt_flee_from_cross6:
-        events:
-            - hunt_lair_cross1
-            - hunt_lair_cross2
-            - hunt_lair_cross3
-            - hunt_lair_cross4
-            - hunt_lair_cross5
-            - hunt_lair_cross7
-        force_all: false
-    hunt_flee_from_cross7:
-        events:
-            - hunt_lair_cross1
-            - hunt_lair_cross2
-            - hunt_lair_cross3
-            - hunt_lair_cross4
-            - hunt_lair_cross5
-            - hunt_lair_cross6
-        force_all: false
 
 variable_player:
     # the creature for this hunt, from how many this player has killed
@@ -312,15 +224,15 @@ variable_player:
         hunt_level: 1
 
 shows:
-    # the creature: fast red flash, so it reads apart from VATS (amber) and
-    # Radstorm (yellow-green)
+    # the creature's shots: a red pulse, fading up and back down, so they
+    # read apart from VATS (amber) and Radstorm (yellow-green flashes)
     hunt_creature_lit:
-        - duration: 120ms
+        - duration: 450ms
           lights:
-              (crosshair): FF2000
-        - duration: 120ms
+              (crosshair): FF0000-f450ms
+        - duration: 450ms
           lights:
-              (crosshair): off
+              (crosshair): 200000-f450ms
 
 # display 1: the creature, its HP, the clock and the bounty for as long as
 # the hunt lasts (this mode's widget, so it goes with it)
