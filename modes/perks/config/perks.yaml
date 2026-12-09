@@ -17,8 +17,8 @@
 # Percepti-Bobble isn't timed: it runs alongside whichever timed perk is
 # running (a new timed perk doesn't replace it) and lasts until the ball
 # ends. It cuts the shots to start VATS (1 bank drop instead of 2),
-# Radstorm (3 ramps instead of 5) and the rad meter (5 spins a level
-# instead of 10), by lowering the *_needed player variables the counters
+# Radstorm (3 ramps instead of 5), Creature Hunt (15 center spins instead
+# of 30) and the rad meter (5 spins a level instead of 10), by lowering the *_needed player variables the counters
 # in base.yaml read. Vault multiball is left alone. It doesn't come up
 # again on the roulette while it runs.
 #
@@ -133,6 +133,9 @@ variable_player:
         rad_spins_needed:
             action: set
             int: 10
+        hunt_spins_needed:
+            action: set
+            int: 30
     perk_over:
         perk_name:
             action: set
@@ -240,6 +243,9 @@ variable_player:
         rad_spins_needed:
             action: set
             int: 5
+        hunt_spins_needed:
+            action: set
+            int: 15
     # Bloody Mess / Fortune Finder: whatever else scores, score it again.
     # (This mode's own scoring and power armor's doubling are left out, so
     # they don't feed each other.)

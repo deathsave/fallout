@@ -24,6 +24,7 @@ nav:
       - Modes:
           - Base: logic/modes/base.md
           - VATS: logic/modes/vats.md
+          - Creature Hunt: logic/modes/creature-hunt.md
           - Mutation Multiball: logic/modes/mutation-multiball.md
           - Vault Multiball: logic/modes/vault-multiball.md
           - Vending Machine: logic/modes/vending.md

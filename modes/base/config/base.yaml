@@ -84,6 +84,18 @@ widget_player:
             slide: base_slide
             priority: 10
             expire: 3s
+    # Creature Hunt kill / escape: here in base, since the hunt stops on
+    # these events
+    hunt_creature_killed:
+        creature_killed:
+            slide: base_slide
+            priority: 10
+            expire: 3s
+    hunt_escaped:
+        creature_escaped:
+            slide: base_slide
+            priority: 10
+            expire: 2s
     # VATS complete: here in base, since VATS itself stops on this event
     vats_shots_hit_complete:
         vats_complete:
@@ -256,6 +268,15 @@ variable_player:
             int: count
     logicblock_radstorm_ramp_counter_complete:
         radstorm_ramps:
+            action: set
+            int: 0
+    # center spinner spins toward the next Creature Hunt, shown on display 2
+    logicblock_hunt_spin_counter_hit:
+        hunt_spins:
+            action: set
+            int: count
+    logicblock_hunt_spin_counter_complete:
+        hunt_spins:
             action: set
             int: 0
     # bank drops toward VATS, shown on display 2 (status_monitor). The hit
@@ -598,6 +619,14 @@ sound_player:
         voicy_objective_completed:
             action: play
             bus: voice
+    # Creature Hunt (here in base: the hunt stops on these events)
+    hunt_creature_killed:
+        blaster:
+            action: play
+            bus: sfx
+        voicy_objective_completed:
+            action: play
+            bus: voice
     v_hit:
         vats:
             action: play
@@ -649,11 +678,15 @@ counters:
         reset_on_complete: true
         disable_on_complete: false
 
-    gun_spin_counter:
-        count_events: s_cspinner_active
+    # Creature Hunt (modes/creature_hunt): every 30 center ("gun") spinner
+    # spins sends out a creature. Kept per player from ball to ball; spins
+    # don't count during a hunt, VATS or a multiball.
+    hunt_spin_counter:
+        count_events: s_cspinner_active{not mode.creature_hunt.active and not mode.vats.active and not mode.mutation_jackpot.active and not mode.vault_evacuation.active}
         starting_count: 0
         count_interval: 1
-        count_complete_value: 15
+        # 30, or 15 while Percepti-Bobble runs (modes/perks)
+        count_complete_value: current_player.hunt_spins_needed
         persist_state: true
         reset_on_complete: true
         disable_on_complete: false

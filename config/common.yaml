@@ -604,6 +604,28 @@ player_vars:
         initial_value: 0
     radstorms_collected:
         initial_value: 0
+    # Creature Hunt (modes/creature_hunt): center spinner spins toward the
+    # next hunt; the creature ladder step (0-5, one per kill); this hunt's
+    # creature, HP, hit value, bounty and seconds left; kills this game
+    hunt_spins:
+        initial_value: 0
+    hunt_level:
+        initial_value: 0
+    hunt_creature:
+        initial_value: ""
+        value_type: str
+    hunt_hp:
+        initial_value: 0
+    hunt_hp_max:
+        initial_value: 0
+    hunt_hit_value:
+        initial_value: 0
+    hunt_bounty:
+        initial_value: 0
+    hunt_time:
+        initial_value: 0
+    creatures_killed:
+        initial_value: 0
     # perk roulette (modes/perks): the running perk, what it does, seconds
     # left, and how many perks this game
     perk_name:
@@ -639,6 +661,8 @@ player_vars:
         initial_value: 5
     rad_spins_needed:
         initial_value: 10
+    hunt_spins_needed:
+        initial_value: 30
     # power armor (modes/power_armor): fusion core charge 0-5, seconds of
     # armor left, a 2X waiting for the next mode, the mode being doubled,
     # and how many times it's been engaged
@@ -677,6 +701,7 @@ modes:
     - vault_evacuation
     - skill_shot
     - radstorm
+    - creature_hunt
     - perks
     - power_armor
     - vending

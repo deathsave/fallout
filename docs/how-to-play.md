@@ -11,8 +11,9 @@ The Displays
 ------------
 
 - **Main monitor** - your score, ball and player.
-- **Second monitor** - your status: caps collected, loops, and the V-A-T-S
-  letters you've knocked down. V.A.T.S. and mutation multiball take this screen
+- **Second monitor** - your status: caps collected, loops, creature kills,
+  spins to the next creature hunt, and the V-A-T-S letters you've knocked
+  down. V.A.T.S. and mutation multiball take this screen
   over while they run.
 
 Starting a Ball
@@ -89,6 +90,33 @@ Knock down all four **V-A-T-S drop targets** to enter V.A.T.S.
 
 The drop targets reset when V.A.T.S. ends.
 
+Creature Hunt
+-------------
+
+Every **30 spins** of the **center spinner** sends a creature out of the
+wasteland. Your spins carry over from ball to ball.
+
+- The creature lurks at one of the seven **crosshair shots**, flashing red.
+  You have **40 seconds** to kill it.
+- Each hit **wounds** it, scores its hit value and adds **5 seconds** to the
+  clock. The wounded creature then runs to a different crosshair.
+- Take all its HP to **kill** it for the **bounty**, in points and caps.
+- Run out of time and it gets away. The same creature comes back next hunt.
+
+Every kill sends a tougher creature next time:
+
+| Creature | HP | Each hit | Bounty |
+| --- | --- | --- | --- |
+| Radroach | 2 | 20,000 | 50,000 + 5 caps |
+| Bloatfly | 2 | 40,000 | 100,000 + 10 caps |
+| Mole Rat | 3 | 60,000 | 150,000 + 15 caps |
+| Mirelurk | 3 | 80,000 | 200,000 + 20 caps |
+| Radscorpion | 4 | 100,000 | 250,000 + 25 caps |
+| Deathclaw | 5 | 120,000 | 300,000 + 30 caps |
+
+After that it's Deathclaws all the way down. Your kills and the spins to the
+next hunt are on the second monitor.
+
 Loops
 -----
 
@@ -124,4 +152,6 @@ Scoring
 | Outlanes | 150 |
 | V.A.T.S. crosshair hit | 10,000 |
 | V.A.T.S. complete | 200,000 |
+| Creature Hunt hit | 20,000-120,000, by creature |
+| Creature Hunt kill | 50,000-300,000 bounty, by creature |
 | Mutation jackpot | 500 per right spinner spin, collected on the center ramp |

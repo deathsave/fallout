@@ -44,6 +44,9 @@ graph TD
   BASE == "V-A-T-S drops down" ==> VATS[/"V.A.T.S."/]
   VATS == "4 crosshair hits" ==> VATS_DONE["200,000"]
   VATS == "30s timer runs out" ==> BASE
+  BASE == "30 center spins" ==> HUNT[/"Creature Hunt"/]
+  HUNT == "creature's HP gone" ==> BOUNTY["Bounty + next creature"]
+  HUNT == "40s timer runs out" ==> BASE
   BASE == "rad meter full (100 right spins)" ==> MUTATION[/"Mutation Multiball"/]
   MUTATION --> JACKPOT[/"Mutation Jackpot"/]
   BASE == "3rd ball locked" ==> VAULT[/"Vault Multiball"/]
@@ -65,6 +68,7 @@ Modes
 | [vending](modes/vending.md) | 110 | every ball |
 | vending_store | 300 | while a ball is held in the scoop |
 | [vats](modes/vats.md) | 200 | when the V-A-T-S drop targets are all down |
+| [creature_hunt](modes/creature-hunt.md) | 160 | after 30 center spinner spins |
 | [mutation_jackpot](modes/mutation-multiball.md) | 150 | during mutation multiball |
 | [bonus](modes/bonus.md) | 500 | at the end of every ball |
 | high_score | 500 | at game end |

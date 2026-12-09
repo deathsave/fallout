@@ -252,3 +252,63 @@ horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("3")
 variable_name = "vats_letter_s"
+
+[node name="KillsLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 700.0
+offset_right = 400.0
+offset_bottom = 800.0
+theme_override_colors/font_color = Color(0, 0.6, 0, 1)
+theme_override_fonts/font = ExtResource("2")
+theme_override_font_sizes/font_size = 60
+text = "KILLS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Kills" type="Label" parent="."]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 820.0
+offset_right = 400.0
+offset_bottom = 1040.0
+theme_override_colors/font_color = Color(0.2, 1, 0.2, 1)
+theme_override_fonts/font = ExtResource("2")
+theme_override_font_sizes/font_size = 180
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("3")
+variable_name = "creatures_killed"
+initialize_empty = false
+
+[node name="HuntLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 1520.0
+offset_top = 700.0
+offset_right = 1880.0
+offset_bottom = 800.0
+theme_override_colors/font_color = Color(0, 0.6, 0, 1)
+theme_override_fonts/font = ExtResource("2")
+theme_override_font_sizes/font_size = 60
+text = "HUNT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Hunt" type="Label" parent="."]
+layout_mode = 0
+offset_left = 1520.0
+offset_top = 820.0
+offset_right = 1880.0
+offset_bottom = 1040.0
+theme_override_colors/font_color = Color(0.2, 1, 0.2, 1)
+theme_override_fonts/font = ExtResource("2")
+theme_override_font_sizes/font_size = 110
+text = "0/30"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("4")
+count_var = "hunt_spins"
+goal_var = "hunt_spins_needed"
+default_goal = 30
+template = "%s/%s"
