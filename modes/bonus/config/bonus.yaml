@@ -24,21 +24,21 @@ mode_settings:
           player_score_entry: caps_collected
           score: 100
 
-# One slide for the whole bonus. Each bonus_entry event (entry, text, score)
-# updates it; it goes when the mode stops.
+# One slide for the whole bonus. It opens on the intro (entry: intro, the
+# Dogmeat multiplier until the first entry, display_delay_ms later); each
+# bonus_entry event (entry, text, score) then switches it to that entry. It
+# goes when the mode stops.
+#
+# The slide has to open with an entry: with none, GMC's conditional
+# children (Entries in slides/bonus_slide.tscn) treat every child as a
+# match, and SUBTOTAL, DOGMEAT MULTIPLIER and TOTAL BONUS all show at once,
+# on top of each other.
 slide_player:
     bonus_start:
         bonus_slide:
             action: play
+            tokens:
+                entry: intro
     bonus_entry:
         bonus_slide:
             action: update
-
-# The intro: the Dogmeat multiplier until the first entry, which comes
-# display_delay_ms after bonus_start. Added once bonus_slide exists, so it
-# isn't dropped for a slide that isn't there yet.
-widget_player:
-    slide_bonus_slide_created:
-        bonus_intro:
-            slide: bonus_slide
-            expire: 2s
