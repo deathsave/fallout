@@ -34,3 +34,15 @@ high_score:
       - SRITCHIE: 100000
       - 5PENNY: 50000
 # MPF 0.80: the built-in high_score / high_score_award GMC slides are used.
+
+# Callouts as each player is asked for their initials: its own one for a
+# new GRAND CHAMPION, "high roller" for the other high scores
+sound_player:
+  high_score_enter_initials{award=="GRAND CHAMPION"}:
+    long_dick:
+      action: play
+      bus: voice
+  high_score_enter_initials{award!="GRAND CHAMPION"}:
+    high_roller:
+      action: play
+      bus: voice
