@@ -1,5 +1,9 @@
 """Tests Creature Hunt, started by the center spinner (modes/creature_hunt)."""
 
+from unittest.mock import patch
+
+from mpf.core.bcp.bcp_interface import BcpInterface
+
 from tests.test_vault_multiball import BallHelpers
 
 
@@ -153,6 +157,31 @@ class TestCreatureHunt(BallHelpers):
         self.assertModeNotRunning('creature_hunt')
         self.assertEqual(5, self.player().hunt_level)
         self.assertEqual(1, self.player().creatures_killed)
+
+    VOICES = ('claw_death', 'claw_injured', 'voicy_objective_completed')
+
+    def kill_voice(self, level):
+        """Start a hunt at `level`, kill it, return the voices sent."""
+        self.start_game_and_plunge()
+        self.advance_time_and_run(15)
+        self.player().hunt_level = level
+        self.spin(30)
+        with patch.object(BcpInterface, 'bcp_trigger') as trigger:
+            while self.machine.modes.creature_hunt.active:
+                self.hit_creature()
+        sent = [c.kwargs['settings'] for c in trigger.call_args_list
+                if c.kwargs.get('name') == 'sounds_play']
+        return [n for settings in sent for n in settings
+                if n in self.VOICES]
+
+    def test_a_deathclaw_roars_when_wounded_and_has_its_own_kill(self):
+        # 5 HP: four wounds, then the kill
+        self.assertEqual(['claw_injured'] * 4 + ['claw_death'],
+                         self.kill_voice(5))
+
+    def test_other_creatures_get_objective_completed(self):
+        # a bloatfly (2 HP): no roar on its wound
+        self.assertEqual(['voicy_objective_completed'], self.kill_voice(1))
 
     def test_it_gets_away_when_time_runs_out(self):
         self.start_hunt()

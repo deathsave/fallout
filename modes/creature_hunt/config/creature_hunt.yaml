@@ -258,6 +258,11 @@ sound_player:
         hunt_hit:
             action: play
             bus: sfx
+    # the Deathclaw roars on each wound (the kill has its own, in base)
+    logicblock_hunt_wound_counter_hit{remaining>0 and current_player.hunt_creature=="DEATHCLAW"}:
+        claw_injured:
+            action: play
+            bus: voice
 
 # Hit effects: the hit crosshair bursts and a light show runs across the
 # playfield. The shows are shared (shows/, made by tools/gen_hit_shows.py);

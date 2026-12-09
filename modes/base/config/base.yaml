@@ -665,7 +665,13 @@ sound_player:
         blaster:
             action: play
             bus: sfx
+    # the Deathclaw (the last creature) gets its own callout
+    hunt_creature_killed{current_player.hunt_creature!="DEATHCLAW"}:
         voicy_objective_completed:
+            action: play
+            bus: voice
+    hunt_creature_killed{current_player.hunt_creature=="DEATHCLAW"}:
+        claw_death:
             action: play
             bus: voice
     v_hit:
