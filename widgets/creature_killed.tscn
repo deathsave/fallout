@@ -5,6 +5,7 @@
 [ext_resource type="Script" path="res://scripts/jackpot_burst.gd" id="4"]
 [ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_variable.gd" id="3"]
 [ext_resource type="Script" path="res://scripts/creature_image.gd" id="5"]
+[ext_resource type="Script" path="res://scripts/hit_fx.gd" id="6"]
 
 [node name="creature_killed" type="Control"]
 layout_mode = 3
@@ -33,6 +34,16 @@ offset_right = 1920.0
 offset_bottom = 1080.0
 mouse_filter = 2
 color = Color(1, 0.55, 0.4, 1)
+
+[node name="Fx" type="Control" parent="Burst"]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+script = ExtResource("6")
+style = 0
+color = Color(1, 0.13, 0, 1)
+big = true
 
 [node name="CreatureImage" type="TextureRect" parent="Burst"]
 layout_mode = 0

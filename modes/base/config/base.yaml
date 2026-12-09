@@ -639,16 +639,27 @@ sound_player:
         voicy_objective_completed:
             action: play
             bus: voice
-    # VATS (modes/vats) stops itself on this event, so play it from here
+        rad_hit:
+            action: play
+            bus: sfx
+    # skill shot made (skill_shot stops on it)
+    skill_shot_made:
+        skill_hit:
+            action: play
+            bus: sfx
     # a ball locked in the vault
     multiball_lock_v_lock_locked_ball:
         clicks:
             action: play
             bus: sfx
+    # VATS (modes/vats) stops itself on this event, so play it from here
     vats_shots_hit_complete:
         voicy_objective_completed:
             action: play
             bus: voice
+        vats:
+            action: play
+            bus: sfx
     # Creature Hunt (here in base: the hunt stops on these events)
     hunt_creature_killed:
         blaster:
@@ -1340,6 +1351,101 @@ event_player:
     cap_relight{device.shots.cap_left.enabled and device.shots.cap_center.enabled and device.shots.cap_right.enabled and device.shots.capin_left.enabled and not device.shots.capin_right.enabled}: cap_relight_capin_right
 
 show_player:
+    # Mode finishers, here since those modes stop on these events. The
+    # shows are shared (shows/, made by tools/gen_hit_shows.py).
+    skill_shots_lit_hit{shot=="skill_left_spinner"}:
+        hit_burst:
+            loops: 0
+            priority: 150
+            show_tokens:
+                crosshair: cross1
+                color: 9933FF
+    skill_shots_lit_hit{shot=="skill_left_ramp"}:
+        hit_burst:
+            loops: 0
+            priority: 150
+            show_tokens:
+                crosshair: cross2
+                color: 9933FF
+    skill_shots_lit_hit{shot=="skill_vault_lock"}:
+        hit_burst:
+            loops: 0
+            priority: 150
+            show_tokens:
+                crosshair: cross3
+                color: 9933FF
+    skill_shots_lit_hit{shot=="skill_center_ramp"}:
+        hit_burst:
+            loops: 0
+            priority: 150
+            show_tokens:
+                crosshair: cross4
+                color: 9933FF
+    skill_shots_lit_hit{shot=="skill_scoop"}:
+        hit_burst:
+            loops: 0
+            priority: 150
+            show_tokens:
+                crosshair: cross5
+                color: 9933FF
+    skill_shots_lit_hit{shot=="skill_right_ramp"}:
+        hit_burst:
+            loops: 0
+            priority: 150
+            show_tokens:
+                crosshair: cross6
+                color: 9933FF
+    skill_shots_lit_hit{shot=="skill_right_spinner"}:
+        hit_burst:
+            loops: 0
+            priority: 150
+            show_tokens:
+                crosshair: cross7
+                color: 9933FF
+    skill_shot_made:
+        hit_sweep:
+            loops: 0
+            priority: 150
+            show_tokens:
+                color: 9933FF
+    radstorm_collected:
+        hit_rads:
+            loops: 0
+            priority: 150
+            show_tokens:
+                color: AAFF00
+        hit_lightning:
+            loops: 0
+            priority: 150
+            show_tokens:
+                color: AAFF00
+    vats_shots_hit_complete:
+        hit_ripple:
+            loops: 0
+            priority: 150
+            show_tokens:
+                color: 33FF55
+        hit_helmet:
+            loops: 0
+            priority: 150
+            show_tokens:
+                color: 33FF55
+    hunt_creature_killed:
+        hit_ripple:
+            loops: 0
+            priority: 150
+            show_tokens:
+                color: FF2000
+        hit_slings:
+            loops: 0
+            priority: 150
+            show_tokens:
+                color: FF2000
+        hit_slash:
+            loops: 0
+            priority: 150
+            show_tokens:
+                color: FF2000
     # VATS progress on the inserts: a fast flash when the first full drop
     # counts (the bank resets a second later), then the up targets blink
     # through the second pass, carried over to the next ball too

@@ -335,6 +335,9 @@ sound_player:
         objective:
             action: play
             bus: sfx
+        vats_hit:
+            action: play
+            bus: sfx
     # (completion sound is in base mode: this mode stops on that event)
 
 show_player:
@@ -346,6 +349,61 @@ show_player:
         vats_hit_flash:
             action: play
             loops: 0
+        hit_helmet:
+            loops: 0
+            priority: 50
+            show_tokens:
+                color: 33FF55
+    # hit effects (shared shows in shows/, made by tools/gen_hit_shows.py)
+    vats_shots_hit{shot=="vats_left_spinner"}:
+        hit_burst:
+            loops: 0
+            priority: 50
+            show_tokens:
+                crosshair: cross1
+                color: 33FF55
+    vats_shots_hit{shot=="vats_left_ramp"}:
+        hit_burst:
+            loops: 0
+            priority: 50
+            show_tokens:
+                crosshair: cross2
+                color: 33FF55
+    vats_shots_hit{shot=="vats_vault_lock"}:
+        hit_burst:
+            loops: 0
+            priority: 50
+            show_tokens:
+                crosshair: cross3
+                color: 33FF55
+    vats_shots_hit{shot=="vats_center"}:
+        hit_burst:
+            loops: 0
+            priority: 50
+            show_tokens:
+                crosshair: cross4
+                color: 33FF55
+    vats_shots_hit{shot=="vats_scoop"}:
+        hit_burst:
+            loops: 0
+            priority: 50
+            show_tokens:
+                crosshair: cross5
+                color: 33FF55
+    vats_shots_hit{shot=="vats_right_ramp"}:
+        hit_burst:
+            loops: 0
+            priority: 50
+            show_tokens:
+                crosshair: cross6
+                color: 33FF55
+    vats_shots_hit{shot=="vats_right_spinner"}:
+        hit_burst:
+            loops: 0
+            priority: 50
+            show_tokens:
+                crosshair: cross7
+                color: 33FF55
 
 shows:
     # the target: amber, so it stands out from the other modes' colours

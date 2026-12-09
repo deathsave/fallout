@@ -172,6 +172,9 @@ sound_player:
         objective:
             action: play
             bus: sfx
+        vault_hit:
+            action: play
+            bus: sfx
     evac_ramps_rescued_complete:
         quest_start:
             action: play
@@ -180,3 +183,54 @@ sound_player:
         voicy_objective_completed:
             action: play
             bus: sfx
+        vault_door:
+            action: play
+            bus: sfx
+
+# Hit effects: the hit crosshair bursts and a light show runs across the
+# playfield. The shows are shared (shows/, made by tools/gen_hit_shows.py);
+# show_tokens give the mode colour and, for hit_burst, the crosshair.
+show_player:
+    evac_ramps_lit_hit{shot=="evac_left_ramp"}:
+        hit_burst:
+            loops: 0
+            priority: 50
+            show_tokens:
+                crosshair: cross2
+                color: FFC000
+    evac_ramps_lit_hit{shot=="evac_center_ramp"}:
+        hit_burst:
+            loops: 0
+            priority: 50
+            show_tokens:
+                crosshair: cross4
+                color: FFC000
+    evac_ramps_lit_hit{shot=="evac_right_ramp"}:
+        hit_burst:
+            loops: 0
+            priority: 50
+            show_tokens:
+                crosshair: cross6
+                color: FFC000
+    evac_ramps_lit_hit:
+        hit_vault:
+            loops: 0
+            priority: 50
+            show_tokens:
+                color: FFC000
+    evac_super_collect:
+        hit_vault:
+            loops: 0
+            priority: 50
+            show_tokens:
+                color: FFC000
+        hit_sweep:
+            loops: 0
+            priority: 50
+            show_tokens:
+                color: FFC000
+        hit_slings:
+            loops: 0
+            priority: 50
+            show_tokens:
+                color: FFC000

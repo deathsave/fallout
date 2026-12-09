@@ -253,7 +253,61 @@ sound_player:
         quest_start:
             action: play
             bus: sfx
+    # a random impact (gat / blaster / bark), pitch varied
     hunt_shots_hit:
-        gat:
+        hunt_hit:
             action: play
             bus: sfx
+
+# Hit effects: the hit crosshair bursts and a light show runs across the
+# playfield. The shows are shared (shows/, made by tools/gen_hit_shows.py);
+# show_tokens give the mode colour and, for hit_burst, the crosshair.
+show_player:
+    hunt_shots_hit{shot=="hunt_left_spinner"}:
+        hit_burst:
+            loops: 0
+            priority: 50
+            show_tokens:
+                crosshair: cross1
+                color: FF2000
+    hunt_shots_hit{shot=="hunt_left_ramp"}:
+        hit_burst:
+            loops: 0
+            priority: 50
+            show_tokens:
+                crosshair: cross2
+                color: FF2000
+    hunt_shots_hit{shot=="hunt_vault_lock"}:
+        hit_burst:
+            loops: 0
+            priority: 50
+            show_tokens:
+                crosshair: cross3
+                color: FF2000
+    hunt_shots_hit{shot=="hunt_scoop"}:
+        hit_burst:
+            loops: 0
+            priority: 50
+            show_tokens:
+                crosshair: cross5
+                color: FF2000
+    hunt_shots_hit{shot=="hunt_right_ramp"}:
+        hit_burst:
+            loops: 0
+            priority: 50
+            show_tokens:
+                crosshair: cross6
+                color: FF2000
+    hunt_shots_hit{shot=="hunt_right_spinner"}:
+        hit_burst:
+            loops: 0
+            priority: 50
+            show_tokens:
+                crosshair: cross7
+                color: FF2000
+    hunt_shots_hit:
+        hit_slash:
+            loops: 0
+            priority: 40
+            show_tokens:
+                color: FF2000

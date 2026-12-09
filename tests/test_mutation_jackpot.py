@@ -57,6 +57,7 @@ class TestMutationJackpot(test_mutation_multiball.TestMutationMultiball):
         self.assertEqual(self.CYAN, self.colors('cross7'))
         # collected: ramps dark until the spinner builds it again
         self.hit_and_release_switch('s_left_ramp')
+        self.advance_time_and_run(.6)     # the hit burst on the ramp
         for light in self.RAMPS:
             self.assertEqual(self.DARK, self.colors(light), light)
         for light in ('cross1', 'cross3', 'cross5'):

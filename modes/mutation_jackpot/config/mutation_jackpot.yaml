@@ -141,6 +141,57 @@ show_player:
     mutation_super_collect:
         mutation_super_flash:
             action: stop
+        hit_lightning:
+            loops: 0
+            priority: 50
+            show_tokens:
+                color: FF00FF
+        hit_slings:
+            loops: 0
+            priority: 50
+            show_tokens:
+                color: FF00FF
+        super_burst:
+            show: hit_burst
+            loops: 0
+            priority: 60
+            show_tokens:
+                crosshair: cross5
+                color: FF00FF
+    # hit effects (shared shows in shows/, made by tools/gen_hit_shows.py)
+    left_ramp_hit{current_player.mutation_jackpot>0}:
+        hit_burst:
+            loops: 0
+            priority: 60
+            show_tokens:
+                crosshair: cross2
+                color: FF6600
+    center_ramp_hit{current_player.mutation_jackpot>0}:
+        hit_burst:
+            loops: 0
+            priority: 60
+            show_tokens:
+                crosshair: cross4
+                color: FF6600
+    right_ramp_hit{current_player.mutation_jackpot>0}:
+        hit_burst:
+            loops: 0
+            priority: 60
+            show_tokens:
+                crosshair: cross6
+                color: FF6600
+    # (not a crosshair show: the scoop may light for the super right now)
+    mutation_jackpot_collect:
+        hit_slings:
+            loops: 0
+            priority: 50
+            show_tokens:
+                color: FF6600
+        hit_rads:
+            loops: 0
+            priority: 50
+            show_tokens:
+                color: FF6600
     timer_mutation_super_timer_complete:
         mutation_super_flash:
             action: stop
@@ -156,12 +207,21 @@ sound_player:
         voicy_objective_completed:
             action: play
             bus: sfx
+        rad_hit:
+            action: play
+            bus: sfx
+        blaster:
+            action: play
+            bus: sfx
     mode_mutation_jackpot_started:
         quest_start:
             action: play
             bus: sfx
     mutation_jackpot_collect:
         voicy_objective_completed:
+            action: play
+            bus: sfx
+        rad_hit:
             action: play
             bus: sfx
 
