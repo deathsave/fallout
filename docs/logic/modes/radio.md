@@ -19,9 +19,10 @@ time) from `start_at: start`, with `events_when_stopped:
 radio_song_ended`. GMC only posts that when a song plays to its end, not
 when it's cut off, so `radio_song_ended` moves the radio to the next song.
 
-Every time a song starts, `radio_now_playing` (`sound`, `title`, `artist`,
-`resumed`) shows the `radio_now_playing` widget on display 1 for 6
-seconds.
+A second after a song starts (`ANNOUNCE_MS`, so display 1's `base_slide`
+is up at the start of a ball), `radio_now_playing` (`sound`, `title`,
+`artist`, `resumed`) shows the `radio_now_playing` widget on display 1 for
+6 seconds.
 
 Mode music
 ----------

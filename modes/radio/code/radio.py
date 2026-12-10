@@ -43,6 +43,10 @@ MODE_MUSIC = (
 # a song with less than this many seconds left is skipped on resume
 TAIL = 10
 
+# the now-playing note waits this long, so display 1's ball slide (which
+# comes up just after ball_started) is there for it
+ANNOUNCE_MS = 1000
+
 
 class Radio(Mode):
 
@@ -126,9 +130,12 @@ class Radio(Mode):
         self.started = self.machine.clock.get_time()
         self.machine.events.post('radio_play_' + sound,
                                  start=round(self.position, 1))
-        self.machine.events.post('radio_now_playing', sound=sound,
-                                 title=title, artist=artist,
-                                 resumed=self.position > 0)
+        self.delay.reset(ANNOUNCE_MS, self._announce, 'radio_announce',
+                         sound=sound, title=title, artist=artist,
+                         resumed=self.position > 0)
+
+    def _announce(self, **kwargs):
+        self.machine.events.post('radio_now_playing', **kwargs)
 
     def _song_ended(self, **kwargs):
         del kwargs
