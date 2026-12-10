@@ -227,6 +227,14 @@ At the end of every ball the bonus counts up on the main monitor:
 Loops, quests and kills are running totals, so they keep counting in the
 bonus on every ball. A tilted ball gets no bonus.
 
+Match
+-----
+
+When the game ends, every player gets a match number: the hundreds digit
+of their score (a score of 1,234,550 is **50**). A number rolls on the main
+monitor and lands. If it's yours, it's a **MATCH - FREE GAME**. Each
+player has about a 1 in 10 chance.
+
 Scoring
 -------
 

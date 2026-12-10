@@ -806,6 +806,7 @@ modes:
     - tilt
     - great_war
     - radio
+    - match
 #    - stim_pack_save
 
 # The other players' scores, left side of display 1 under PLAYER / BALL,

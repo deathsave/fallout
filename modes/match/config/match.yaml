@@ -1,0 +1,40 @@
+#config_version=6
+##! mode: match
+#
+# End-of-game match. MPF's match mode (mpf/modes/match: starts on
+# game_ending, holds the game end until it's done) with our code in
+# modes/match/code/match.py: each player's number is the hundreds digit of
+# their score (00-90), and each has the operator setting
+# match_percentage (10% to start) of a chance to match.
+#
+# Display 1 (slides/match_slide.tscn): every player's number and a rolling
+# number for 3 seconds, then it lands: MATCH - FREE GAME or NO MATCH, for
+# 3 seconds. The cabinet runs on free play, so a match is for the glory.
+
+mode:
+    code: match.FalloutMatch
+
+slide_player:
+    match_start:
+        match_slide:
+            target: display1
+            priority: 1100
+    match_has_match:
+        match_slide:
+            action: update
+    match_no_match:
+        match_slide:
+            action: update
+
+sound_player:
+    match_start:
+        clicks:
+            action: play
+            bus: sfx
+    match_has_match:
+        objective:
+            action: play
+            bus: sfx
+        voicy_objective_completed:
+            action: play
+            bus: voice
