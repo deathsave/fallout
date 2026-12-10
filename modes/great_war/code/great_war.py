@@ -63,7 +63,9 @@ class GreatWar(CrosshairMode):
 
     def _show_bombs(self):
         self._hud('BOMBS FALL',
-                  '{} CROSSHAIRS LEFT'.format(len(self.remaining)),
+                  '{} CROSSHAIR{} LEFT'.format(
+                      len(self.remaining),
+                      '' if len(self.remaining) == 1 else 'S'),
                   '{:,} EACH'.format(self._value(BOMB_HIT)))
 
     def _vault_doors(self):

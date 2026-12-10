@@ -76,6 +76,7 @@ class TestGreatWar(QuestHelpers):
         self.assertEqual(1, self.war().stage)
         self.hit('cross6')                  # already hit: nothing
         self.assertEqual(1, self.war().stage)
+        self.assertEqual('1 CROSSHAIR LEFT', self.player().war_info)
         self.hit('cross7')
         self.assertEqual(2, self.war().stage)
         self.assertEqual(700000, self.player().war_total)
