@@ -39,7 +39,7 @@
       target: display2
       tokens:
         tip_title: "V.A.T.S."
-        tip_text: "Knock down all four V-A-T-S drop targets, then hit 4 red crosshairs before time runs out for 200,000."
+        tip_text: "Knock down all four V-A-T-S drop targets twice. Hit the hopping amber crosshair 4 times for 200,000."
     attract_tips_title:
       action: remove
       target: display2
@@ -92,6 +92,110 @@
       tokens:
         tip_title: "LOOPS"
         tip_text: "Shoot one side spinner, then the other within 2 seconds. Every loop pays in the end-of-ball bonus."
+    attract_tips_title:
+      action: remove
+      target: display2
+    attract_tip:
+      action: remove
+      target: display2
+- duration: 8
+  slides:
+    attract_tip:
+      target: display2
+      tokens:
+        tip_title: "QUESTS"
+        tip_text: "Hit 3 white crosshairs, then shoot the left ramp to start a quest. 8 quests, always in the same order."
+    attract_tips_title:
+      action: remove
+      target: display2
+    attract_tip_b:
+      action: remove
+      target: display2
+- duration: 8
+  slides:
+    attract_tip_b:
+      target: display2
+      tokens:
+        tip_title: "CREATURE HUNT"
+        tip_text: "Every 30 center spinner spins sends out a creature. Hit its red crosshairs before it gets away."
+    attract_tips_title:
+      action: remove
+      target: display2
+    attract_tip:
+      action: remove
+      target: display2
+- duration: 8
+  slides:
+    attract_tip:
+      target: display2
+      tokens:
+        tip_title: "RADSTORM"
+        tip_text: "Every 5 left ramps brings a radstorm. Shoot any ramp fast to collect up to 500,000 before the rads pile up."
+    attract_tips_title:
+      action: remove
+      target: display2
+    attract_tip_b:
+      action: remove
+      target: display2
+- duration: 8
+  slides:
+    attract_tip_b:
+      target: display2
+      tokens:
+        tip_title: "PERKS"
+        tip_text: "Knock down all three 3-bank drop targets to spin the perk roulette for a random perk."
+    attract_tips_title:
+      action: remove
+      target: display2
+    attract_tip:
+      action: remove
+      target: display2
+- duration: 8
+  slides:
+    attract_tip:
+      target: display2
+      tokens:
+        tip_title: "POWER ARMOR"
+        tip_text: "Shoot the right ramp 3 times for power armor: drains are saved and your next mode scores double."
+    attract_tips_title:
+      action: remove
+      target: display2
+    attract_tip_b:
+      action: remove
+      target: display2
+- duration: 8
+  slides:
+    attract_tip_b:
+      target: display2
+      tokens:
+        tip_title: "SKILL SHOT"
+        tip_text: "Before you plunge, move the purple crosshair with the flippers. Make that shot first for up to 200,000."
+    attract_tips_title:
+      action: remove
+      target: display2
+    attract_tip:
+      action: remove
+      target: display2
+- duration: 8
+  slides:
+    attract_tip:
+      target: display2
+      tokens:
+        tip_title: "DOGMEAT"
+        tip_text: "Hit the left stand-up 3 times to raise Dogmeat's end-of-ball bonus multiplier, up to 5X."
+    attract_tips_title:
+      action: remove
+      target: display2
+    attract_tip_b:
+      action: remove
+      target: display2
+- duration: 8
+  slides:
+    attract_tip_b:
+      target: display2
+      tokens:
+        tip_title: "RAMP STREAK"
+        tip_text: "Shoot the right ramp again within 5 seconds to build a streak, worth up to 100,000 a ramp."
     attract_tips_title:
       action: remove
       target: display2

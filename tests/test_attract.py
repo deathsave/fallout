@@ -109,7 +109,10 @@ class TestAttractTips(FalloutMachineTestCase):
     """
 
     TIPS = ['RADIATION', 'V.A.T.S.', 'THE VAULT', 'STIM PACKS',
-            'BOTTLE CAPS', 'LOOPS']
+            'BOTTLE CAPS', 'LOOPS', 'QUESTS', 'CREATURE HUNT', 'RADSTORM',
+            'PERKS', 'POWER ARMOR', 'SKILL SHOT', 'DOGMEAT', 'RAMP STREAK']
+    # the title card (5s), then 8 seconds a tip
+    LOOP = 5 + 8 * len(TIPS)
 
     def setUp(self):
         super().setUp()
@@ -144,14 +147,14 @@ class TestAttractTips(FalloutMachineTestCase):
         self.advance_time_and_run(.01)
 
     def test_title_then_every_tip(self):
-        self.advance_time_and_run(50)
+        self.advance_time_and_run(self.LOOP - 4)
         self.assertEqual(self.TIPS, self.tips)
-        self.assertEqual(['attract_tips_title', 'attract_tip',
-                          'attract_tip_b', 'attract_tip', 'attract_tip_b',
-                          'attract_tip', 'attract_tip_b'], self.on_screen)
+        self.assertEqual(['attract_tips_title']
+                         + ['attract_tip', 'attract_tip_b'] * (len(self.TIPS) // 2),
+                         self.on_screen)
 
     def test_loop_starts_over_with_the_title(self):
-        self.advance_time_and_run(54)
+        self.advance_time_and_run(self.LOOP + 1)
         self.assertEqual('attract_tips_title', self.on_screen[-1])
         self.assertEqual({'display2_idle', 'attract_tips_title'},
                          set(self.stacks['display2']))
@@ -159,7 +162,7 @@ class TestAttractTips(FalloutMachineTestCase):
         self.assertEqual(self.TIPS + ['RADIATION'], self.tips)
 
     def test_one_tip_at_a_time(self):
-        for _ in range(110):
+        for _ in range(2 * self.LOOP):
             self.advance_time_and_run(1)
             up = [s for s in self.stacks['display2'] if s != 'display2_idle']
             self.assertEqual(1, len(up), up)
@@ -194,7 +197,7 @@ class TestAttractTips(FalloutMachineTestCase):
         self.flip('s_left_flipper')
         self.assertEqual('attract_tips_title', self.showing())
         self.flip('s_left_flipper')             # wraps around to the last tip
-        self.assertEqual('LOOPS', self.showing())
+        self.assertEqual(self.TIPS[-1], self.showing())
         self.flip('s_right_flipper')            # and forward to the title
         self.assertEqual('attract_tips_title', self.showing())
 
