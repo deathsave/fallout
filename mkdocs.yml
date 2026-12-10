@@ -27,6 +27,7 @@ nav:
           - Creature Hunt: logic/modes/creature-hunt.md
           - Quests: logic/modes/quests.md
           - The Great War: logic/modes/great-war.md
+          - Radio: logic/modes/radio.md
           - Mutation Multiball: logic/modes/mutation-multiball.md
           - Vault Multiball: logic/modes/vault-multiball.md
           - Vending Machine: logic/modes/vending.md

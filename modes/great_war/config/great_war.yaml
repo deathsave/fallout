@@ -57,13 +57,8 @@ light_player:
         shoot_again: off
 
 sound_player:
+    # the war's music (crawlout) is played by the radio (modes/radio)
     mode_great_war_started:
-        combat_ready:
-            action: stop
-        crawlout:
-            action: play
-            loops: -1
-            volume: .9
         vault_door:
             action: play
             bus: sfx
@@ -83,10 +78,3 @@ sound_player:
         voicy_objective_completed:
             action: play
             bus: voice
-    mode_great_war_stopped:
-        crawlout:
-            action: stop
-        combat_ready:
-            action: play
-            loops: -1
-            volume: .9

@@ -16,6 +16,15 @@ The Displays
   down. V.A.T.S. and mutation multiball take this screen
   over while they run.
 
+Galaxy News Radio
+-----------------
+
+The radio plays through every ball: 15 songs from the wasteland's
+airwaves, shuffled. Each new song shows its title and artist at the bottom
+left of the main monitor. When V.A.T.S., a Creature Hunt, a quest, a
+Radstorm or a multiball starts, the combat music takes over (the Great War
+has its own), and when it's over the song carries on where it left off.
+
 Starting a Ball
 ---------------
 

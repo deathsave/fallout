@@ -1,0 +1,149 @@
+#config_version=6
+##! mode: radio
+#
+# GALAXY NEWS RADIO - the music through every ball. The station
+# (modes/radio/code/radio.py) plays its 15 songs in a shuffled order on
+# the music bus, and keeps its place: V.A.T.S., Creature Hunt, a quest,
+# Radstorm and the multiballs have their own music (combat_ready; the
+# Great War has crawlout), and when they're over the song carries on
+# where it stopped. The music stops when the ball drains (the bonus has
+# none) and picks up again on the next ball.
+#
+# Each new song shows GALAXY NEWS RADIO with its title and artist at the
+# bottom left of display 1 for 6 seconds.
+
+mode:
+    start_events: ball_started
+    stop_events: ball_will_end
+    priority: 105
+    code: radio.Radio
+
+# radio_play_<sound> plays a song from "start" seconds in; one that plays
+# to its end posts radio_song_ended and the radio moves on. Songs stop
+# with this mode (the ball ending) and when mode music takes over (the
+# music bus is solo: one track at a time).
+sound_player:
+    radio_play_big_iron:
+        big_iron:
+            bus: music
+            start_at: start
+            fade_in: 1
+            volume: .8
+            events_when_stopped: radio_song_ended
+    radio_play_guitar:
+        guitar:
+            bus: music
+            start_at: start
+            fade_in: 1
+            volume: .8
+            events_when_stopped: radio_song_ended
+    radio_play_heartaches:
+        heartaches:
+            bus: music
+            start_at: start
+            fade_in: 1
+            volume: .8
+            events_when_stopped: radio_song_ended
+    radio_play_love_me:
+        love_me:
+            bus: music
+            start_at: start
+            fade_in: 1
+            volume: .8
+            events_when_stopped: radio_song_ended
+    radio_play_sin_lie:
+        sin_lie:
+            bus: music
+            start_at: start
+            fade_in: 1
+            volume: .8
+            events_when_stopped: radio_song_ended
+    radio_play_sin:
+        sin:
+            bus: music
+            start_at: start
+            fade_in: 1
+            volume: .8
+            events_when_stopped: radio_song_ended
+    radio_play_jingle:
+        jingle:
+            bus: music
+            start_at: start
+            fade_in: 1
+            volume: .8
+            events_when_stopped: radio_song_ended
+    radio_play_movin:
+        movin:
+            bus: music
+            start_at: start
+            fade_in: 1
+            volume: .8
+            events_when_stopped: radio_song_ended
+    radio_play_under:
+        under:
+            bus: music
+            start_at: start
+            fade_in: 1
+            volume: .8
+            events_when_stopped: radio_song_ended
+    radio_play_happy:
+        happy:
+            bus: music
+            start_at: start
+            fade_in: 1
+            volume: .8
+            events_when_stopped: radio_song_ended
+    radio_play_maybe:
+        maybe:
+            bus: music
+            start_at: start
+            fade_in: 1
+            volume: .8
+            events_when_stopped: radio_song_ended
+    radio_play_bounce:
+        bounce:
+            bus: music
+            start_at: start
+            fade_in: 1
+            volume: .8
+            events_when_stopped: radio_song_ended
+    radio_play_hallo:
+        hallo:
+            bus: music
+            start_at: start
+            fade_in: 1
+            volume: .8
+            events_when_stopped: radio_song_ended
+    radio_play_manhattan:
+        manhattan:
+            bus: music
+            start_at: start
+            fade_in: 1
+            volume: .8
+            events_when_stopped: radio_song_ended
+    radio_play_swing:
+        swing:
+            bus: music
+            start_at: start
+            fade_in: 1
+            volume: .8
+            events_when_stopped: radio_song_ended
+    radio_mode_music_combat_ready:
+        combat_ready:
+            bus: music
+            loops: -1
+            fade_in: .5
+            volume: .9
+    radio_mode_music_crawlout:
+        crawlout:
+            bus: music
+            loops: -1
+            fade_in: .5
+            volume: .9
+
+widget_player:
+    radio_now_playing:
+        radio_now_playing:
+            slide: base_slide
+            priority: 2
+            expire: 6s

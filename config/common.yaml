@@ -524,14 +524,8 @@ sound_player:
         action: stop
     s_rspinner_active: geiger
 
-    mode_base_started:
-      combat_ready:
-        action: play
-        loops: -1
-        volume: .9
+    # the music through a ball is the radio (modes/radio)
     mode_base_stopped:
-      combat_ready:
-        action: stop
       better_go:
         action: play
         loops: 0
@@ -811,6 +805,7 @@ modes:
     - attract
     - tilt
     - great_war
+    - radio
 #    - stim_pack_save
 
 # The other players' scores, left side of display 1 under PLAYER / BALL,
