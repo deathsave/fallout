@@ -228,3 +228,29 @@
     attract_tip:
       action: remove
       target: display2
+- duration: 8
+  slides:
+    attract_tip:
+      target: display2
+      tokens:
+        tip_title: "S.P.E.C.I.A.L."
+        tip_text: "Kill a creature, finish V.A.T.S., collect a Radstorm, win a quest, get a super jackpot, make the skill shot and earn a perk to spell S.P.E.C.I.A.L."
+    attract_tips_title:
+      action: remove
+      target: display2
+    attract_tip_b:
+      action: remove
+      target: display2
+- duration: 8
+  slides:
+    attract_tip_b:
+      target: display2
+      tokens:
+        tip_title: "HOOVER DAM"
+        tip_text: "Spell S.P.E.C.I.A.L. to light the Battle of Hoover Dam at the scoop: a 3-ball wizard multiball. Shoot the letters in order, then the vault."
+    attract_tips_title:
+      action: remove
+      target: display2
+    attract_tip:
+      action: remove
+      target: display2

@@ -7,7 +7,7 @@ The code is `modes/radio/code/radio.py` (`Radio`).
 Songs
 -----
 
-`SONGS` lists the station's 15 songs from `sounds/music` with their title,
+`SONGS` lists the station's 14 songs from `sounds/music` with their title,
 artist and length. They play in a shuffled order; when every song has
 played the list is shuffled again (never repeating the last song first).
 The station belongs to the machine, not the player or the game, so it
@@ -33,6 +33,7 @@ precedence:
 | Mode | Music |
 | --- | --- |
 | `great_war` | `crawlout` |
+| `hoover_dam` | `big_iron` (so it's not a station song) |
 | `vats`, `mutation_jackpot`, `vault_evacuation`, `creature_hunt`, `radstorm`, every `quest_*` | `combat_ready` |
 
 On each of those modes starting or stopping the radio works out which

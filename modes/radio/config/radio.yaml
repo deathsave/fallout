@@ -2,10 +2,10 @@
 ##! mode: radio
 #
 # GALAXY NEWS RADIO - the music through every ball. The station
-# (modes/radio/code/radio.py) plays its 15 songs in a shuffled order on
+# (modes/radio/code/radio.py) plays its 14 songs in a shuffled order on
 # the music bus, and keeps its place: V.A.T.S., Creature Hunt, a quest,
 # Radstorm and the multiballs have their own music (combat_ready; the
-# Great War has crawlout), and when they're over the song carries on
+# Great War has crawlout and the Battle of Hoover Dam big_iron), and when they're over the song carries on
 # where it stopped. The music stops when the ball drains (the bonus has
 # none) and picks up again on the next ball.
 #
@@ -23,13 +23,6 @@ mode:
 # with this mode (the ball ending) and when mode music takes over (the
 # music bus is solo: one track at a time).
 sound_player:
-    radio_play_big_iron:
-        big_iron:
-            bus: music
-            start_at: start
-            fade_in: 1
-            volume: .8
-            events_when_stopped: radio_song_ended
     radio_play_guitar:
         guitar:
             bus: music
@@ -130,6 +123,12 @@ sound_player:
             events_when_stopped: radio_song_ended
     radio_mode_music_combat_ready:
         combat_ready:
+            bus: music
+            loops: -1
+            fade_in: .5
+            volume: .9
+    radio_mode_music_big_iron:
+        big_iron:
             bus: music
             loops: -1
             fade_in: .5

@@ -771,6 +771,33 @@ player_vars:
     war_msg:
         initial_value: ""
         value_type: str
+    # S.P.E.C.I.A.L. (modes/special): letters lit (a bit each, S first)
+    # and how many; the Battle of Hoover Dam (modes/hoover_dam): lit,
+    # battles fought, and the running battle's HUD and totals
+    special_mask:
+        initial_value: 0
+    special_count:
+        initial_value: 0
+    dam_lit:
+        initial_value: 0
+    dams:
+        initial_value: 0
+    dam_round:
+        initial_value: 1
+    dam_total:
+        initial_value: 0
+    dam_stage:
+        initial_value: ""
+        value_type: str
+    dam_info:
+        initial_value: ""
+        value_type: str
+    dam_detail:
+        initial_value: ""
+        value_type: str
+    dam_msg:
+        initial_value: ""
+        value_type: str
     # Nuka-Cola (modes/vending): seconds of double scoring left
     nuka_time:
         initial_value: 0
@@ -805,6 +832,8 @@ modes:
     - attract
     - tilt
     - great_war
+    - special
+    - hoover_dam
     - radio
     - match
 #    - stim_pack_save

@@ -1,0 +1,65 @@
+#config_version=6
+##! mode: hoover_dam
+#
+# THE BATTLE OF HOOVER DAM - the second wizard mode, lit by spelling
+# S.P.E.C.I.A.L. (modes/special). The scoop holds the ball for a 4 second
+# intro, then it's a 3-ball multiball (balls from the vault first, then
+# the trough). The seven crosshairs, left to right, are S-P-E-C-I-A-L:
+# the next letter flashes gold and the ones spelled stay lit blue. Each
+# letter pays more than the last, then the vault pays the DAM super, and
+# the next round starts worth more (x the round):
+#
+#   S 100,000  P 200,000  E 300,000  C 400,000  I 500,000  A 600,000
+#   L 700,000, then the vault: DAM SUPER 3,000,000
+#
+# It ends with the multiball, shows the total, and the letters start over.
+# The code is modes/hoover_dam/code/hoover_dam.py. Like the Great War,
+# nothing else starts while it runs; the radio plays Big Iron.
+
+mode:
+    start_events: ball_hold_hoover_dam_hold_held_ball
+    stop_events: multiball_hoover_dam_multiball_ended, ball_will_end
+    priority: 400
+    code: hoover_dam.HooverDam
+
+multiballs:
+    hoover_dam_multiball:
+        ball_count: 3
+        ball_count_type: total
+        shoot_again: 20s
+        ball_locks: bd_lock
+        start_events: hoover_dam_go
+
+widget_player:
+    mode_hoover_dam_started:
+        hoover_dam_intro:
+            slide: base_slide
+            priority: 20
+            expire: 4s
+    hoover_dam_go:
+        hoover_dam_hud:
+            slide: base_slide
+            priority: 4
+    hoover_dam_message:
+        hoover_dam_message:
+            slide: base_slide
+            priority: 10
+            expire: 2s
+
+light_player:
+    mode_hoover_dam_started:
+        shoot_again: off
+
+sound_player:
+    mode_hoover_dam_started:
+        vault_door:
+            action: play
+            bus: sfx
+    hoover_dam_jackpot{kind=="letter"}:
+        gat:
+            action: play
+            bus: sfx
+    hoover_dam_jackpot{kind=="super"}:
+        voicy_objective_completed:
+            action: play
+            bus: voice

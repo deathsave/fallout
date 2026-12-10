@@ -95,12 +95,13 @@ ball_holds:
         balls_to_hold: 1
         enable_events:
             - mode_quests_started{current_player.great_war_lit==1}
-            - great_war_lit{not mode.vats.active and current_player.quest_running==0 and game.balls_in_play==1}
+            - great_war_lit{not mode.vats.active and not mode.hoover_dam.active and current_player.quest_running==0 and game.balls_in_play==1}
             - mode_vats_stopped{current_player.great_war_lit==1 and current_player.quest_running==0 and game.balls_in_play==1}
             - quest_ended{current_player.great_war_lit==1 and not mode.vats.active and game.balls_in_play==1}
             - multiball_vault_multiball_ended{current_player.great_war_lit==1 and not mode.vats.active}
             - multiball_mutation_multiball_ended{current_player.great_war_lit==1 and not mode.vats.active}
             - multiball_mutation_vault_multiball_ended{current_player.great_war_lit==1 and not mode.vats.active}
+            - mode_hoover_dam_stopped{current_player.great_war_lit==1 and not mode.vats.active and game.balls_in_play==1}
         disable_events:
             - mode_vats_started
             - quest_intro
@@ -108,6 +109,7 @@ ball_holds:
             - multiball_mutation_multiball_started
             - multiball_mutation_vault_multiball_started
             - mode_great_war_started
+            - mode_hoover_dam_started
             - ball_will_end
         release_all_events: great_war_go, ball_will_end
 

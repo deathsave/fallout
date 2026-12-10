@@ -19,11 +19,11 @@ The Displays
 Galaxy News Radio
 -----------------
 
-The radio plays through every ball: 15 songs from the wasteland's
+The radio plays through every ball: 14 songs from the wasteland's
 airwaves, shuffled. Each new song shows its title and artist at the bottom
 left of the main monitor. When V.A.T.S., a Creature Hunt, a quest, a
 Radstorm or a multiball starts, the combat music takes over (the Great War
-has its own), and when it's over the song carries on where it left off.
+and the Battle of Hoover Dam have their own), and when it's over the song carries on where it left off.
 
 Starting a Ball
 ---------------
@@ -207,6 +207,37 @@ double, round 3 triple. The war lasts until you're down to one ball, and
 the war's total is shown at the end. Nothing else starts during the war.
 Afterwards, the next 8 quests light it again.
 
+S.P.E.C.I.A.L.
+--------------
+
+The letters across the top of the second monitor are your S.P.E.C.I.A.L.
+Each one lights the first time you do its feat, for **50,000**, and they
+stay lit for the whole game:
+
+| Letter | Feat |
+| --- | --- |
+| **S**trength | Kill a creature in Creature Hunt |
+| **P**erception | Complete V.A.T.S. |
+| **E**ndurance | Collect a Radstorm |
+| **C**harisma | Win a quest |
+| **I**ntelligence | Collect a super jackpot in either multiball |
+| **A**gility | Make the skill shot |
+| **L**uck | Earn a perk |
+
+Light all seven and the **Battle of Hoover Dam** is lit: the scoop
+crosshair flashes gold. Shoot the **scoop** to start it. (If the Great War
+is lit too, the war goes first.)
+
+### The Battle of Hoover Dam
+
+The second wizard mode: a **3-ball multiball** with a 20 second ball save.
+The seven crosshairs, left to right, are **S-P-E-C-I-A-L**. The next
+letter flashes gold; shoot them in order, each worth more than the last
+(S 100,000 up to L 700,000). Spell the word and the **vault** flashes for
+the **DAM SUPER**: 3,000,000. Then it starts again, every round worth
+more. The battle lasts until you're down to one ball, then the letters
+start over.
+
 Loops
 -----
 
@@ -254,3 +285,5 @@ Scoring
 | Mutation jackpot | 500 per right spinner spin, collected on the center ramp |
 | Quests | see [Quests](#quests) |
 | The Great War | 100,000 / 500,000 / 2,000,000, times the round |
+| S.P.E.C.I.A.L. letter | 50,000 |
+| Hoover Dam | 100,000-700,000 a letter, 3,000,000 super, times the round |

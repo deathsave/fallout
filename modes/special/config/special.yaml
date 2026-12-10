@@ -1,0 +1,81 @@
+#config_version=6
+##! mode: special
+#
+# S.P.E.C.I.A.L. - a letter for each kind of feat, kept for the whole
+# game (modes/special/code/special.py). Each letter's first feat lights it
+# on display 2 (the row of letters at the top) and scores 50,000:
+#
+#   S  STRENGTH      a creature killed in Creature Hunt
+#   P  PERCEPTION    V.A.T.S. completed
+#   E  ENDURANCE     a Radstorm collected
+#   C  CHARISMA      a quest won
+#   I  INTELLIGENCE  a super jackpot in either multiball
+#   A  AGILITY       the skill shot
+#   L  LUCK          a perk earned
+#
+# All seven light the BATTLE OF HOOVER DAM (modes/hoover_dam): the scoop
+# crosshair flashes gold and the scoop holds the ball to start it. If the
+# Great War is lit too, the war goes first.
+
+mode:
+    start_events: ball_started
+    priority: 108
+    code: special.Special
+
+# The scoop starts the Dam: not while VATS or a quest runs (they use the
+# scoop), nor in a multiball or the Great War, nor while the Great War is
+# lit (its hold, in quests.yaml, gets the ball). The vending machine's hold
+# is off while the Dam is lit.
+ball_holds:
+    hoover_dam_hold:
+        hold_devices: bd_scoop
+        balls_to_hold: 1
+        enable_events:
+            - mode_special_started{current_player.dam_lit==1 and current_player.great_war_lit==0}
+            - hoover_dam_lit{current_player.great_war_lit==0 and not mode.vats.active and not mode.great_war.active and current_player.quest_running==0 and game.balls_in_play==1}
+            - mode_vats_stopped{current_player.dam_lit==1 and current_player.great_war_lit==0 and current_player.quest_running==0 and game.balls_in_play==1}
+            - quest_ended{current_player.dam_lit==1 and current_player.great_war_lit==0 and not mode.vats.active and game.balls_in_play==1}
+            - mode_great_war_stopped{current_player.dam_lit==1 and not mode.vats.active and game.balls_in_play==1}
+            - multiball_vault_multiball_ended{current_player.dam_lit==1 and current_player.great_war_lit==0 and not mode.vats.active}
+            - multiball_mutation_multiball_ended{current_player.dam_lit==1 and current_player.great_war_lit==0 and not mode.vats.active}
+            - multiball_mutation_vault_multiball_ended{current_player.dam_lit==1 and current_player.great_war_lit==0 and not mode.vats.active}
+        disable_events:
+            - mode_vats_started
+            - quest_intro
+            - great_war_lit
+            - mode_great_war_started
+            - multiball_vault_multiball_started
+            - multiball_mutation_multiball_started
+            - multiball_mutation_vault_multiball_started
+            - mode_hoover_dam_started
+            - ball_will_end
+        release_all_events: hoover_dam_go, ball_will_end
+
+# display 1: the letter just earned; THE BATTLE OF HOOVER DAM IS LIT; the
+# battle's total once it's over (posted as hoover_dam stops)
+widget_player:
+    special_letter_earned:
+        special_letter:
+            slide: base_slide
+            priority: 11
+            expire: 2500ms
+    hoover_dam_lit:
+        hoover_dam_lit:
+            slide: base_slide
+            priority: 12
+            expire: 4s
+    hoover_dam_ended:
+        hoover_dam_over:
+            slide: base_slide
+            priority: 12
+            expire: 5s
+
+sound_player:
+    special_letter_earned:
+        objective:
+            action: play
+            bus: sfx
+    hoover_dam_lit:
+        voicy_now_move_it_soldier:
+            action: play
+            bus: voice

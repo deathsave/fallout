@@ -122,7 +122,8 @@ class TestSkillShot(BallHelpers):
         before = self.machine.game.player.score
         self.post_event('skill_shot_made')
         self.advance_time_and_run(.1)
-        self.assertEqual(self.VALUES[target],
+        # plus 50,000 for the A of S.P.E.C.I.A.L. (the first skill shot)
+        self.assertEqual(self.VALUES[target] + 50000,
                          self.machine.game.player.score - before)
 
     def test_plunge_freezes_it(self):

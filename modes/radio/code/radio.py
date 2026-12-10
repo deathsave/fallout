@@ -7,7 +7,6 @@ from mpf.core.mode import Mode
 # The station's songs: (sound, title, artist, length in seconds). The
 # sounds are in sounds/music; radio.yaml plays each on radio_play_<sound>.
 SONGS = (
-    ('big_iron', 'BIG IRON', 'MARTY ROBBINS', 236),
     ('guitar', 'JOHNNY GUITAR', 'PEGGY LEE', 188),
     ('heartaches', 'HEARTACHES BY THE NUMBER', 'GUY MITCHELL', 167),
     ('love_me', 'LOVE ME AS THOUGH THERE WERE NO TOMORROW', 'NAT KING COLE',
@@ -33,6 +32,7 @@ QUEST_MODES = ('quest_hack', 'quest_lockpick', 'quest_sneak', 'quest_fat_man',
                'quest_settlement')
 MODE_MUSIC = (
     ('great_war', 'crawlout'),
+    ('hoover_dam', 'big_iron'),
     ('vats', 'combat_ready'),
     ('mutation_jackpot', 'combat_ready'),
     ('vault_evacuation', 'combat_ready'),

@@ -117,20 +117,23 @@ ball_holds:
         hold_devices: bd_scoop
         balls_to_hold: 1
         enable_events:
-            - mode_vending_started{current_player.caps_collected>=100 and current_player.great_war_lit==0}
-            - player_caps_collected{value>=100 and not mode.vats.active and current_player.quest_running==0 and current_player.great_war_lit==0 and not mode.great_war.active and game.balls_in_play==1}
-            - mode_vats_stopped{current_player.caps_collected>=100 and current_player.quest_running==0 and current_player.great_war_lit==0 and game.balls_in_play==1}
-            - quest_ended{current_player.caps_collected>=100 and not mode.vats.active and current_player.great_war_lit==0 and game.balls_in_play==1}
-            - mode_great_war_stopped{current_player.caps_collected>=100 and not mode.vats.active and game.balls_in_play==1}
-            - multiball_vault_multiball_ended{current_player.caps_collected>=100 and not mode.vats.active and current_player.great_war_lit==0}
-            - multiball_mutation_multiball_ended{current_player.caps_collected>=100 and not mode.vats.active and current_player.great_war_lit==0}
-            - multiball_mutation_vault_multiball_ended{current_player.caps_collected>=100 and not mode.vats.active and current_player.great_war_lit==0}
+            - mode_vending_started{current_player.caps_collected>=100 and current_player.great_war_lit==0 and current_player.dam_lit==0}
+            - player_caps_collected{value>=100 and not mode.vats.active and current_player.quest_running==0 and current_player.great_war_lit==0 and current_player.dam_lit==0 and not mode.great_war.active and not mode.hoover_dam.active and game.balls_in_play==1}
+            - mode_vats_stopped{current_player.caps_collected>=100 and current_player.quest_running==0 and current_player.great_war_lit==0 and current_player.dam_lit==0 and game.balls_in_play==1}
+            - quest_ended{current_player.caps_collected>=100 and not mode.vats.active and current_player.great_war_lit==0 and current_player.dam_lit==0 and game.balls_in_play==1}
+            - mode_great_war_stopped{current_player.caps_collected>=100 and not mode.vats.active and current_player.dam_lit==0 and game.balls_in_play==1}
+            - mode_hoover_dam_stopped{current_player.caps_collected>=100 and not mode.vats.active and current_player.great_war_lit==0 and game.balls_in_play==1}
+            - multiball_vault_multiball_ended{current_player.caps_collected>=100 and not mode.vats.active and current_player.great_war_lit==0 and current_player.dam_lit==0}
+            - multiball_mutation_multiball_ended{current_player.caps_collected>=100 and not mode.vats.active and current_player.great_war_lit==0 and current_player.dam_lit==0}
+            - multiball_mutation_vault_multiball_ended{current_player.caps_collected>=100 and not mode.vats.active and current_player.great_war_lit==0 and current_player.dam_lit==0}
         disable_events:
             - player_caps_collected{value<100}
             - mode_vats_started
             - quest_intro
             - great_war_lit
             - mode_great_war_started
+            - hoover_dam_lit
+            - mode_hoover_dam_started
             - multiball_vault_multiball_started
             - multiball_mutation_multiball_started
             - multiball_mutation_vault_multiball_started

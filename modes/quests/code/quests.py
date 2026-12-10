@@ -27,10 +27,13 @@ QUESTS = (
 # modes that use the crosshairs: while one runs the white crosshairs go
 # dark and don't count, and the left ramp won't start a quest
 BLOCKERS = ('skill_shot', 'vats', 'creature_hunt', 'radstorm',
-            'mutation_jackpot', 'vault_evacuation', 'great_war')
+            'mutation_jackpot', 'vault_evacuation', 'great_war',
+            'hoover_dam')
 
-# the scoop crosshair while the Great War is lit (modes/great_war)
+# the scoop crosshair while the Great War is lit (modes/great_war), or
+# the Battle of Hoover Dam (modes/hoover_dam, the war first if both are)
 WAR_RED = 'FF2000'
+DAM_GOLD = 'FFB000'
 
 # the ball sits on the inlane post this long while the quest is introduced
 INTRO_MS = 3000
@@ -69,6 +72,7 @@ class Quests(CrosshairMode):
             self.add_mode_event_handler('mode_{}_stopped'.format(mode),
                                         self._refresh)
         self.add_mode_event_handler('quest_ended', self._quest_ended)
+        self.add_mode_event_handler('hoover_dam_lit', self._refresh)
         # the vending machine's holotape lights the next quest
         self.add_mode_event_handler('vending_purchased_holotape',
                                     self._light_quest)
@@ -120,8 +124,9 @@ class Quests(CrosshairMode):
         player = self.player
         if player['quest_running']:
             return
-        if player['great_war_lit'] and not self.blocked():
-            self.set_light('cross5', WAR_RED, 'fast', priority=5)
+        scoop = self._wizard_color()
+        if scoop and not self.blocked():
+            self.set_light('cross5', scoop, 'fast', priority=5)
         if player['quest_lit']:
             self.set_light('quest_ready', self._next()[2], 'flash')
             if not self.blocked():
@@ -131,8 +136,15 @@ class Quests(CrosshairMode):
             return
         for i, cross in enumerate(CROSSHAIRS):
             if (not player['quest_hit_mask'] & (1 << i)
-                    and not (cross == 'cross5' and player['great_war_lit'])):
+                    and not (cross == 'cross5' and scoop)):
                 self.set_light(cross, WHITE)
+
+    def _wizard_color(self):
+        if self.player['great_war_lit']:
+            return WAR_RED
+        if self.player['dam_lit']:
+            return DAM_GOLD
+        return None
 
     def _start_quest(self):
         player = self.player

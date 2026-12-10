@@ -256,7 +256,8 @@ class TestVats(BallHelpers):
         self.hit_lit()
         paid += self.machine.game.player.vats_last_chance * 1000
         self.assertEqual(4, self.vats_hits())
-        self.assertEqual(before + paid + 200000, self.score())
+        # plus 50,000 for the P of S.P.E.C.I.A.L. (the first VATS)
+        self.assertEqual(before + paid + 200000 + 50000, self.score())
         self.assertModeNotRunning('vats')
         self.assertEqual([], self.lit())
         # drop targets reset for the next VATS

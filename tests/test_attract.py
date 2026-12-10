@@ -111,7 +111,7 @@ class TestAttractTips(FalloutMachineTestCase):
     TIPS = ['RADIATION', 'V.A.T.S.', 'THE VAULT', 'STIM PACKS',
             'BOTTLE CAPS', 'LOOPS', 'QUESTS', 'CREATURE HUNT', 'RADSTORM',
             'PERKS', 'POWER ARMOR', 'SKILL SHOT', 'DOGMEAT', 'RAMP STREAK',
-            'THE GREAT WAR', 'EXTRA BALL']
+            'THE GREAT WAR', 'EXTRA BALL', 'S.P.E.C.I.A.L.', 'HOOVER DAM']
     # the title card (5s), then 8 seconds a tip
     LOOP = 5 + 8 * len(TIPS)
 
