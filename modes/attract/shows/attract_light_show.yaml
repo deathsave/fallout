@@ -62,6 +62,7 @@
     cross5: off
     cross6: off
     cross7: off
+    quest_ready: off
     r_dial1: off
     r_dial2: off
     r_dial3: off
@@ -466,10 +467,12 @@
     cross5: white
     cross6: white
     cross7: white
+    quest_ready: white
 # V-A-T-S spells out
 - duration: 150ms
   lights:
     v: lime
+    quest_ready: off
 - duration: 150ms
   lights:
     a: lime
@@ -566,6 +569,7 @@
     a: white
     t: white
     s: white
+    quest_ready: white
     r_dial1: white
     r_dial2: white
     r_dial3: white
@@ -637,6 +641,7 @@
     cross5: off
     cross6: off
     cross7: off
+    quest_ready: off
     r_dial1: off
     r_dial2: off
     r_dial3: off
@@ -703,6 +708,7 @@
     cross5: white
     cross6: white
     cross7: white
+    quest_ready: white
     r_dial1: white
     r_dial2: white
     r_dial3: white
@@ -769,6 +775,7 @@
     cross5: off
     cross6: off
     cross7: off
+    quest_ready: off
     r_dial1: off
     r_dial2: off
     r_dial3: off
@@ -835,6 +842,7 @@
     cross5: white
     cross6: white
     cross7: white
+    quest_ready: white
     r_dial1: white
     r_dial2: white
     r_dial3: white
@@ -901,6 +909,7 @@
     cross5: off
     cross6: off
     cross7: off
+    quest_ready: off
     r_dial1: off
     r_dial2: off
     r_dial3: off
@@ -967,6 +976,7 @@
     cross5: white
     cross6: white
     cross7: white
+    quest_ready: white
     r_dial1: white
     r_dial2: white
     r_dial3: white
@@ -1033,6 +1043,7 @@
     cross5: off
     cross6: off
     cross7: off
+    quest_ready: off
     r_dial1: off
     r_dial2: off
     r_dial3: off
@@ -1100,6 +1111,7 @@
     cross5: red
     cross6: red
     cross7: red
+    quest_ready: red
     r_dial1: red
     r_dial2: red
     r_dial3: red
@@ -1166,6 +1178,7 @@
     cross5: orange
     cross6: orange
     cross7: orange
+    quest_ready: orange
     r_dial1: orange
     r_dial2: orange
     r_dial3: orange
@@ -1232,6 +1245,7 @@
     cross5: yellow
     cross6: yellow
     cross7: yellow
+    quest_ready: yellow
     r_dial1: yellow
     r_dial2: yellow
     r_dial3: yellow
@@ -1298,6 +1312,7 @@
     cross5: lime
     cross6: lime
     cross7: lime
+    quest_ready: lime
     r_dial1: lime
     r_dial2: lime
     r_dial3: lime
@@ -1363,6 +1378,7 @@
     cross5: white
     cross6: white
     cross7: white
+    quest_ready: white
     r_dial1: red
     r_dial2: red
     r_dial3: red

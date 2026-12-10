@@ -2,6 +2,7 @@
 
 config:
     - common.yaml
+    - inlane_post.yaml
 
 hardware:
     platform: smart_virtual

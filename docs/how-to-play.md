@@ -119,6 +119,42 @@ Every kill sends a tougher creature next time:
 After that it's Deathclaws all the way down. Your kills and the spins to the
 next hunt are on the second monitor.
 
+Quests
+------
+
+Every game starts with all seven **crosshairs lit white**. Hit a white
+crosshair and it goes out. Put out **3** of them and the next **quest** is
+lit: the quest insert flashes and the **left ramp** crosshair flashes in that
+quest's colour. Shoot the **left ramp** to start it. A post holds the ball in
+the inlane while the main monitor shows the quest's name and rule, then
+lets it go and the quest begins.
+
+Win or lose, the crosshairs all go white again afterwards and the next quest
+comes round. The quests always come in this order:
+
+| Quest | What to do | Pays |
+| --- | --- | --- |
+| Terminal Hack | 5 crosshairs light green; one is the password. A wrong one costs an attempt (4 in all) and shows **LIKENESS n/7**: the higher it is, the closer the password. 40 seconds. | 100,000 + 50,000 per attempt left |
+| Lockpick | One yellow crosshair sweeps back and forth. Hit it to turn the tumbler (3 turns open the lock); any other crosshair breaks a bobby pin (3 pins). 45 seconds. | 50,000 x turn, then 200,000 + 50,000 per pin left |
+| Sneak Attack | Every crosshair lights. The value grows while you're quiet; slings, stand-ups and drop targets make noise: **[CAUTION]**, then **[DANGER]**. Hit any crosshair to collect it. 30 seconds. | the value x3 hidden, x2 caution, x1 danger |
+| Fat Man | 15 seconds of spinning charges the yield (2,500 a spin), then one crosshair flashes as the target for 15 seconds. Any other crosshair misfires. | the yield (from 100,000); 25% on a misfire |
+| Caravan Run | 5 crosshairs side by side are the route; hit the flashing leg, in order. 45 seconds. | 20,000 x leg, then 100,000 + 25 caps |
+| Water Chip | Hit the flashing pickup, then deliver to the **vault**. 3 deliveries; each adds 15 seconds. | 75,000 x delivery, then 150,000 |
+| Feral Ghoul Horde | All seven crosshairs light. Each hit puts a ghoul down, but every 8 seconds one gets back up. Clear them all in 45 seconds. | 30,000 a ghoul, then 250,000 |
+| Settlement Defense | 6 attacks, up to two at a time, each with a 10 second fuse. Stop 4 or more to save the settlement. | 40,000 an attack, then 150,000 |
+
+Good to know:
+
+- Your crosshair progress, a lit quest and your place in the rotation carry
+  over from ball to ball. A quest your ball ends on counts as played.
+- While V.A.T.S., Creature Hunt, Radstorm, the skill shot or a multiball is
+  using the crosshairs, the white ones go dark and don't count, and the left
+  ramp won't start a lit quest.
+- A multiball starting ends the quest.
+- The left ramp that starts a quest, and left ramps while one is lit or
+  running, don't count toward Radstorm. Center spins don't count toward
+  Creature Hunt during a quest.
+
 Loops
 -----
 
@@ -157,3 +193,4 @@ Scoring
 | Creature Hunt hit | 20,000-120,000, by creature |
 | Creature Hunt kill | 50,000-300,000 bounty, by creature |
 | Mutation jackpot | 500 per right spinner spin, collected on the center ramp |
+| Quests | see [Quests](#quests) |

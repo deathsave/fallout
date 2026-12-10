@@ -1,0 +1,22 @@
+#config_version=6
+
+# The inlane post that holds the ball while a quest is introduced
+# (modes/quests): up on quest_post_up as the left ramp starts the quest,
+# down on quest_post_down as the quest starts.
+#
+# PLACEHOLDER driver number: set it to the post's real driver once it's
+# wired, then add this file to production_linux.yaml's config list. Until
+# then the cabinet runs without it (the ball just isn't held).
+
+coils:
+    c_inlane_post:
+        number: 0804-7
+        allow_enable: true
+        default_pulse_ms: 30
+        default_hold_power: .25
+
+coil_player:
+    quest_post_up:
+        c_inlane_post: enable
+    quest_post_down:
+        c_inlane_post: disable

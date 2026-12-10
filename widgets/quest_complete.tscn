@@ -1,0 +1,82 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_widget.gd" id="1"]
+[ext_resource type="FontFile" path="res://fonts/Wideg.ttf" id="2"]
+[ext_resource type="Script" path="res://scripts/jackpot_burst.gd" id="4"]
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_variable.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/hit_fx.gd" id="5"]
+
+[node name="quest_complete" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+script = ExtResource("1")
+
+[node name="Burst" type="Control" parent="."]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+script = ExtResource("4")
+
+[node name="Dim" type="ColorRect" parent="Burst"]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.7)
+
+[node name="Flash" type="ColorRect" parent="Burst"]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+color = Color(0.6, 1, 0.7, 1)
+
+[node name="Fx" type="Control" parent="Burst"]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+script = ExtResource("5")
+style = 2
+color = Color(0.2, 1, 0.35, 1)
+big = true
+
+[node name="Title" type="Label" parent="Burst"]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 290.0
+offset_right = 1860.0
+offset_bottom = 590.0
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 30
+theme_override_fonts/font = ExtResource("2")
+theme_override_font_sizes/font_size = 76
+text = "QUEST COMPLETE"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("3")
+variable_name = "quest_result"
+initialize_empty = false
+
+[node name="Amount" type="Label" parent="Burst"]
+layout_mode = 0
+offset_left = 160.0
+offset_top = 620.0
+offset_right = 1760.0
+offset_bottom = 760.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 18
+theme_override_fonts/font = ExtResource("2")
+theme_override_font_sizes/font_size = 100
+text = "200,000"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("3")
+variable_name = "quest_last_award"
+comma_separate = true
+initialize_empty = false

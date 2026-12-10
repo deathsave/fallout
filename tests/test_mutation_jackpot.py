@@ -29,8 +29,9 @@ class TestMutationJackpot(test_mutation_multiball.TestMutationMultiball):
     def test_not_running_outside_multiball(self):
         self.start_game_and_plunge()
         self.assertModeNotRunning('mutation_jackpot')
+        # just the quests' white crosshairs (modes/quests)
         for light in ('cross2', 'cross4', 'cross6', 'cross7'):
-            self.assertLightColor(light, 'off')
+            self.assertLightColor(light, 'white')
 
     def colors(self, light):
         seen = set()
@@ -117,8 +118,9 @@ class TestMutationJackpot(test_mutation_multiball.TestMutationMultiball):
         self.drain_ball()
         self.assertEqual(1, self.machine.game.balls_in_play)
         self.assertModeNotRunning('mutation_jackpot')
+        # back to the quests' white crosshairs (modes/quests)
         for light in ('cross2', 'cross4', 'cross6', 'cross7'):
-            self.assertLightColor(light, 'off')
+            self.assertLightColor(light, 'white')
 
     # --- mutation levels -----------------------------------------------------
 

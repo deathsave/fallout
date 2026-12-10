@@ -1,0 +1,28 @@
+#config_version=6
+##! mode: quest_caravan
+#
+# Caravan Run - a quest (see modes/quests), started by the left ramp
+# once it's lit and this one is next in the rotation.
+#
+# A route of 5 crosshairs side by side, from the left end one time and
+# the right end the next. The next leg flashes; only it counts, paying
+# 20,000 x the leg. Finish the route in 45 seconds for 100,000 + 25 caps.
+#
+# The rules are in code/quest_caravan.py. A multiball starting ends it, and
+# so does the ball ending (before the bonus).
+
+mode:
+    start_events: quest_start_caravan
+    stop_events: ball_will_end, multiball_mutation_multiball_started,
+        multiball_mutation_vault_multiball_started,
+        multiball_vault_multiball_started
+    priority: 170
+    code: quest_caravan.CaravanRun
+
+# display 1: the quest HUD for as long as it runs (this mode's widget, so
+# it goes with it)
+widget_player:
+    mode_quest_caravan_started:
+        quest_hud:
+            slide: base_slide
+            priority: 5

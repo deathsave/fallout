@@ -1,0 +1,29 @@
+#config_version=6
+##! mode: quest_settlement
+#
+# Settlement Defense - a quest (see modes/quests), started by the left ramp
+# once it's lit and this one is next in the rotation.
+#
+# 6 attacks come in on single crosshairs, a new one every 5 seconds, up
+# to two at a time. Each has a 10 second fuse (flashing faster for the
+# last 4). Hit it to stop it (40,000); stop 4 or more of the 6 and the
+# settlement is saved for 150,000. No overall clock.
+#
+# The rules are in code/quest_settlement.py. A multiball starting ends it, and
+# so does the ball ending (before the bonus).
+
+mode:
+    start_events: quest_start_settlement
+    stop_events: ball_will_end, multiball_mutation_multiball_started,
+        multiball_mutation_vault_multiball_started,
+        multiball_vault_multiball_started
+    priority: 170
+    code: quest_settlement.SettlementDefense
+
+# display 1: the quest HUD for as long as it runs (this mode's widget, so
+# it goes with it)
+widget_player:
+    mode_quest_settlement_started:
+        quest_hud:
+            slide: base_slide
+            priority: 5

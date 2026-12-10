@@ -1,0 +1,28 @@
+#config_version=6
+##! mode: quest_water_chip
+#
+# Water Chip - a quest (see modes/quests), started by the left ramp
+# once it's lit and this one is next in the rotation.
+#
+# A pickup crosshair flashes; hit it and the vault lock flashes. Deliver
+# for 75,000 x the delivery and 15 more seconds, then a new pickup
+# lights. 3 deliveries (40 seconds to start) pay 150,000 more.
+#
+# The rules are in code/quest_water_chip.py. A multiball starting ends it, and
+# so does the ball ending (before the bonus).
+
+mode:
+    start_events: quest_start_water_chip
+    stop_events: ball_will_end, multiball_mutation_multiball_started,
+        multiball_mutation_vault_multiball_started,
+        multiball_vault_multiball_started
+    priority: 170
+    code: quest_water_chip.WaterChip
+
+# display 1: the quest HUD for as long as it runs (this mode's widget, so
+# it goes with it)
+widget_player:
+    mode_quest_water_chip_started:
+        quest_hud:
+            slide: base_slide
+            priority: 5

@@ -30,7 +30,7 @@ R_DIAL = [f"r_dial{i}" for i in range(1, 12)]
 # every light the show drives, used to blank the playfield between segments
 ALL = (RADS + ["big_rad"] + CAPS + MEDS + VLOCK + ["vend1", "vedn2", "vault_boy",
        "shoot_again", "stim_left", "stim_right"] + HELMET + LEFT_SLINGS + RIGHT_SLINGS
-       + VATS + CROSS + R_DIAL)
+       + VATS + CROSS + ["quest_ready"] + R_DIAL)
 
 steps = []  # (comment, duration_ms, {light: color}, {coil: on/off})
 
@@ -92,7 +92,7 @@ lit = blank()
 for i, name in enumerate(CROSS):
     step(60, {**lit, **{c: (RED if c == name else OFF) for c in CROSS}},
          "V.A.T.S.: crosshairs lock on" if i == 0 else None)
-step(120, {c: WHITE for c in CROSS})
+step(120, {**{c: WHITE for c in CROSS}, "quest_ready": WHITE})
 for i, name in enumerate(VATS):
     lit[name] = GREEN
     step(150, {**lit, **{c: WHITE for c in CROSS}}, "V-A-T-S spells out" if i == 0 else None)
@@ -116,7 +116,8 @@ step(3000, {**{r: RAD_RED for r in RADS}, **{c: WHITE for c in CAPS},
             "vlock1": RED, "vlock2": YELLOW, "vlock3": GREEN,
             **{h: YELLOW for h in HELMET}, "vault_boy": BLUE,
             **{s: YELLOW for s in LEFT_SLINGS + RIGHT_SLINGS},
-            **{v: WHITE for v in VATS}, **{c: WHITE for c in CROSS}, **{r: RED for r in R_DIAL}},
+            **{v: WHITE for v in VATS}, **{c: WHITE for c in CROSS}, "quest_ready": WHITE,
+            **{r: RED for r in R_DIAL}},
      "Rest: steady attract colours", coils={"c_uv": "on", "c_rdial": "on"})
 
 total = sum(ms for _, ms, _, _ in steps)

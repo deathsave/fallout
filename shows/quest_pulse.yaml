@@ -1,0 +1,14 @@
+#show_version=6
+##! show: quest_pulse
+# A quest crosshair fading up and down.
+
+- duration: 500ms
+  lights:
+    (crosshair):
+      color: (color)
+      fade: 500ms
+- duration: 500ms
+  lights:
+    (crosshair):
+      color: off
+      fade: 500ms

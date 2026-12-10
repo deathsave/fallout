@@ -9,8 +9,8 @@
 #
 # The third core engages POWER ARMOR with a full core, 30 seconds:
 #   - every drain is saved
-#   - the next mode you start (VATS, Radstorm, Creature Hunt, mutation
-#     multiball or vault multiball) while the armor is on scores double; the 2X ends
+#   - the next mode you start (VATS, Radstorm, Creature Hunt, a quest,
+#     mutation multiball or vault multiball) while the armor is on scores double; the 2X ends
 #     when the core runs out (or the armor comes off with the ball),
 #     whether it's still waiting for a mode or doubling one
 # The armor runs on the core: the helmet lights show its time left (all 9
@@ -373,6 +373,17 @@ variable_player:
             action: set
             int: 0
     mode_vault_evacuation_stopped{current_player.armor_boost=="VAULT"}:
+        armor_boost:
+            action: set
+            string: ""
+    quest_started{current_player.armor_boost_ready==1}:
+        armor_boost:
+            action: set
+            string: QUEST
+        armor_boost_ready:
+            action: set
+            int: 0
+    quest_ended{current_player.armor_boost=="QUEST"}:
         armor_boost:
             action: set
             string: ""

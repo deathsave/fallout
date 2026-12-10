@@ -1,0 +1,29 @@
+#config_version=6
+##! mode: quest_fat_man
+#
+# Fat Man - a quest (see modes/quests), started by the left ramp
+# once it's lit and this one is next in the rotation.
+#
+# 15 seconds of charging: every spinner spin adds 2,500 to the yield
+# (from 100,000). Then one crosshair flashes as the target for 15
+# seconds: hit it for the whole yield. Any other crosshair misfires for
+# 25% of it; missing the window, the nuke fizzles.
+#
+# The rules are in code/quest_fat_man.py. A multiball starting ends it, and
+# so does the ball ending (before the bonus).
+
+mode:
+    start_events: quest_start_fat_man
+    stop_events: ball_will_end, multiball_mutation_multiball_started,
+        multiball_mutation_vault_multiball_started,
+        multiball_vault_multiball_started
+    priority: 170
+    code: quest_fat_man.FatMan
+
+# display 1: the quest HUD for as long as it runs (this mode's widget, so
+# it goes with it)
+widget_player:
+    mode_quest_fat_man_started:
+        quest_hud:
+            slide: base_slide
+            priority: 5

@@ -1,0 +1,30 @@
+#config_version=6
+##! mode: quest_lockpick
+#
+# Lockpick - a quest (see modes/quests), started by the left ramp
+# once it's lit and this one is next in the rotation.
+#
+# The pin, one yellow crosshair, sweeps along the seven and bounces at
+# the ends. Hit it to turn the tumbler (50,000 x the turn) and the sweep
+# speeds up; 3 turns open the lock for 200,000 + 50,000 per pin left. Any
+# other crosshair breaks one of 3 bobby pins. Last pin or the 45 seconds:
+# jammed.
+#
+# The rules are in code/quest_lockpick.py. A multiball starting ends it, and
+# so does the ball ending (before the bonus).
+
+mode:
+    start_events: quest_start_lockpick
+    stop_events: ball_will_end, multiball_mutation_multiball_started,
+        multiball_mutation_vault_multiball_started,
+        multiball_vault_multiball_started
+    priority: 170
+    code: quest_lockpick.Lockpick
+
+# display 1: the quest HUD for as long as it runs (this mode's widget, so
+# it goes with it)
+widget_player:
+    mode_quest_lockpick_started:
+        quest_hud:
+            slide: base_slide
+            priority: 5

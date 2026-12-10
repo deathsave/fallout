@@ -226,6 +226,11 @@ lights:
     r_dial11:
         number: playfield-4-11
         tags: inserts, r_dial11, r_dial
+    # QUEST: flashes at the left ramp when a quest is lit (modes/quests).
+    # PLACEHOLDER number until the insert is wired.
+    quest_ready:
+        number: playfield-3-8
+        tags: inserts, quest_ready
 # --8<-- [end:lights]
 
 
@@ -247,6 +252,7 @@ light_player:
         vats: white
         crosshairs: white
         r_dial: red
+        quest_ready: white
 
 # --8<-- [start:switches]
 switches:
@@ -693,6 +699,56 @@ player_vars:
         value_type: str
     skill_shots_made:
         initial_value: 0
+    # quests (modes/quests, modes/quest_*): white crosshairs put out
+    # (a bit per crosshair, cross1 = 1) and how many, how many it takes
+    # (3, or 2 with Percepti-Bobble), a quest lit at the left ramp or
+    # running, and the rotation's next quest (0-7)
+    quest_hit_mask:
+        initial_value: 0
+    quest_hits:
+        initial_value: 0
+    quest_crosshairs_needed:
+        initial_value: 3
+    quest_lit:
+        initial_value: 0
+    quest_running:
+        initial_value: 0
+    quest_next:
+        initial_value: 0
+    # the next quest's name and rule (status monitor, the intro)
+    quest_next_name:
+        initial_value: "TERMINAL HACK"
+        value_type: str
+    quest_rules:
+        initial_value: ""
+        value_type: str
+    # the running quest's HUD (widgets/quest_hud.tscn): name, two lines of
+    # progress, seconds left; a popup note; how the last one ended and
+    # what it paid; quests completed this game
+    quest_name:
+        initial_value: ""
+        value_type: str
+    quest_info:
+        initial_value: ""
+        value_type: str
+    quest_detail:
+        initial_value: ""
+        value_type: str
+    quest_time:
+        initial_value: 0
+    quest_msg:
+        initial_value: ""
+        value_type: str
+    quest_result:
+        initial_value: ""
+        value_type: str
+    quest_last_award:
+        initial_value: 0
+    quests_completed:
+        initial_value: 0
+    # Caravan Run's route starts at the left end (0) or the right (1)
+    quest_caravan_dir:
+        initial_value: 0
 
 modes:
     - base
@@ -702,6 +758,15 @@ modes:
     - skill_shot
     - radstorm
     - creature_hunt
+    - quests
+    - quest_hack
+    - quest_lockpick
+    - quest_sneak
+    - quest_fat_man
+    - quest_caravan
+    - quest_water_chip
+    - quest_ghouls
+    - quest_settlement
     - perks
     - power_armor
     - vending

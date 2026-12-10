@@ -1,0 +1,7 @@
+#show_version=6
+##! show: quest_solid
+# A quest crosshair, steady (modes/quests/code/crosshairs.py plays the
+# quest_* shows with show_tokens crosshair and color).
+
+- lights:
+    (crosshair): (color)

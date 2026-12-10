@@ -1,0 +1,153 @@
+#config_version=6
+##! mode: quests
+#
+# Quests - small single-ball modes started by the crosshairs.
+#
+# Every game starts with all seven crosshairs lit white. A white
+# crosshair hit goes out. Put out 3 (2 with Percepti-Bobble) and the next
+# quest is lit: the quest_ready insert flashes and the left ramp
+# crosshair flashes in that quest's colour. The left ramp starts it: the
+# inlane post comes up and holds the ball while display 1 shows the
+# quest's name and rule (3 seconds), then the post drops and the quest
+# starts. When it ends, win or lose, the crosshairs all go white again
+# and the next quest in the rotation is up:
+#
+#   TERMINAL HACK       find the password crosshair from its likeness
+#   LOCKPICK            hit the crosshair the pin sweeps across
+#   SNEAK ATTACK        stay quiet while the value grows, then collect
+#   FAT MAN             charge on the spinners, then hit the target
+#   CARAVAN RUN         shoot the route's legs in order
+#   WATER CHIP          pick the chip up, deliver it to the vault
+#   FERAL GHOUL HORDE   put all seven down before they get back up
+#   SETTLEMENT DEFENSE  stop each attack before its fuse runs out
+#
+# (one mode each: modes/quest_<name>; the order and the intro text are in
+# code/quests.py, the shared quest engine in code/quest_base.py.)
+#
+# While VATS, Creature Hunt, Radstorm, the skill shot or a multiball has
+# the crosshairs, the white ones go dark and don't count, and the left
+# ramp won't start a lit quest (the insert keeps flashing). Crosshair
+# progress, the lit quest and the rotation carry over from ball to ball;
+# a quest the ball ends counts as played. A multiball starting ends a
+# running quest. The left ramp that starts a quest, and left ramps while
+# one is lit or running, don't count toward Radstorm; center spins don't
+# count toward Creature Hunt while a quest runs.
+
+mode:
+    start_events: ball_started
+    priority: 110
+    code: quests.Quests
+
+# The inlane post: quest_post_up / quest_post_down drive c_inlane_post
+# (config/inlane_post.yaml, so a cabinet without the post wired can leave
+# it out).
+
+widget_player:
+    # QUEST READY: once, as it lights
+    quest_lit:
+        quest_lit:
+            slide: base_slide
+            priority: 11
+            expire: 2500ms
+    # the quest's name and rule while the post holds the ball
+    quest_intro:
+        quest_intro:
+            slide: base_slide
+            priority: 12
+            expire: 3s
+    # how it ended: here, since the quest's own mode stops on these
+    quest_completed:
+        quest_complete:
+            slide: base_slide
+            priority: 10
+            expire: 3s
+    quest_failed:
+        quest_failed:
+            slide: base_slide
+            priority: 10
+            expire: 2500ms
+    # a short note from the running quest (LIKENESS 5/7, PIN BROKE, ...)
+    quest_message:
+        quest_message:
+            slide: base_slide
+            priority: 9
+            expire: 1500ms
+
+sound_player:
+    quest_crosshair_hit:
+        clicks:
+            action: play
+            bus: sfx
+    quest_lit:
+        objective:
+            action: play
+            bus: sfx
+    quest_intro:
+        voicy_quest_start:
+            action: play
+            bus: voice
+    quest_started:
+        quest_start:
+            action: play
+            bus: sfx
+    quest_completed:
+        voicy_objective_completed:
+            action: play
+            bus: voice
+    quest_failed{award==0}:
+        voicy_somehow_i_expected_more:
+            action: play
+            bus: voice
+    # the quests' own moments
+    quest_hack_wrong:
+        clicks:
+            action: play
+            bus: sfx
+    quest_lockpick_turn:
+        clicks:
+            action: play
+            bus: sfx
+    quest_lockpick_broke:
+        blaster:
+            action: play
+            bus: sfx
+    quest_sneak_noise:
+        geiger:
+            action: play
+            bus: sfx
+    quest_fat_man_armed:
+        rush_mode:
+            action: play
+            bus: sfx
+    quest_caravan_leg:
+        caps:
+            action: play
+            bus: sfx
+    quest_water_chip_found:
+        water:
+            action: play
+            bus: sfx
+    quest_water_chip_delivered:
+        vault_door:
+            action: play
+            bus: sfx
+    quest_ghoul_down:
+        hunt_hit:
+            action: play
+            bus: sfx
+    quest_ghoul_rises:
+        bark:
+            action: play
+            bus: sfx
+    quest_settlement_attack:
+        gat:
+            action: play
+            bus: sfx
+    quest_settlement_defended:
+        hunt_hit:
+            action: play
+            bus: sfx
+    quest_settlement_hit:
+        blaster:
+            action: play
+            bus: sfx

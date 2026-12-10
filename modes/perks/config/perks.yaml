@@ -18,7 +18,8 @@
 # running (a new timed perk doesn't replace it) and lasts until the ball
 # ends. It cuts the shots to start VATS (1 bank drop instead of 2),
 # Radstorm (3 ramps instead of 5), Creature Hunt (15 center spins instead
-# of 30) and the rad meter (5 spins a level instead of 10), by lowering the *_needed player variables the counters
+# of 30), quests (2 white crosshairs instead of 3) and the rad meter (5
+# spins a level instead of 10), by lowering the *_needed player variables the counters
 # in base.yaml read. Vault multiball is left alone. It doesn't come up
 # again on the roulette while it runs.
 #
@@ -136,6 +137,9 @@ variable_player:
         hunt_spins_needed:
             action: set
             int: 30
+        quest_crosshairs_needed:
+            action: set
+            int: 3
     perk_over:
         perk_name:
             action: set
@@ -246,6 +250,9 @@ variable_player:
         hunt_spins_needed:
             action: set
             int: 15
+        quest_crosshairs_needed:
+            action: set
+            int: 2
     # Bloody Mess / Fortune Finder: whatever else scores, score it again.
     # (This mode's own scoring and power armor's doubling are left out, so
     # they don't feed each other.)

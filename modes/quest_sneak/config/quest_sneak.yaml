@@ -1,0 +1,31 @@
+#config_version=6
+##! mode: quest_sneak
+#
+# Sneak Attack - a quest (see modes/quests), started by the left ramp
+# once it's lit and this one is next in the rotation.
+#
+# Every crosshair lights, blue while [HIDDEN], yellow at [CAUTION], red
+# at [DANGER]. The value (from 25,000) grows 3,000 a second hidden, 1,000
+# at caution, none at danger. Slings, stand-ups and drop targets are
+# noise: up a level and 10% off the value; 5 quiet seconds drop a level.
+# Any crosshair collects it x3 / x2 / x1. The 30 seconds running out:
+# detected, nothing.
+#
+# The rules are in code/quest_sneak.py. A multiball starting ends it, and
+# so does the ball ending (before the bonus).
+
+mode:
+    start_events: quest_start_sneak
+    stop_events: ball_will_end, multiball_mutation_multiball_started,
+        multiball_mutation_vault_multiball_started,
+        multiball_vault_multiball_started
+    priority: 170
+    code: quest_sneak.SneakAttack
+
+# display 1: the quest HUD for as long as it runs (this mode's widget, so
+# it goes with it)
+widget_player:
+    mode_quest_sneak_started:
+        quest_hud:
+            slide: base_slide
+            priority: 5

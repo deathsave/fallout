@@ -123,6 +123,40 @@ goal_var = "radstorm_ramps_needed"
 default_goal = 5
 template = "%s/%s"
 
+[node name="QuestNext" type="Label" parent="."]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 620.0
+offset_right = 1380.0
+offset_bottom = 700.0
+theme_override_colors/font_color = Color(0, 0.6, 0, 1)
+theme_override_fonts/font = ExtResource("2")
+theme_override_font_sizes/font_size = 54
+text = "QUEST  TERMINAL HACK"
+horizontal_alignment = 2
+vertical_alignment = 1
+script = ExtResource("3")
+variable_name = "quest_next_name"
+template_string = "QUEST  %s"
+initialize_empty = false
+
+[node name="QuestHits" type="Label" parent="."]
+layout_mode = 0
+offset_left = 1420.0
+offset_top = 620.0
+offset_right = 1860.0
+offset_bottom = 700.0
+theme_override_colors/font_color = Color(0.2, 1, 0.2, 1)
+theme_override_fonts/font = ExtResource("2")
+theme_override_font_sizes/font_size = 54
+text = "0/3"
+vertical_alignment = 1
+script = ExtResource("4")
+count_var = "quest_hits"
+goal_var = "quest_crosshairs_needed"
+default_goal = 3
+template = "%s/%s"
+
 [node name="VatsDrops" type="Label" parent="."]
 layout_mode = 0
 offset_left = 420.0

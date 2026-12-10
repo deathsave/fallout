@@ -109,6 +109,8 @@ class TestCreatureHunt(BallHelpers):
     def test_lit_crosshairs_pulse_red(self):
         self.start_hunt()
         light = self.machine.lights[self.LAIR_CROSSHAIRS[self.lit_lairs()[0]]]
+        # the first pulse fades in from the quests' white crosshair below
+        self.advance_time_and_run(.5)
         reds = []
         for _ in range(20):
             self.advance_time_and_run(.05)
