@@ -390,7 +390,7 @@ variable_player:
     # the boosted mode scores double: whatever else scores, score it again
     # (perks' and this mode's own doubling are left out, so they don't feed
     # each other; with Bloody Mess too, that's triple)
-    player_score{current_player.armor_boost!="" and change>0 and source!="power_armor" and source!="perks"}:
+    player_score{current_player.armor_boost!="" and change>0 and source!="power_armor" and source!="perks" and source!="vending"}:
         score:
             int: change
 

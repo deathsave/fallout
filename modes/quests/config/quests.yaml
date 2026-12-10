@@ -4,9 +4,10 @@
 # Quests - small single-ball modes started by the crosshairs.
 #
 # Every game starts with all seven crosshairs lit white. A white
-# crosshair hit goes out. Put out 3 (2 with Percepti-Bobble) and the next
-# quest is lit: the quest_ready insert flashes and the left ramp
-# crosshair flashes in that quest's colour. The left ramp starts it: the
+# crosshair hit goes out. Put out 3 (2 with Percepti-Bobble), or buy a
+# holotape at the vending machine, and the next quest is lit: the
+# quest_ready insert flashes and the left ramp crosshair flashes in that
+# quest's colour. The left ramp starts it: the
 # inlane post comes up and holds the ball while display 1 shows the
 # quest's name and rule (3 seconds), then the post drops and the quest
 # starts. When it ends, win or lose, the crosshairs all go white again
@@ -72,8 +73,49 @@ widget_player:
             slide: base_slide
             priority: 9
             expire: 1500ms
+    # THE GREAT WAR IS LIT, and its total once it's over
+    great_war_lit:
+        great_war_lit:
+            slide: base_slide
+            priority: 12
+            expire: 4s
+    great_war_ended:
+        great_war_over:
+            slide: base_slide
+            priority: 12
+            expire: 5s
+
+# THE GREAT WAR (modes/great_war): once all 8 quests have been played,
+# the scoop holds the ball to start it. Not while VATS or a quest runs
+# (they use the scoop), nor in a multiball. The vending machine's hold is
+# off while the war is lit (vending.yaml), so this one gets the ball.
+ball_holds:
+    great_war_hold:
+        hold_devices: bd_scoop
+        balls_to_hold: 1
+        enable_events:
+            - mode_quests_started{current_player.great_war_lit==1}
+            - great_war_lit{not mode.vats.active and current_player.quest_running==0 and game.balls_in_play==1}
+            - mode_vats_stopped{current_player.great_war_lit==1 and current_player.quest_running==0 and game.balls_in_play==1}
+            - quest_ended{current_player.great_war_lit==1 and not mode.vats.active and game.balls_in_play==1}
+            - multiball_vault_multiball_ended{current_player.great_war_lit==1 and not mode.vats.active}
+            - multiball_mutation_multiball_ended{current_player.great_war_lit==1 and not mode.vats.active}
+            - multiball_mutation_vault_multiball_ended{current_player.great_war_lit==1 and not mode.vats.active}
+        disable_events:
+            - mode_vats_started
+            - quest_intro
+            - multiball_vault_multiball_started
+            - multiball_mutation_multiball_started
+            - multiball_mutation_vault_multiball_started
+            - mode_great_war_started
+            - ball_will_end
+        release_all_events: great_war_go, ball_will_end
 
 sound_player:
+    great_war_lit:
+        voicy_please_assume_the_position_-_fisto:
+            action: play
+            bus: voice
     quest_crosshair_hit:
         clicks:
             action: play

@@ -3,13 +3,15 @@
 from mpf.core.mode import Mode
 
 # The store's items, in the order the flippers cycle through them:
-# (id, name shown on screen, price in caps). PLACEHOLDERS - real items and
-# prices to come. Buying one posts vending_purchased_<id>, so what an item
-# does goes in YAML (e.g. a variable_player or event_player on that event).
+# (id, name shown on screen, price in caps, what it does). Buying one
+# posts vending_purchased_<id>; what an item does is in YAML on that event
+# (modes/vending: Nuka-Cola and the stimpak; modes/base: the extra ball;
+# modes/quests: the holotape).
 ITEMS = [
-    ('item1', 'ITEM 1', 100),
-    ('item2', 'ITEM 2', 100),
-    ('item3', 'ITEM 3', 100),
+    ('nuka_cola', 'NUKA-COLA', 100, 'DOUBLE SCORING FOR 30 SECONDS'),
+    ('stimpak', 'STIMPAK', 100, 'SAVES YOUR NEXT DRAIN'),
+    ('holotape', 'HOLOTAPE', 150, 'LIGHTS THE NEXT QUEST'),
+    ('extra_ball', 'EXTRA BALL', 300, 'ONE MORE BALL - ONE PER GAME'),
 ]
 
 
@@ -17,9 +19,11 @@ class VendingStore(Mode):
 
     """Left/right flipper select the previous/next item, start buys it.
 
-    A purchase takes the price off caps_collected and closes the store.
-    Not enough caps keeps the store open. Holding both flippers closes it
-    with no purchase (combo switch in vending_store.yaml).
+    The line under the price says what the selected item does. A purchase
+    takes the price off caps_collected and closes the store. Not enough
+    caps, or an item that can't be used right now (_unavailable), keeps the
+    store open with the reason in its place. Holding both flippers closes
+    it with no purchase (combo switch in vending_store.yaml).
     """
 
     def mode_start(self, **kwargs):
@@ -49,19 +53,38 @@ class VendingStore(Mode):
 
     def _show_selection(self):
         player = self.machine.game.player
-        _, name, price = ITEMS[self.selection]
+        _, name, price, desc = ITEMS[self.selection]
         player.vending_item_name = name
         player.vending_item_price = '{} CAPS'.format(price)
         player.vending_item_position = '{} / {}'.format(
             self.selection + 1, len(ITEMS))
-        player.vending_message = ''
+        player.vending_message = desc
+
+    def _unavailable(self, item_id):
+        """Why this item can't be bought right now, or None."""
+        player = self.machine.game.player
+        if item_id == 'nuka_cola' and player.nuka_time > 0:
+            return 'STILL DRINKING ONE'
+        if (item_id == 'stimpak'
+                and self.machine.ball_saves['bought_stimpak'].enabled):
+            return 'YOU ALREADY HAVE ONE'
+        if item_id == 'holotape' and (player.quest_lit
+                                      or player.quest_running):
+            return 'A QUEST IS ALREADY LIT'
+        if (item_id == 'extra_ball'
+                and not self.machine.extra_balls['eb_store'].is_ok_to_award()):
+            return 'SOLD OUT'
+        return None
 
     def _buy(self, **kwargs):
         del kwargs
         player = self.machine.game.player
-        item_id, _, price = ITEMS[self.selection]
-        if player.caps_collected < price:
-            player.vending_message = 'NOT ENOUGH CAPS'
+        item_id, _, price, _ = ITEMS[self.selection]
+        reason = self._unavailable(item_id)
+        if reason is None and player.caps_collected < price:
+            reason = 'NOT ENOUGH CAPS'
+        if reason:
+            player.vending_message = reason
             self.machine.events.post('vending_purchase_denied', item=item_id)
             return
         player.caps_collected -= price

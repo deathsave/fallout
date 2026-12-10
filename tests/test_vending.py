@@ -72,20 +72,22 @@ class TestVending(BallHelpers):
 
     def test_flippers_choose_item(self):
         self.open_store()
-        self.assertEqual('ITEM 1', self.selected())
+        self.assertEqual('NUKA-COLA', self.selected())
+        self.assertEqual('DOUBLE SCORING FOR 30 SECONDS',
+                         self.machine.game.player.vending_message)
         self.press('s_right_flipper')
-        self.assertEqual('ITEM 2', self.selected())
-        self.assertEqual('2 / 3', self.machine.game.player.vending_item_position)
+        self.assertEqual('STIMPAK', self.selected())
+        self.assertEqual('2 / 4', self.machine.game.player.vending_item_position)
         self.press('s_left_flipper')
         self.press('s_left_flipper')
-        self.assertEqual('ITEM 3', self.selected())   # wraps around
+        self.assertEqual('EXTRA BALL', self.selected())   # wraps around
 
     def test_start_buys_and_closes_store(self):
         self.open_store(caps=150)
-        self.mock_event('vending_purchased_item2')
+        self.mock_event('vending_purchased_stimpak')
         self.press('s_right_flipper')
         self.press('s_start')
-        self.assertEventCalled('vending_purchased_item2')
+        self.assertEventCalled('vending_purchased_stimpak')
         self.assertEqual(50, self.machine.game.player.caps_collected)
         self.assertModeNotRunning('vending_store')
         self.advance_time_and_run(2)
@@ -167,3 +169,112 @@ class TestStoreTestConfig(BallHelpers):
             self.machine.ball_devices.bd_scoop)
         self.advance_time_and_run(1)
         self.assertModeRunning('vending_store')
+
+
+class TestVendingItems(BallHelpers):
+
+    """What each item does (modes/vending_store, modes/vending)."""
+
+    def player(self):
+        return self.machine.game.player
+
+    def buy(self, item, caps=None):
+        """Open the store (with caps, if given) and buy the item by name."""
+        player = self.player()
+        if caps is not None:
+            player.caps_collected = caps
+            self.advance_time_and_run(.1)
+        self.machine.default_platform.add_ball_to_device(
+            self.machine.ball_devices.bd_scoop)
+        self.advance_time_and_run(1)
+        self.assertModeRunning('vending_store')
+        for _ in range(4):
+            if player.vending_item_name == item:
+                break
+            self.hit_and_release_switch('s_right_flipper')
+            self.advance_time_and_run(.1)
+        self.hit_and_release_switch('s_start')
+        self.advance_time_and_run(2)
+
+    def start(self):
+        self.start_game_and_plunge()
+        self.advance_time_and_run(12)       # ball start save over
+
+    def test_nuka_cola_doubles_scoring_for_30_seconds(self):
+        self.start()
+        self.buy(caps=1000, item='NUKA-COLA')
+        self.assertModeNotRunning('vending_store')
+        self.assertEqual(900, self.player().caps_collected)
+        self.assertTrue(self.player().nuka_time > 25)
+        before = self.player().score
+        self.hit_and_release_switch('s_right_sling')
+        self.advance_time_and_run(.5)
+        self.assertEqual(500, self.player().score - before)
+        self.advance_time_and_run(30)
+        self.assertEqual(0, self.player().nuka_time)
+        before = self.player().score
+        self.hit_and_release_switch('s_right_sling')
+        self.advance_time_and_run(.5)
+        self.assertEqual(250, self.player().score - before)
+
+    def test_nuka_cola_with_bloody_mess_doesnt_run_away(self):
+        self.start()
+        self.buy(caps=1000, item='NUKA-COLA')
+        self.post_event('perk_bloody_mess')
+        self.advance_time_and_run(.5)
+        before = self.player().score
+        self.hit_and_release_switch('s_right_sling')
+        self.advance_time_and_run(.5)
+        # 250, again for Nuka-Cola, again for Bloody Mess
+        self.assertEqual(750, self.player().score - before)
+
+    def test_stimpak_saves_the_next_drain(self):
+        self.start()
+        self.buy(caps=1000, item='STIMPAK')
+        save = self.machine.ball_saves['bought_stimpak']
+        self.assertTrue(save.enabled)
+        self.assertLightColor('stim_left', 'red')
+        self.drain_ball()
+        self.advance_time_and_run(4)
+        self.assertEqual(1, self.player().ball)
+        self.assertFalse(save.enabled)
+
+    def test_only_one_stimpak_at_a_time(self):
+        self.start()
+        self.buy(caps=1000, item='STIMPAK')
+        self.buy('STIMPAK')
+        self.assertModeRunning('vending_store')
+        self.assertEqual('YOU ALREADY HAVE ONE', self.player().vending_message)
+        self.assertEqual(900, self.player().caps_collected)
+
+    def test_holotape_lights_the_next_quest(self):
+        self.start()
+        self.buy(caps=1000, item='HOLOTAPE')
+        self.assertEqual(850, self.player().caps_collected)
+        self.assertEqual(1, self.player().quest_lit)
+
+    def test_extra_ball_once_per_game(self):
+        self.start()
+        self.buy(caps=1000, item='EXTRA BALL')
+        self.assertEqual(1, self.player().extra_balls)
+        self.assertEqual(700, self.player().caps_collected)
+        self.buy('EXTRA BALL')
+        self.assertEqual('SOLD OUT', self.player().vending_message)
+        self.assertEqual(700, self.player().caps_collected)
+        self.assertEqual(1, self.player().extra_balls)
+
+    def test_store_is_closed_during_a_quest(self):
+        self.start()
+        self.player().quest_next = 3        # Fat Man: the scoop does nothing
+        self.post_event('vending_purchased_holotape')
+        self.advance_time_and_run(.5)
+        self.hit_and_release_switch('s_left_ramp')
+        self.advance_time_and_run(4)
+        self.assertModeRunning('quest_fat_man')
+        self.player().caps_collected = 500
+        self.advance_time_and_run(.1)
+        self.machine.default_platform.add_ball_to_device(
+            self.machine.ball_devices.bd_scoop)
+        self.advance_time_and_run(2)
+        self.assertModeNotRunning('vending_store')
+        self.assertEqual(0, self.machine.ball_devices.bd_scoop.balls)

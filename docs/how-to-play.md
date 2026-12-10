@@ -42,11 +42,34 @@ open for business. Shoot the scoop and the ball is held while the store opens:
 - **Start** - buy the selected item
 - **Hold both flippers** for half a second - leave without buying
 
-The store is closed during V.A.T.S. and multiballs.
+| Item | Caps | What it does |
+| --- | --- | --- |
+| **Nuka-Cola** | 100 | Double scoring for 30 seconds |
+| **Stimpak** | 100 | Saves your next drain (the stim inserts light red) |
+| **Holotape** | 150 | Lights the next quest |
+| **Extra Ball** | 300 | One more ball (once per game) |
 
-!!! note
-    The store's items are placeholders for now. Real items and prices are
-    coming.
+An item you can't use right now (a second stimpak, a holotape while a quest
+is lit) is refused and costs nothing. Nuka-Cola and the stimpak last until
+the ball ends. The store is closed during V.A.T.S., quests and multiballs.
+
+### Extra Balls
+
+Earn an extra ball by:
+
+- completing your **4th quest**
+- killing your **3rd creature** in Creature Hunt
+- buying one at the **vending machine**
+
+Each can be earned once per game. While an extra ball is waiting, the
+**shoot again** insert flashes orange; when the ball drains you play it
+straight away, same player.
+
+### Tilt
+
+Nudge too hard and the tilt bob gives a **WARNING**, then **DANGER**. The
+third swing in a ball **tilts** it: the flippers and slings go dead and the
+ball ends with no bonus. Warnings reset every ball.
 
 Rads and Mutation Multiball
 ---------------------------
@@ -155,6 +178,26 @@ Good to know:
   running, don't count toward Radstorm. Center spins don't count toward
   Creature Hunt during a quest.
 
+The Great War
+-------------
+
+The wizard mode. Play **all 8 quests** (won or lost, it's playing them that
+counts) and **THE GREAT WAR** is lit: the scoop crosshair flashes red. Shoot
+the **scoop** to start it. The ball is held for the intro, then it's a
+**3-ball multiball** with a 20 second ball save, in three stages:
+
+1. **Bombs Fall** - all seven crosshairs flash red. Hit every one:
+   100,000 each.
+2. **Vault Doors** - the vault crosshair flashes yellow. Get a ball into
+   the vault: 500,000.
+3. **The Bomb** - the scoop crosshair flashes white. Shoot the scoop for the
+   **GREAT WAR** jackpot: 2,000,000.
+
+Then the bombs fall again, and every round is worth more: round 2 pays
+double, round 3 triple. The war lasts until you're down to one ball, and
+the war's total is shown at the end. Nothing else starts during the war.
+Afterwards, the next 8 quests light it again.
+
 Loops
 -----
 
@@ -167,14 +210,13 @@ End-of-Ball Bonus
 
 At the end of every ball the bonus counts up on the main monitor:
 
-- **Loops** - 1,000 per loop
-- **Caps collected** - 100 per cap you're holding
+- **Loops** - 10,000 per loop
+- **Quests completed** - 50,000 per quest won
+- **Creatures killed** - 75,000 per kill
+- **Caps collected** - 1,000 per cap you're holding
 
-Loops and caps are running totals, so they keep counting in the bonus on
-every ball. A tilted ball gets no bonus.
-
-!!! note
-    The bonus values are placeholders until the real ones are decided.
+Loops, quests and kills are running totals, so they keep counting in the
+bonus on every ball. A tilted ball gets no bonus.
 
 Scoring
 -------
@@ -194,3 +236,4 @@ Scoring
 | Creature Hunt kill | 50,000-300,000 bounty, by creature |
 | Mutation jackpot | 500 per right spinner spin, collected on the center ramp |
 | Quests | see [Quests](#quests) |
+| The Great War | 100,000 / 500,000 / 2,000,000, times the round |

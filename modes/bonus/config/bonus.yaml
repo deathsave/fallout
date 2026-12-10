@@ -5,24 +5,35 @@
 # ball_ending): each entry below is shown on display 1 in turn, then the
 # total is added to the score. An entry worth 0 is skipped.
 #
-# Scoring is a placeholder until the real values are decided:
-#   - loops: 1,000 per loop (current_player.loops, a running total for the game)
-#   - caps: 100 per cap (current_player.caps_collected, the caps on hand)
+# What each line pays (all running totals for the game, so they count in
+# every ball's bonus, except caps, which are the caps still on hand):
+#   - loops:            10,000 per loop (loops)
+#   - quests completed: 50,000 per quest won (quests_completed)
+#   - creatures killed: 75,000 per kill (creatures_killed)
+#   - caps:              1,000 per cap on hand (caps_collected)
 #
 # The intro (before the first entry) shows the Dogmeat multiplier
 # (bonus_multiplier, raised by the left stand-up in base.yaml). Above 1X,
 # MPF adds a subtotal and the multiplier before the total.
 mode_settings:
-    display_delay_ms: 2000
+    display_delay_ms: 1500
     bonus_entries:
         - entry: loops
           text: LOOPS
           player_score_entry: loops
-          score: 1000
+          score: 10000
+        - entry: quests
+          text: QUESTS COMPLETED
+          player_score_entry: quests_completed
+          score: 50000
+        - entry: creatures
+          text: CREATURES KILLED
+          player_score_entry: creatures_killed
+          score: 75000
         - entry: caps
           text: CAPS COLLECTED
           player_score_entry: caps_collected
-          score: 100
+          score: 1000
 
 # One slide for the whole bonus. It opens on the intro (entry: intro, the
 # Dogmeat multiplier until the first entry, display_delay_ms later); each

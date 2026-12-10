@@ -20,7 +20,8 @@
 mode:
     start_events: logicblock_radstorm_ramp_counter_complete
     stop_events: radstorm_over, multiball_mutation_multiball_started,
-        multiball_mutation_vault_multiball_started, multiball_vault_multiball_started
+        multiball_mutation_vault_multiball_started, multiball_vault_multiball_started,
+        mode_great_war_started
     priority: 130
 
 timers:

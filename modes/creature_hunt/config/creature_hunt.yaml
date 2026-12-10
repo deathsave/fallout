@@ -33,7 +33,8 @@ mode:
     stop_events: hunt_creature_killed, hunt_escaped,
         multiball_mutation_multiball_started,
         multiball_mutation_vault_multiball_started,
-        multiball_vault_multiball_started
+        multiball_vault_multiball_started,
+        mode_great_war_started
     priority: 160
     code: creature_hunt.CreatureHunt
 

@@ -343,6 +343,11 @@ switches:
         number: 3208-29
     s_s:
         number: 3208-28
+    # Tilt bob (modes/tilt). PLACEHOLDER input until it's wired: an
+    # unwired input just never closes, so this is safe on the cabinet.
+    s_tilt:
+        number: 3208-16
+        tags: tilt_warning
     # 3-bank drop targets
     s_3b1:
         number: 3208-4
@@ -746,6 +751,35 @@ player_vars:
         initial_value: 0
     quests_completed:
         initial_value: 0
+    # The Great War (modes/great_war): quests played towards it (8 lights
+    # it), lit, wars played, and the running war's HUD and totals
+    quests_played:
+        initial_value: 0
+    great_war_lit:
+        initial_value: 0
+    great_wars:
+        initial_value: 0
+    war_round:
+        initial_value: 1
+    war_total:
+        initial_value: 0
+    war_last:
+        initial_value: 0
+    war_stage:
+        initial_value: ""
+        value_type: str
+    war_info:
+        initial_value: ""
+        value_type: str
+    war_detail:
+        initial_value: ""
+        value_type: str
+    war_msg:
+        initial_value: ""
+        value_type: str
+    # Nuka-Cola (modes/vending): seconds of double scoring left
+    nuka_time:
+        initial_value: 0
     # Caravan Run's route starts at the left end (0) or the right (1)
     quest_caravan_dir:
         initial_value: 0
@@ -775,6 +809,8 @@ modes:
     - bonus
     - high_score
     - attract
+    - tilt
+    - great_war
 #    - stim_pack_save
 
 # The other players' scores, left side of display 1 under PLAYER / BALL,

@@ -1,0 +1,35 @@
+#config_version=6
+##! mode: tilt
+#
+# Tilt - MPF's built-in tilt mode (mpf/modes/tilt), with our settings and
+# display. The tilt bob (s_tilt, tag tilt_warning) gives a warning each
+# time it swings; hits within 300ms of each other count once. The third
+# warning in a ball tilts it: the flippers and slings go dead, the ball
+# ends with no bonus, and the next ball waits until the machine has been
+# still for 5 seconds. Warnings start over every ball.
+#
+# Display 1 shows MPF's "tilt" slide (slides/tilt.tscn): WARNING, then
+# DANGER for a second each, and TILT until the balls have drained.
+#
+# A slam tilt (tag slam_tilt) ends the whole game; nothing has that tag
+# yet, as there's no slam switch on the cabinet.
+
+tilt:
+    warnings_to_tilt: 3
+    multiple_hit_window: 300ms
+    settle_time: 5s
+    reset_warnings_events: ball_will_end
+
+sound_player:
+    tilt_warning_1:
+        geiger:
+            action: play
+            bus: sfx
+    tilt_warning_2:
+        geiger:
+            action: play
+            bus: sfx
+    tilt:
+        voicy_somehow_i_expected_more:
+            action: play
+            bus: voice

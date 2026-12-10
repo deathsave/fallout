@@ -7,8 +7,18 @@
 # and the store (vending_store mode) opens on display 1. The store closes
 # when its timer runs out and the ball is kicked back out.
 #
-# The store is closed while VATS or any multiball runs (VATS uses the scoop
-# as a shot, and a held ball would stall a multiball).
+# The store is closed while VATS, a quest or any multiball runs (VATS and
+# the quests use the scoop as a shot and run on a clock, and a held ball
+# would stall a multiball).
+#
+# What the items do (the list and prices are in
+# modes/vending_store/code/vending_store.py):
+#   NUKA-COLA   100  double scoring for 30 seconds (nuka_timer below)
+#   STIMPAK     100  saves the next drain that would end the ball
+#                    (bought_stimpak below; the stim inserts light)
+#   HOLOTAPE    150  lights the next quest (modes/quests)
+#   EXTRA BALL  300  an extra ball, once per game (eb_store in base)
+# Nuka-Cola and the stimpak last until the ball ends.
 
 mode:
     start_events: ball_started
@@ -21,30 +31,106 @@ light_player:
         vend: sandybrown
     player_caps_collected{value>=100}:
         vend: sandybrown
-    # spending caps (coming with the items) can drop the player below 100
+    # spending caps can drop the player below 100
     player_caps_collected{value<100}:
         vend: off
+    # a stimpak waiting, like the stim pack's (base)
+    ball_save_bought_stimpak_enabled:
+        stim_left: red
+        stim_right: red
+    ball_save_bought_stimpak_disabled:
+        stim_left: off
+        stim_right: off
+
+# STIMPAK: the next drain that would end the ball is saved (not a
+# multiball drain), then it's used up
+ball_saves:
+    bought_stimpak:
+        active_time: 0          # no time limit: active until it saves a ball
+        balls_to_save: 1
+        only_last_ball: true
+        auto_launch: true
+        enable_events: vending_purchased_stimpak
+        disable_events: ball_will_end, service_mode_entered
+
+# NUKA-COLA: 30 seconds of double scoring (nuka_time, shown top right)
+timers:
+    nuka_timer:
+        start_value: 30
+        end_value: 0
+        direction: down
+        start_running: false
+        control_events:
+            - event: vending_purchased_nuka_cola
+              action: restart
 
 # dev keyboard (gmc.cfg) "g": +100 caps, to get to the store quickly.
 # Nothing posts dev_add_caps on the cabinet.
 variable_player:
     dev_add_caps:
         caps_collected: 100
+    mode_vending_started:
+        nuka_time:
+            action: set
+            int: 0
+    vending_purchased_nuka_cola:
+        nuka_time:
+            action: set
+            int: 30
+    timer_nuka_timer_tick:
+        nuka_time:
+            action: set
+            int: ticks
+    timer_nuka_timer_complete:
+        nuka_time:
+            action: set
+            int: 0
+    # whatever else scores, score it again (the perks' and power armor's
+    # own doubling are left out, and they leave this out, so the doublers
+    # never feed each other)
+    player_score{current_player.nuka_time>0 and change>0 and source!="vending" and source!="perks" and source!="power_armor"}:
+        score:
+            int: change
+
+# NUKA-COLA 2X and its seconds, top right on display 1, while it lasts
+widget_player:
+    vending_purchased_nuka_cola:
+        nuka_cola_active:
+            slide: base_slide
+            priority: 3
+    timer_nuka_timer_complete:
+        nuka_cola_active:
+            action: remove
+
+sound_player:
+    vending_purchased_nuka_cola:
+        water:
+            action: play
+            bus: sfx
+    vending_purchased_stimpak:
+        syringe:
+            action: play
+            bus: sfx
 
 ball_holds:
     vending_hold:
         hold_devices: bd_scoop
         balls_to_hold: 1
         enable_events:
-            - mode_vending_started{current_player.caps_collected>=100}
-            - player_caps_collected{value>=100 and not mode.vats.active and game.balls_in_play==1}
-            - mode_vats_stopped{current_player.caps_collected>=100 and game.balls_in_play==1}
-            - multiball_vault_multiball_ended{current_player.caps_collected>=100 and not mode.vats.active}
-            - multiball_mutation_multiball_ended{current_player.caps_collected>=100 and not mode.vats.active}
-            - multiball_mutation_vault_multiball_ended{current_player.caps_collected>=100 and not mode.vats.active}
+            - mode_vending_started{current_player.caps_collected>=100 and current_player.great_war_lit==0}
+            - player_caps_collected{value>=100 and not mode.vats.active and current_player.quest_running==0 and current_player.great_war_lit==0 and not mode.great_war.active and game.balls_in_play==1}
+            - mode_vats_stopped{current_player.caps_collected>=100 and current_player.quest_running==0 and current_player.great_war_lit==0 and game.balls_in_play==1}
+            - quest_ended{current_player.caps_collected>=100 and not mode.vats.active and current_player.great_war_lit==0 and game.balls_in_play==1}
+            - mode_great_war_stopped{current_player.caps_collected>=100 and not mode.vats.active and game.balls_in_play==1}
+            - multiball_vault_multiball_ended{current_player.caps_collected>=100 and not mode.vats.active and current_player.great_war_lit==0}
+            - multiball_mutation_multiball_ended{current_player.caps_collected>=100 and not mode.vats.active and current_player.great_war_lit==0}
+            - multiball_mutation_vault_multiball_ended{current_player.caps_collected>=100 and not mode.vats.active and current_player.great_war_lit==0}
         disable_events:
             - player_caps_collected{value<100}
             - mode_vats_started
+            - quest_intro
+            - great_war_lit
+            - mode_great_war_started
             - multiball_vault_multiball_started
             - multiball_mutation_multiball_started
             - multiball_mutation_vault_multiball_started

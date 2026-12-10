@@ -1,0 +1,92 @@
+#config_version=6
+##! mode: great_war
+#
+# THE GREAT WAR - the wizard mode. Playing all eight quests (win or lose,
+# modes/quests) lights it: the scoop crosshair flashes red and the scoop
+# holds the ball (great_war_hold, in quests.yaml) to start it. The ball
+# sits in the scoop for a 4 second intro, then it's a 3-ball multiball
+# (balls from the vault first, then the trough) in three stages that
+# repeat, every round worth more (x the round):
+#
+#   1 BOMBS FALL   all 7 crosshairs flash red: each hit   100,000
+#   2 VAULT DOORS  the vault crosshair flashes yellow:    500,000
+#   3 THE BOMB     the scoop crosshair flashes white:   2,000,000
+#
+# The war ends when the multiball does, and its total is shown. Then the
+# quests count towards the next war from 0. The code is
+# modes/great_war/code/great_war.py.
+#
+# While it runs nothing else starts: the quests' crosshairs don't count,
+# Creature Hunt, Radstorm, VATS and the mutation and vault multiballs
+# don't build (their counters in base.yaml), and the vault lock is off.
+
+mode:
+    start_events: ball_hold_great_war_hold_held_ball
+    stop_events: multiball_great_war_multiball_ended, ball_will_end
+    priority: 400
+    code: great_war.GreatWar
+
+multiballs:
+    great_war_multiball:
+        ball_count: 3
+        ball_count_type: total
+        shoot_again: 20s
+        ball_locks: bd_lock
+        start_events: great_war_go
+
+# display 1: the intro while the ball is held, then the war HUD; the
+# total when it's over (posted as this mode stops, so it's base's)
+widget_player:
+    mode_great_war_started:
+        great_war_intro:
+            slide: base_slide
+            priority: 20
+            expire: 4s
+    great_war_go:
+        great_war_hud:
+            slide: base_slide
+            priority: 4
+    great_war_message:
+        great_war_message:
+            slide: base_slide
+            priority: 10
+            expire: 2s
+
+light_player:
+    mode_great_war_started:
+        shoot_again: off
+
+sound_player:
+    mode_great_war_started:
+        combat_ready:
+            action: stop
+        crawlout:
+            action: play
+            loops: -1
+            volume: .9
+        vault_door:
+            action: play
+            bus: sfx
+    great_war_stage:
+        rush_mode:
+            action: play
+            bus: sfx
+    great_war_jackpot{kind=="bomb"}:
+        blaster:
+            action: play
+            bus: sfx
+    great_war_jackpot{kind=="vault"}:
+        vault_door:
+            action: play
+            bus: sfx
+    great_war_jackpot{kind=="great_war"}:
+        voicy_objective_completed:
+            action: play
+            bus: voice
+    mode_great_war_stopped:
+        crawlout:
+            action: stop
+        combat_ready:
+            action: play
+            loops: -1
+            volume: .9

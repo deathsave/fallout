@@ -27,7 +27,10 @@ QUESTS = (
 # modes that use the crosshairs: while one runs the white crosshairs go
 # dark and don't count, and the left ramp won't start a quest
 BLOCKERS = ('skill_shot', 'vats', 'creature_hunt', 'radstorm',
-            'mutation_jackpot', 'vault_evacuation')
+            'mutation_jackpot', 'vault_evacuation', 'great_war')
+
+# the scoop crosshair while the Great War is lit (modes/great_war)
+WAR_RED = 'FF2000'
 
 # the ball sits on the inlane post this long while the quest is introduced
 INTRO_MS = 3000
@@ -47,6 +50,11 @@ class Quests(CrosshairMode):
     When it ends, win or lose, every crosshair goes white again and the
     next quest in QUESTS is up. Progress is kept per player across balls;
     a quest the ball ended counts as played.
+
+    Every quest played counts in quests_played; the eighth lights the
+    Great War (great_war_lit): the scoop crosshair flashes red and the
+    scoop starts it (great_war_hold, quests.yaml). The war sets
+    quests_played back to 0 as it ends.
     """
 
     def mode_start(self, **kwargs):
@@ -61,6 +69,9 @@ class Quests(CrosshairMode):
             self.add_mode_event_handler('mode_{}_stopped'.format(mode),
                                         self._refresh)
         self.add_mode_event_handler('quest_ended', self._quest_ended)
+        # the vending machine's holotape lights the next quest
+        self.add_mode_event_handler('vending_purchased_holotape',
+                                    self._light_quest)
         self._refresh()
 
     def blocked(self):
@@ -82,8 +93,17 @@ class Quests(CrosshairMode):
         self.burst(cross, WHITE)
         self.machine.events.post('quest_crosshair_hit', crosshair=cross)
         if player['quest_hits'] >= player['quest_crosshairs_needed']:
-            player['quest_lit'] = 1
-            self.machine.events.post('quest_lit', quest=self._next()[0])
+            self._light_quest()
+        else:
+            self._refresh()
+
+    def _light_quest(self, **kwargs):
+        del kwargs
+        player = self.player
+        if player['quest_lit'] or player['quest_running']:
+            return
+        player['quest_lit'] = 1
+        self.machine.events.post('quest_lit', quest=self._next()[0])
         self._refresh()
 
     def _next(self):
@@ -100,6 +120,8 @@ class Quests(CrosshairMode):
         player = self.player
         if player['quest_running']:
             return
+        if player['great_war_lit'] and not self.blocked():
+            self.set_light('cross5', WAR_RED, 'fast', priority=5)
         if player['quest_lit']:
             self.set_light('quest_ready', self._next()[2], 'flash')
             if not self.blocked():
@@ -108,7 +130,8 @@ class Quests(CrosshairMode):
         if self.blocked():
             return
         for i, cross in enumerate(CROSSHAIRS):
-            if not player['quest_hit_mask'] & (1 << i):
+            if (not player['quest_hit_mask'] & (1 << i)
+                    and not (cross == 'cross5' and player['great_war_lit'])):
                 self.set_light(cross, WHITE)
 
     def _start_quest(self):
@@ -139,6 +162,11 @@ class Quests(CrosshairMode):
         player['quest_hits'] = 0
         player['quest_next'] = (player['quest_next'] + 1) % len(QUESTS)
         self._set_next_name()
+        player['quests_played'] += 1
+        if (player['quests_played'] >= len(QUESTS)
+                and not player['great_war_lit']):
+            player['great_war_lit'] = 1
+            self.machine.events.post('great_war_lit')
 
     def mode_stop(self, **kwargs):
         super().mode_stop(**kwargs)

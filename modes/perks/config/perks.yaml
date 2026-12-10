@@ -256,12 +256,12 @@ variable_player:
     # Bloody Mess / Fortune Finder: whatever else scores, score it again.
     # (This mode's own scoring and power armor's doubling are left out, so
     # they don't feed each other.)
-    player_score{current_player.perk_name=="BLOODY MESS" and change>0 and source!="perks" and source!="power_armor"}:
+    player_score{current_player.perk_name=="BLOODY MESS" and change>0 and source!="perks" and source!="power_armor" and source!="vending"}:
         score:
             int: change
     # Radiation Power: 10% of whatever else scores per rad level (left out
     # as above)
-    player_score{current_player.perk_name=="RADIATION POWER" and change>0 and source!="perks" and source!="power_armor"}:
+    player_score{current_player.perk_name=="RADIATION POWER" and change>0 and source!="perks" and source!="power_armor" and source!="vending"}:
         score:
             int: change * current_player.rad_level // 10
     player_caps_collected{current_player.perk_name=="FORTUNE FINDER" and change>0 and source!="perks"}:

@@ -97,6 +97,17 @@ widget_player:
             slide: base_slide
             priority: 10
             expire: 4.5s
+    # EXTRA BALL as it's awarded, SHOOT AGAIN as the extra ball starts
+    extra_ball_awarded:
+        extra_ball_awarded:
+            slide: base_slide
+            priority: 12
+            expire: 3s
+    shoot_again_ball:
+        shoot_again:
+            slide: base_slide
+            priority: 12
+            expire: 2500ms
     # skill shot made: here in base, since skill_shot stops right after
     skill_shot_made:
         skill_shot_collected:
@@ -153,6 +164,7 @@ light_player:
         slings: yellow
         vats: white             # V-A-T-S drop targets up
         crosshairs: off
+        shoot_again: off        # over attract's; the ball save lights it
 
     # each V-A-T-S insert turns green while its drop target is down
     drop_target_v_down:
@@ -642,6 +654,14 @@ sound_player:
         rad_hit:
             action: play
             bus: sfx
+    extra_ball_awarded:
+        objective:
+            action: play
+            bus: sfx
+    shoot_again_ball:
+        voicy_now_move_it_soldier:
+            action: play
+            bus: voice
     # skill shot made (skill_shot stops on it)
     skill_shot_made:
         skill_hit:
@@ -729,7 +749,7 @@ counters:
     # spins sends out a creature. Kept per player from ball to ball; spins
     # don't count during a hunt, VATS, a multiball or a quest.
     hunt_spin_counter:
-        count_events: s_cspinner_active{not mode.creature_hunt.active and not mode.vats.active and not mode.mutation_jackpot.active and not mode.vault_evacuation.active and current_player.quest_running==0}
+        count_events: s_cspinner_active{not mode.great_war.active and not mode.creature_hunt.active and not mode.vats.active and not mode.mutation_jackpot.active and not mode.vault_evacuation.active and current_player.quest_running==0}
         starting_count: 0
         count_interval: 1
         # 30, or 15 while Percepti-Bobble runs (modes/perks)
@@ -744,7 +764,7 @@ counters:
     # multiballs use the ramps for their jackpots), nor while a quest is
     # lit or running (modes/quests: the left ramp starts the quest).
     radstorm_ramp_counter:
-        count_events: left_ramp_hit{not mode.radstorm.active and not mode.vats.active and not mode.mutation_jackpot.active and not mode.vault_evacuation.active and current_player.quest_lit==0 and current_player.quest_running==0}
+        count_events: left_ramp_hit{not mode.great_war.active and not mode.radstorm.active and not mode.vats.active and not mode.mutation_jackpot.active and not mode.vault_evacuation.active and current_player.quest_lit==0 and current_player.quest_running==0}
         starting_count: 0
         count_interval: 1
         # 5, or 3 while Percepti-Bobble runs (modes/perks)
@@ -757,7 +777,7 @@ counters:
     # the bank (common.yaml); the second starts VATS (modes/vats). Progress
     # is kept per player from ball to ball.
     vats_bank_counter:
-        count_events: drop_target_bank_vats_down
+        count_events: drop_target_bank_vats_down{not mode.great_war.active}
         starting_count: 0
         count_interval: 1
         # 2, or 1 while Percepti-Bobble runs (modes/perks)
@@ -800,6 +820,20 @@ counters:
         disable_on_complete: false
 
 
+# Extra balls, awarded on the spot (nothing to collect), one of each per
+# game. An extra ball waiting flashes the shoot again insert orange; it's
+# played as soon as the current ball ends.
+#   eb_quests  - the 4th quest completed (modes/quests)
+#   eb_hunt    - the 3rd creature killed (modes/creature_hunt)
+#   eb_store   - bought at the vending machine (modes/vending_store)
+extra_balls:
+    eb_quests:
+        award_events: player_quests_completed{value==4}
+    eb_hunt:
+        award_events: player_creatures_killed{value==3}
+    eb_store:
+        award_events: vending_purchased_extra_ball
+
 multiballs:
     vault_multiball:
         ball_count: 3
@@ -818,13 +852,13 @@ multiballs:
         ball_count: 2
         ball_count_type: total
         shoot_again: 10s
-        start_events: rad_meter_full{device.ball_devices.bd_trough.balls>=1}
+        start_events: rad_meter_full{device.ball_devices.bd_trough.balls>=1 and not mode.great_war.active}
     mutation_vault_multiball:
         ball_count: 2
         ball_count_type: total
         shoot_again: 10s
         ball_locks: bd_lock
-        start_events: rad_meter_full{device.ball_devices.bd_trough.balls<1}
+        start_events: rad_meter_full{device.ball_devices.bd_trough.balls<1 and not mode.great_war.active}
 
 multiball_locks:
     v_lock:
@@ -838,8 +872,8 @@ multiball_locks:
         balls_to_replace: 2
         # Off during the multiball (balls entering the vault are kicked
         # back out), back on for the next one.
-        enable_events: mode_base_started, multiball_vault_multiball_ended, multiball_mutation_multiball_ended, multiball_mutation_vault_multiball_ended
-        disable_events: multiball_lock_v_lock_full, multiball_mutation_multiball_started, multiball_mutation_vault_multiball_started
+        enable_events: mode_base_started, multiball_vault_multiball_ended, multiball_mutation_multiball_ended, multiball_mutation_vault_multiball_ended, mode_great_war_stopped
+        disable_events: multiball_lock_v_lock_full, multiball_mutation_multiball_started, multiball_mutation_vault_multiball_started, mode_great_war_started
 
 state_machines:
     # Each level posts rad_level_<n> when it starts, which sets the
@@ -1319,6 +1353,13 @@ shows:
               vlock1: off
               vlock2: off
               vlock3: lime
+    extra_ball_lit:
+        - duration: 400ms
+          lights:
+              shoot_again: FF6600
+        - duration: 400ms
+          lights:
+              shoot_again: off
     vault_boy_flash:
         - time: +10ms
           lights:
@@ -1344,6 +1385,8 @@ event_player:
     # the vault door clip waits for BALL 3 LOCKED! (1.5 seconds); the balls
     # are released straight away
     multiball_vault_multiball_started: vault_door_open|1500ms
+    # SHOOT AGAIN once base_slide is up (an extra ball starting)
+    mode_base_started{is_extra_ball}: shoot_again_ball|500ms
     # right ramp streak (see variable_player): read the streak after this
     # ramp has counted, then award it (each a queued event, so in order)
     right_ramp_hit: right_ramp_streak_check
@@ -1528,6 +1571,19 @@ show_player:
     drop_target_s_down:
         vats_ready_blink:
             key: vats_blink_s
+            action: stop
+    # an extra ball waiting: the shoot again insert flashes orange (over the
+    # ball save's lime)
+    mode_base_started{current_player.extra_balls>0}:
+        extra_ball_lit:
+            loops: -1
+            priority: 200
+    player_extra_balls{value>0}:
+        extra_ball_lit:
+            loops: -1
+            priority: 200
+    player_extra_balls{value<=0}:
+        extra_ball_lit:
             action: stop
     multiball_mutation_multiball_started:
         mutation_multiball_show:

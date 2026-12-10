@@ -1,4 +1,4 @@
-"""Tests the end-of-ball bonus (loops and caps collected)."""
+"""Tests the end-of-ball bonus (loops, quests, kills and caps)."""
 
 from tests.test_vault_multiball import BallHelpers
 
@@ -16,27 +16,30 @@ class TestBonus(BallHelpers):
     def end_ball(self):
         self.advance_time_and_run(15)       # past the ball start ball save
         self.drain_ball()
-        self.advance_time_and_run(10)       # the bonus slides take a few seconds
+        self.advance_time_and_run(12)       # the bonus slides take a few seconds
 
     def player(self):
         return self.machine.game.player
 
-    def test_loops_and_caps_score_in_the_bonus(self):
+    def test_every_line_scores_in_the_bonus(self):
         self.start_game_and_plunge()
         self.player().loops = 3
+        self.player().quests_completed = 2
+        self.player().creatures_killed = 1
         self.player().caps_collected = 10
         score = self.player().score
         self.end_ball()
-        self.assertEqual([('loops', 3000), ('caps', 1000), ('total', 4000)],
-                         self.entries)
-        self.assertEqual(score + 4000, self.player().score)
+        self.assertEqual([('loops', 30000), ('quests', 100000),
+                          ('creatures', 75000), ('caps', 10000),
+                          ('total', 215000)], self.entries)
+        self.assertEqual(score + 215000, self.player().score)
         self.assertEqual(2, self.player().ball)
 
     def test_entries_worth_nothing_are_skipped(self):
         self.start_game_and_plunge()
         self.player().caps_collected = 5
         self.end_ball()
-        self.assertEqual([('caps', 500), ('total', 500)], self.entries)
+        self.assertEqual([('caps', 5000), ('total', 5000)], self.entries)
 
     def test_bonus_keeps_loops_and_caps(self):
         self.start_game_and_plunge()
@@ -84,9 +87,10 @@ class TestBonus(BallHelpers):
         self.advance_time_and_run(15)
         self.drain_ball()
         self.advance_time_and_run(15)
-        self.assertEqual([('loops', 3000), ('caps', 1000), ('subtotal', 4000),
-                          ('multiplier', 3), ('total', 12000)], self.entries)
-        self.assertEqual(score + 12000, self.player().score)
+        self.assertEqual([('loops', 30000), ('caps', 10000),
+                          ('subtotal', 40000), ('multiplier', 3),
+                          ('total', 120000)], self.entries)
+        self.assertEqual(score + 120000, self.player().score)
 
     def test_multiplier_starts_over_every_ball(self):
         self.start_game_and_plunge()

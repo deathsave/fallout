@@ -10,15 +10,18 @@ Entries
 
 | Entry | Player variable | Score each |
 | --- | --- | --- |
-| `loops` | `loops` | 1,000 |
-| `caps` | `caps_collected` | 100 |
+| `loops` | `loops` | 10,000 |
+| `quests` | `quests_completed` | 50,000 |
+| `creatures` | `creatures_killed` | 75,000 |
+| `caps` | `caps_collected` | 1,000 |
 
-The values are placeholders. Each entry is shown for 2 seconds
+Each entry is shown for 1.5 seconds
 (`display_delay_ms`), and an entry worth 0 is skipped. Then the total is added
 to the score. A tilted ball gets no bonus.
 
-The bonus doesn't reset `loops` or `caps_collected`: both are running totals
-for the game, so they're counted again on every ball.
+The bonus doesn't reset any of them: loops, quests completed and creatures
+killed are running totals for the game, and caps are the caps on hand, so
+they're counted again on every ball.
 
 Display
 -------
