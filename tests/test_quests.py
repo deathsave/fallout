@@ -434,3 +434,38 @@ class TestSettlementDefense(QuestHelpers):
         self.assertEqual(2, len(mode.fuses))
         self.advance_time_and_run(4)
         self.assertEqual(2, len(mode.fuses))
+
+
+class TestQuestPictures(QuestHelpers):
+
+    """quest_next_image / quest_image: the pictures in images/quests."""
+
+    def test_the_pictures_follow_the_quest(self):
+        self.start_play()
+        self.assertEqual('hack', self.player().quest_next_image)
+        self.start_quest()
+        self.assertEqual('hack', self.player().quest_image)
+
+    def test_the_fat_man_turns_into_the_mini_nuke_once_armed(self):
+        self.start_play()
+        self.start_quest('fat_man')
+        self.assertEqual('fat_man', self.player().quest_image)
+        self.advance_time_and_run(16)
+        self.assertEqual('mini_nuke', self.player().quest_image)
+
+
+class TestQuestTallies(QuestHelpers):
+
+    """Attempts and pins left show as numbers: the font's | is blank."""
+
+    def test_the_hud_counts_attempts_in_numbers(self):
+        self.start_play()
+        mode = self.start_quest('hack')
+        self.assertEqual('ATTEMPTS 4', self.player().quest_info)
+        self.hit(next(c for c in mode.words if c != mode.password))
+        self.assertEqual('ATTEMPTS 3', self.player().quest_info)
+
+    def test_the_hud_counts_pins_in_numbers(self):
+        self.start_play()
+        self.start_quest('lockpick')
+        self.assertEqual('PINS 3', self.player().quest_detail)

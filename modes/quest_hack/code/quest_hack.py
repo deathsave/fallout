@@ -38,7 +38,7 @@ class TerminalHack(Quest):
         return BASE + PER_ATTEMPT * self.attempts
 
     def _show(self):
-        self.show('ATTEMPTS ' + ' '.join('|' * self.attempts),
+        self.show('ATTEMPTS {}'.format(self.attempts),
                   'PASSWORD {:,}'.format(self.value()))
 
     def crosshair_hit(self, cross):

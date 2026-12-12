@@ -47,7 +47,7 @@ class Lockpick(Quest):
 
     def _show(self):
         self.show('TUMBLER {}/{}'.format(self.turns, TURNS),
-                  'PINS ' + ' '.join('|' * self.pins))
+                  'PINS {}'.format(self.pins))
 
     def _hop(self):
         if not 0 <= self.pos + self.step < len(CROSSHAIRS):

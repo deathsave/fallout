@@ -86,5 +86,14 @@ is held), `quest_hud` for as long as a quest runs (`quest_name`,
 `quest_info`, `quest_detail`, `quest_time`), `quest_message` for short
 notes (`quest_msg`: LIKENESS 5/7, BOBBY PIN BROKE, ...), and
 `quest_complete` / `quest_failed` as it ends (`quest_result`,
-`quest_last_award`). Display 2's status monitor shows the next quest and
+`quest_last_award`).
+
+The intro and the HUD show the quest's picture from `images/quests`
+(`scripts/quest_image.gd`): `<key>.png` or `.jpg`, or a folder `<key>/` of
+numbered frames for an animation (10 a second). `quest_next_image` and
+`quest_image` hold the key; Fat Man changes `quest_image` to `mini_nuke`
+once it's armed. Sneak Attack, Feral Ghoul Horde and Settlement Defense
+have no picture yet and show text only: adding the file is all it takes.
+
+Display 2's status monitor shows the next quest and
 the white crosshairs put out (`quest_hits` / `quest_crosshairs_needed`).

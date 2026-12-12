@@ -4,6 +4,7 @@
 [ext_resource type="FontFile" path="res://fonts/Wideg.ttf" id="2"]
 [ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_variable.gd" id="3"]
 [ext_resource type="Script" path="res://scripts/flash_label.gd" id="4"]
+[ext_resource type="Script" path="res://scripts/quest_image.gd" id="5"]
 
 [node name="quest_intro" type="Control"]
 layout_mode = 3
@@ -20,12 +21,18 @@ offset_bottom = 1080.0
 mouse_filter = 2
 color = Color(0, 0.05, 0.01, 0.85)
 
-[node name="Quest" type="Label" parent="."]
+[node name="Column" type="VBoxContainer" parent="."]
 layout_mode = 0
 offset_left = 60.0
-offset_top = 250.0
+offset_top = 40.0
 offset_right = 1860.0
-offset_bottom = 340.0
+offset_bottom = 1040.0
+mouse_filter = 2
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="Quest" type="Label" parent="Column"]
+layout_mode = 2
 theme_override_colors/font_color = Color(0.2, 1, 0.3, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 12
@@ -35,12 +42,18 @@ text = "NEW QUEST"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Name" type="Label" parent="."]
-layout_mode = 0
-offset_left = 60.0
-offset_top = 360.0
-offset_right = 1860.0
-offset_bottom = 560.0
+[node name="Picture" type="TextureRect" parent="Column"]
+custom_minimum_size = Vector2(0, 460)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("5")
+variable_name = "quest_next_image"
+fps = 10.0
+
+[node name="Name" type="Label" parent="Column"]
+layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 0.85, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 24
@@ -53,12 +66,8 @@ script = ExtResource("3")
 variable_name = "quest_next_name"
 initialize_empty = false
 
-[node name="Rules" type="Label" parent="."]
-layout_mode = 0
-offset_left = 60.0
-offset_top = 590.0
-offset_right = 1860.0
-offset_bottom = 680.0
+[node name="Rules" type="Label" parent="Column"]
+layout_mode = 2
 theme_override_colors/font_color = Color(0.2, 1, 0.3, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 10
@@ -71,12 +80,8 @@ script = ExtResource("3")
 variable_name = "quest_rules"
 initialize_empty = false
 
-[node name="GetReady" type="Label" parent="."]
-layout_mode = 0
-offset_left = 60.0
-offset_top = 740.0
-offset_right = 1860.0
-offset_bottom = 830.0
+[node name="GetReady" type="Label" parent="Column"]
+layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.6, 0.1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 10

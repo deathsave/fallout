@@ -114,9 +114,10 @@ class Quests(CrosshairMode):
         return QUESTS[self.player['quest_next'] % len(QUESTS)]
 
     def _set_next_name(self):
-        _, title, _, rules = self._next()
+        key, title, _, rules = self._next()
         self.player['quest_next_name'] = title
         self.player['quest_rules'] = rules
+        self.player['quest_next_image'] = key
 
     def _refresh(self, **kwargs):
         del kwargs

@@ -721,6 +721,14 @@ player_vars:
     quest_rules:
         initial_value: ""
         value_type: str
+    # their pictures in images/quests (scripts/quest_image.gd): the next
+    # quest's (the intro), and the running one's (the HUD)
+    quest_next_image:
+        initial_value: ""
+        value_type: str
+    quest_image:
+        initial_value: ""
+        value_type: str
     # the running quest's HUD (widgets/quest_hud.tscn): name, two lines of
     # progress, seconds left; a popup note; how the last one ended and
     # what it paid; quests completed this game

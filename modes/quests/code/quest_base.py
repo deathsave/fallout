@@ -13,7 +13,8 @@ class Quest(CrosshairMode):
 
     Display 1's quest HUD (widgets/quest_hud.tscn) shows the player
     variables quest_name, quest_info, quest_detail and quest_time; show()
-    sets the middle two. A quest ends with complete() or fail(), which post
+    sets the middle two. quest_image is the picture beside them, KEY unless
+    the quest changes it (scripts/quest_image.gd). A quest ends with complete() or fail(), which post
     quest_completed / quest_failed and then quest_ended; modes/quests moves
     the rotation on when it sees quest_ended. A quest stopped from outside
     (the ball ending, a multiball starting) posts quest_ended as it stops.
@@ -30,6 +31,7 @@ class Quest(CrosshairMode):
         self.time_left = self.TIME or 0
         self.watch_crosshairs()
         self.player['quest_name'] = self.TITLE
+        self.player['quest_image'] = self.KEY
         self.player['quest_time'] = self.time_left
         self.show('', '')
         self.machine.events.post('quest_started', quest=self.KEY)

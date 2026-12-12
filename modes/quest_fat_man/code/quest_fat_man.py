@@ -61,6 +61,7 @@ class FatMan(Quest):
         self.clear_lights()
         self.set_light(self.target, self.COLOR, 'fast')
         self.add_time(FIRE_TIME)
+        self.player['quest_image'] = 'mini_nuke'
         self.message('NUKE ARMED')
         self.machine.events.post('quest_fat_man_armed')
         self._show()
