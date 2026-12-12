@@ -324,9 +324,12 @@ widget_player:
     timer_vats_timer_tick{ticks==5}:
         vats_running_out:
             slide: vats_slide
+            target: display2
     vats_shots_hit:
         vats_running_out:
             action: remove
+            slide: vats_slide
+            target: display2
         # display 1: HIT! with the points just scored
         vats_hit:
             slide: base_slide

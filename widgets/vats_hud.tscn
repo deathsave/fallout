@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_widget.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/vats_hud.gd" id="2"]
-[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_variable.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/whole_number_variable.gd" id="3"]
 
 [node name="vats_hud" type="Control"]
 layout_mode = 3

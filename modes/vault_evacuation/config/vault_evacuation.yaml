@@ -151,12 +151,16 @@ widget_player:
     mode_vault_evacuation_started:
         vault_evacuation_status:
             slide: status_monitor
+            target: display2
     evac_ramps_rescued_complete:
         vault_seal_lit:
             slide: status_monitor
+            target: display2
     evac_super_collect:
         vault_seal_lit:
             action: remove
+            slide: status_monitor
+            target: display2
         vault_sealed:
             slide: base_slide
             priority: 10

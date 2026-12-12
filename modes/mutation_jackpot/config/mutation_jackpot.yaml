@@ -64,6 +64,7 @@ widget_player:
             slide: base_slide
         mutation_level:
             slide: mutation_multiball_clips
+            target: display2
     # JACKPOT! burst over display 1, with the amount just collected
     mutation_jackpot_collect:
         mutation_jackpot_collected:
@@ -83,13 +84,18 @@ widget_player:
             expire: 3s
         mutation_super_lit:
             action: remove
+            slide: mutation_multiball_clips
+            target: display2
     # display 2: the scoop is lit
     mutation_super_lit:
         mutation_super_lit:
             slide: mutation_multiball_clips
+            target: display2
     timer_mutation_super_timer_complete:
         mutation_super_lit:
             action: remove
+            slide: mutation_multiball_clips
+            target: display2
 
 # A hit on any ramp collects, then the jackpot resets. Posted in that order,
 # so the score is added before the value goes back to 0. Nothing to collect

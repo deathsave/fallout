@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_widget.gd" id="1"]
 [ext_resource type="FontFile" path="res://fonts/ShareTechMono-Regular.ttf" id="2"]
-[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_variable.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/whole_number_variable.gd" id="3"]
 
 ; modes/radio: a new song on Galaxy News Radio. Title and artist are the
 ; radio_now_playing event's args.
