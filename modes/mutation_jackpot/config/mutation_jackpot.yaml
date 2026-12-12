@@ -12,7 +12,7 @@
 #
 # Mutation levels: every collect mutates the player a level further, and
 # each level makes a spin worth more:
-#   MUTATED 500 -> GLOWING 1,000 -> FERAL 1,500 -> BEHEMOTH 2,500
+#   MUTATED 5,000 -> GLOWING 7,500 -> FERAL 10,000 -> BEHEMOTH 15,000
 # Collecting at BEHEMOTH also lights the scoop for 10 seconds for a SUPER
 # JACKPOT of three times the jackpot just collected.
 
@@ -238,7 +238,7 @@ variable_player:
             string: MUTATED
         mutation_spin_value:
             action: set
-            int: 500
+            int: 5000
     s_rspinner_active:
         mutation_jackpot:
             int: current_player.mutation_spin_value
@@ -251,7 +251,7 @@ variable_player:
             string: GLOWING
         mutation_spin_value:
             action: set
-            int: 1000
+            int: 7500
     mutation_level_feral:
         mutation_level:
             action: set
@@ -261,7 +261,7 @@ variable_player:
             string: FERAL
         mutation_spin_value:
             action: set
-            int: 1500
+            int: 10000
     mutation_level_behemoth:
         mutation_level:
             action: set
@@ -271,7 +271,7 @@ variable_player:
             string: BEHEMOTH
         mutation_spin_value:
             action: set
-            int: 2500
+            int: 15000
     mutation_super_lit:
         mutation_super:
             action: set

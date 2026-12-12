@@ -68,7 +68,7 @@ class TestMutationJackpot(test_mutation_multiball.TestMutationMultiball):
         self.start_mutation_multiball()
         self.assertEqual(0, self.jackpot())
         self.spin(5)
-        self.assertEqual(2500, self.jackpot())
+        self.assertEqual(25000, self.jackpot())
 
     def ramp(self, switch):
         score = self.machine.game.player.score
@@ -79,17 +79,17 @@ class TestMutationJackpot(test_mutation_multiball.TestMutationMultiball):
     def test_center_ramp_collects_and_resets(self):
         self.start_mutation_multiball()
         self.spin(3)
-        self.assertGreaterEqual(self.ramp('s_center_ramp'), 1500)
+        self.assertGreaterEqual(self.ramp('s_center_ramp'), 15000)
         self.assertEqual(0, self.jackpot())
         self.assertEqual(1, self.machine.game.player.mutation_jackpots_collected)
         # the JACKPOT! burst shows what was collected
-        self.assertEqual(1500, self.machine.game.player.last_mutation_jackpot)
+        self.assertEqual(15000, self.machine.game.player.last_mutation_jackpot)
 
     def test_every_ramp_collects(self):
         for ramp in ('s_left_ramp', 's_center_ramp', 's_right_ramp'):
             self.start_mutation_multiball() if ramp == 's_left_ramp' else None
             self.spin(3)
-            self.assertGreaterEqual(self.ramp(ramp), 1500, ramp)
+            self.assertGreaterEqual(self.ramp(ramp), 15000, ramp)
             self.assertEqual(0, self.jackpot(), ramp)
         self.assertEqual(3, self.machine.game.player.mutation_jackpots_collected)
 
@@ -102,7 +102,7 @@ class TestMutationJackpot(test_mutation_multiball.TestMutationMultiball):
         self.assertLessEqual(self.ramp('s_center_ramp'), 1000)
         self.assertEqual(1, self.machine.game.player.mutation_jackpots_collected)
         self.spin(4)
-        self.assertGreaterEqual(self.ramp('s_center_ramp'), 2000)
+        self.assertGreaterEqual(self.ramp('s_center_ramp'), 30000)
         self.assertEqual(2, self.machine.game.player.mutation_jackpots_collected)
 
     def test_ramp_without_multiball_collects_nothing(self):
@@ -138,9 +138,9 @@ class TestMutationJackpot(test_mutation_multiball.TestMutationMultiball):
 
     def test_each_collect_mutates_and_spins_grow(self):
         self.start_mutation_multiball()
-        for level, name, per_spin in ((1, 'GLOWING', 1000),
-                                      (2, 'FERAL', 1500),
-                                      (3, 'BEHEMOTH', 2500)):
+        for level, name, per_spin in ((1, 'GLOWING', 7500),
+                                      (2, 'FERAL', 10000),
+                                      (3, 'BEHEMOTH', 15000)):
             self.ramp('s_center_ramp') if level > 1 else self.collect()
             self.assertEqual((level, name), self.level())
             self.spin(2)
@@ -174,9 +174,9 @@ class TestMutationJackpot(test_mutation_multiball.TestMutationMultiball):
 
     def test_collect_at_behemoth_lights_the_super_at_the_scoop(self):
         self.reach_behemoth()
-        self.collect(spins=4)       # 4 x 2,500 = 10,000
+        self.collect(spins=4)       # 4 x 15,000 = 60,000
         self.assertTrue(self.machine.shots['mutation_super'].enabled)
-        self.assertEqual(30000, self.machine.game.player.mutation_super)
+        self.assertEqual(180000, self.machine.game.player.mutation_super)
         seen = set()
         for _ in range(4):
             self.advance_time_and_run(.1)
@@ -185,7 +185,7 @@ class TestMutationJackpot(test_mutation_multiball.TestMutationMultiball):
         before = self.machine.game.player.score
         self.hit_and_release_switch('s_scoop')
         self.advance_time_and_run(.1)
-        self.assertGreaterEqual(self.machine.game.player.score - before, 30000)
+        self.assertGreaterEqual(self.machine.game.player.score - before, 180000)
         self.assertEqual(1, self.machine.game.player.mutation_supers_collected)
         self.assertFalse(self.machine.shots['mutation_super'].enabled)
 

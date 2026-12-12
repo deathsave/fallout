@@ -585,7 +585,7 @@ player_vars:
         initial_value: ""
         value_type: str
     mutation_spin_value:
-        initial_value: 500
+        initial_value: 5000
     mutation_super:
         initial_value: 0
     # VATS target chase (modes/vats), shown on display 2
@@ -594,6 +594,9 @@ player_vars:
         value_type: str
     vats_last_chance:
         initial_value: 0
+    # what the next hit pays at a 100% hit chance
+    vats_hit_value:
+        initial_value: 100000
     vats_last_hit_score:
         initial_value: 0
     # full drops of the V-A-T-S bank toward starting VATS (0-1 of 2)
@@ -761,6 +764,13 @@ player_vars:
         initial_value: 0
     great_wars:
         initial_value: 0
+    # quests won since the last war, which make THE BOMB bigger, and the
+    # line about it on the war's intro
+    war_quests_won:
+        initial_value: 0
+    war_bomb_line:
+        initial_value: ""
+        value_type: str
     war_round:
         initial_value: 1
     war_total:

@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_widget.gd" id="1"]
 [ext_resource type="FontFile" path="res://fonts/Wideg.ttf" id="2"]
 [ext_resource type="Script" path="res://scripts/flash_label.gd" id="4"]
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_variable.gd" id="5"]
 
 [node name="great_war_intro" type="Control"]
 layout_mode = 3
@@ -64,12 +65,30 @@ text = "OCTOBER 23, 2077"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="Bomb" type="Label" parent="."]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 680.0
+offset_right = 1860.0
+offset_bottom = 770.0
+theme_override_colors/font_color = Color(1, 1, 0.85, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("2")
+theme_override_font_sizes/font_size = 44
+text = "8 QUESTS WON - THE BOMB 4,000,000"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("5")
+variable_name = "war_bomb_line"
+initialize_empty = false
+
 [node name="GetReady" type="Label" parent="."]
 layout_mode = 0
 offset_left = 60.0
-offset_top = 740.0
+offset_top = 800.0
 offset_right = 1860.0
-offset_bottom = 830.0
+offset_bottom = 890.0
 theme_override_colors/font_color = Color(1, 0.6, 0.1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 10

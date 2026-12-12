@@ -8,7 +8,8 @@ INTRO_MS = 4000
 # what each stage pays, times the round (1, 2, 3...)
 BOMB_HIT = 100000           # each crosshair in BOMBS FALL
 VAULT_DOOR = 500000         # the vault in VAULT DOORS
-GREAT_WAR = 2000000         # the scoop in THE BOMB
+GREAT_WAR = 2000000         # the scoop in THE BOMB...
+QUEST_WON = 250000          # ...plus this for each quest won for this war
 
 RED = 'FF2000'
 YELLOW = 'FFD000'
@@ -28,6 +29,9 @@ class GreatWar(CrosshairMode):
       3 THE BOMB     - the scoop crosshair flashes white; the scoop pays
                        the GREAT WAR jackpot and the next round starts
 
+    Every quest won since the last war (war_quests_won) adds QUEST_WON to
+    THE BOMB; the intro shows it.
+
     Display 1's war HUD shows war_stage, war_info and war_detail; jackpots
     set war_msg and post great_war_message. The mode ends when the
     multiball does (down to one ball) or the ball ends: great_war_ended
@@ -44,6 +48,9 @@ class GreatWar(CrosshairMode):
         self.stage = 0
         self.remaining = []
         self.watch_crosshairs()
+        won = player['war_quests_won']
+        player['war_bomb_line'] = '{} QUEST{} WON - THE BOMB {:,}'.format(
+            won, '' if won == 1 else 'S', self._bomb())
         self._hud('THE GREAT WAR', 'OCTOBER 23, 2077', '')
         self.delay.add(INTRO_MS, self._go, name='great_war_intro')
 
@@ -82,7 +89,7 @@ class GreatWar(CrosshairMode):
         self.set_light('cross5', WHITE, 'fast')
         self.machine.events.post('great_war_stage', stage=3)
         self._hud('THE BOMB', 'SHOOT THE SCOOP',
-                  'GREAT WAR {:,}'.format(self._value(GREAT_WAR)))
+                  'GREAT WAR {:,}'.format(self._bomb()))
 
     def crosshair_hit(self, cross):
         if self.stage == 1 and cross in self.remaining:
@@ -100,7 +107,7 @@ class GreatWar(CrosshairMode):
             self._the_bomb()
         elif self.stage == 3 and cross == 'cross5':
             self.burst(cross, WHITE)
-            self._jackpot(self._value(GREAT_WAR), 'GREAT WAR', 'great_war')
+            self._jackpot(self._bomb(), 'GREAT WAR', 'great_war')
             self.player['war_round'] += 1
             self._bombs_fall()
 
@@ -108,6 +115,10 @@ class GreatWar(CrosshairMode):
 
     def _value(self, base):
         return base * self.player['war_round']
+
+    def _bomb(self):
+        return self._value(
+            GREAT_WAR + QUEST_WON * self.player['war_quests_won'])
 
     def _jackpot(self, points, text, kind):
         player = self.player
@@ -131,6 +142,7 @@ class GreatWar(CrosshairMode):
         if player is None:
             return
         player['quests_played'] = 0
+        player['war_quests_won'] = 0
         player['great_war_lit'] = 0
         player['great_wars'] += 1
         self.machine.events.post('great_war_ended',

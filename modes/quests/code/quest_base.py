@@ -91,6 +91,7 @@ class Quest(CrosshairMode):
         self.player['quest_last_award'] = award
         self.player['quest_result'] = result
         self.player['quests_completed'] += 1
+        self.player['war_quests_won'] += 1      # a bigger BOMB (great_war)
         self._finale('hit_ripple')
         self.machine.events.post('quest_completed', quest=self.KEY,
                                  award=award)

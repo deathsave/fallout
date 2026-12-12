@@ -30,7 +30,10 @@ so the vault's balls go first, `shoot_again: 20s`).
 | --- | --- | --- | --- |
 | 1 BOMBS FALL | all 7 crosshairs, red | each crosshair once | 100,000 |
 | 2 VAULT DOORS | `cross3`, yellow | vault (`balldevice_bd_lock_ball_entered`) | 500,000 |
-| 3 THE BOMB | `cross5`, white | scoop | 2,000,000 |
+| 3 THE BOMB | `cross5`, white | scoop | 2,000,000 + 250,000 x `war_quests_won` |
+
+`war_quests_won` counts the quests won since the last war (`Quest.complete`
+adds 1); the intro shows it and what THE BOMB pays (`war_bomb_line`).
 
 After stage 3, `war_round` goes up by 1 and stage 1 starts again. Every
 jackpot is scored with `source=great_war`, adds to `war_total`, sets
@@ -57,6 +60,6 @@ Ending
 ------
 
 The mode stops on `multiball_great_war_multiball_ended` (down to one ball)
-or `ball_will_end`. It then sets `quests_played` and `great_war_lit` back to
-0, adds 1 to `great_wars` and posts `great_war_ended` (`total`, `rounds`);
+or `ball_will_end`. It then sets `quests_played`, `war_quests_won` and
+`great_war_lit` back to 0, adds 1 to `great_wars` and posts `great_war_ended` (`total`, `rounds`);
 `quests.yaml` shows `great_war_over` with the total.

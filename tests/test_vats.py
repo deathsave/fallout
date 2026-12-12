@@ -248,13 +248,13 @@ class TestVats(BallHelpers):
         self.drop_all()
         before = self.score()
         paid = 0
-        for _ in range(3):
+        for value in (1000, 1500, 2000):   # per % of hit chance
             self.hit_lit()
-            paid += self.machine.game.player.vats_last_chance * 1000
+            paid += self.machine.game.player.vats_last_chance * value
             self.advance_time_and_run(25)  # each hit beats its own timer
         self.assertModeRunning('vats')
         self.hit_lit()
-        paid += self.machine.game.player.vats_last_chance * 1000
+        paid += self.machine.game.player.vats_last_chance * 2500
         self.assertEqual(4, self.vats_hits())
         # plus 50,000 for the P of S.P.E.C.I.A.L. (the first VATS)
         self.assertEqual(before + paid + 200000 + 50000, self.score())
@@ -266,6 +266,7 @@ class TestVats(BallHelpers):
         self.drop_all()
         self.assertModeRunning('vats')
         self.assertEqual(0, self.vats_hits())
+        self.assertEqual(100000, self.machine.game.player.vats_hit_value)
 
     def test_timer_runs_out(self):
         self.start_game_and_plunge()

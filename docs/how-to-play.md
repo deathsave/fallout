@@ -87,10 +87,23 @@ The **right spinner** is radioactive. Every **10 spins** adds a level to your
 **rad meter**. Fill all **10 levels** and you mutate: **Mutation Multiball**
 starts with 2 balls.
 
-During Mutation Multiball every right spinner spin adds **500** to the
-**mutation jackpot**. Shoot the **center ramp** to collect it; the center
-crosshair flashes red while there's a jackpot waiting. After you collect it,
-build it back up with the right spinner before the ramp pays again.
+During Mutation Multiball every right spinner spin builds the **mutation
+jackpot**. Shoot any of the **three ramps** to collect it; their crosshairs
+flash orange while there's a jackpot waiting. After you collect it, build it
+back up with the right spinner before a ramp pays again.
+
+Every jackpot you collect mutates you a level further, and spins are worth
+more:
+
+| Level | Each spin |
+| --- | --- |
+| Mutated | 5,000 |
+| Glowing | 7,500 |
+| Feral | 10,000 |
+| Behemoth | 15,000 |
+
+Collect a jackpot as a **Behemoth** and the **scoop** lights for 10 seconds:
+a **super jackpot** of three times what you just collected.
 
 Meds and Stim Packs
 -------------------
@@ -111,12 +124,16 @@ ball** to start **Vault Multiball** with 3 balls.
 V.A.T.S.
 --------
 
-Knock down all four **V-A-T-S drop targets** to enter V.A.T.S.
+Knock down all four **V-A-T-S drop targets** twice to enter V.A.T.S. (they
+reset after the first time, and your progress carries over between balls).
 
-- One of the seven **crosshair shots** lights red, at random. You have
-  **30 seconds** to hit it.
-- Each hit scores **10,000**, resets the timer and lights a different
-  crosshair.
+- One of the seven **crosshair shots** lights amber, at random, then **hops**
+  to the next shot along every few seconds. You have **30 seconds** to hit it.
+- Your **hit chance** starts at 95% and falls to 20%. A hit scores that % of
+  the hit's value, so be quick.
+- Every hit is worth more: up to **100,000**, then **150,000**, **200,000**
+  and **250,000**. It also resets the timer, lights a different crosshair and
+  speeds up the hops.
 - Make **4 hits** to complete V.A.T.S. for **200,000**.
 - Run out of time and V.A.T.S. ends.
 - **Every drain is saved** while V.A.T.S. runs.
@@ -200,7 +217,8 @@ the **scoop** to start it. The ball is held for the intro, then it's a
 2. **Vault Doors** - the vault crosshair flashes yellow. Get a ball into
    the vault: 500,000.
 3. **The Bomb** - the scoop crosshair flashes white. Shoot the scoop for the
-   **GREAT WAR** jackpot: 2,000,000.
+   **GREAT WAR** jackpot: 2,000,000, plus **250,000 for every quest you
+   won** on the way here.
 
 Then the bombs fall again, and every round is worth more: round 2 pays
 double, round 3 triple. The war lasts until you're down to one ball, and
@@ -278,12 +296,13 @@ Scoring
 | Slingshots | 250 |
 | V-A-T-S drop targets | 200 |
 | Outlanes | 150 |
-| V.A.T.S. crosshair hit | 10,000 |
+| V.A.T.S. crosshair hit | your hit chance % of 100,000, 150,000, 200,000, 250,000 |
 | V.A.T.S. complete | 200,000 |
 | Creature Hunt hit | 20,000-120,000, by creature |
 | Creature Hunt kill | 50,000-300,000 bounty, by creature |
-| Mutation jackpot | 500 per right spinner spin, collected on the center ramp |
+| Mutation jackpot | 5,000-15,000 per right spinner spin, by level, collected on any ramp |
+| Mutation super jackpot | 3 times the jackpot just collected |
 | Quests | see [Quests](#quests) |
-| The Great War | 100,000 / 500,000 / 2,000,000, times the round |
+| The Great War | 100,000 / 500,000 / 2,000,000 + 250,000 per quest won, times the round |
 | S.P.E.C.I.A.L. letter | 50,000 |
 | Hoover Dam | 100,000-700,000 a letter, 3,000,000 super, times the round |

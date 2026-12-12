@@ -2,13 +2,16 @@ V.A.T.S.
 ========
 
 `modes/vats/config/vats.yaml` (priority 200) starts when all four V-A-T-S drop
-targets are down (`drop_target_bank_vats_down`).
+targets have been knocked down twice (`vats_bank_counter` in base).
 
 - One of seven crosshair shots is lit at random (`random_event_player`, never
   the same one twice in a row). Only the lit shot counts, and its crosshair
-  insert shows red.
-- `vats_timer` counts down from 30 seconds. A hit scores 10,000, resets the
-  timer and lights a different crosshair.
+  insert shows amber. It hops to the next shot along every 4 seconds
+  (`vats_hop_timer`), faster after each hit.
+- `vats_timer` counts down from 30 seconds. A hit resets the timer and lights
+  a different crosshair.
+- A hit scores the hit chance (`vats_chance_timer`, 95% down to 20%) of
+  `vats_hit_value`: 100,000, then 50,000 more for each hit.
 - `vats_hit_count` completes after 4 hits and posts
   `vats_shots_hit_complete`: 200,000 points, and the mode stops.
 - The mode also stops when the timer runs out.

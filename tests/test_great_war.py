@@ -94,6 +94,29 @@ class TestGreatWar(QuestHelpers):
         self.hit('cross1')
         self.assertEqual(3400000, self.player().war_total)
 
+    def test_each_quest_won_makes_the_bomb_bigger(self):
+        self.start_play()
+        self.start_quest('fat_man')
+        self.machine.modes['quest_fat_man'].complete(0)
+        self.advance_time_and_run(1)
+        self.assertEqual(1, self.player().war_quests_won)
+        self.light_war()                    # a quest played but not won
+        self.assertEqual(1, self.player().war_quests_won)
+        self.scoop()
+        self.assertEqual('1 QUEST WON - THE BOMB 2,250,000',
+                         self.player().war_bomb_line)
+        self.advance_time_and_run(15)
+        for i in range(1, 8):
+            self.hit('cross%d' % i)
+        self.hit('cross3')
+        self.assertEqual('GREAT WAR 2,250,000', self.player().war_detail)
+        self.hit('cross5')
+        self.assertEqual(700000 + 500000 + 2250000, self.player().war_total)
+        # the next war starts from quests won after this one
+        self.war().stop()
+        self.advance_time_and_run(1)
+        self.assertEqual(0, self.player().war_quests_won)
+
     def test_nothing_else_starts_during_the_war(self):
         self.start_war()
         self.assertFalse(self.machine.multiball_locks.v_lock.enabled)

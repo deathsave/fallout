@@ -11,6 +11,7 @@
 #   1 BOMBS FALL   all 7 crosshairs flash red: each hit   100,000
 #   2 VAULT DOORS  the vault crosshair flashes yellow:    500,000
 #   3 THE BOMB     the scoop crosshair flashes white:   2,000,000
+#                  + 250,000 for each quest won since the last war
 #
 # The war ends when the multiball does, and its total is shown. Then the
 # quests count towards the next war from 0. The code is

@@ -9,8 +9,10 @@
 # hops up: 4s, then 3.2s, 2.3s and 1.5s per hop.
 #
 # Hit chance: a fresh target starts at 95% and drops to 20% over 30
-# seconds; a hit scores that % of 100,000, so a quick hit pays more. Each
-# crosshair is a body part (display 2 shows it with the chance).
+# seconds; a hit scores that % of the hit's value, so a quick hit pays
+# more. The value goes up with every hit: 100,000, then 150,000, 200,000
+# and 250,000 (vats_hit_value). Each crosshair is a body part (display 2
+# shows it with the chance, and the value).
 #
 # A hit also restarts the 30 second clock and lights a new random target.
 # Four hits complete VATS for 200,000; letting the clock run out ends it.
@@ -255,10 +257,14 @@ variable_player:
         vats_hits:
             action: set
             int: 0
-    # the hit chance (%) of 100,000
+        vats_hit_value:
+            action: set
+            int: 100000
+    # the hit chance (%) of the hit's value, which then goes up for the
+    # next one (last, so everything here reads this hit's value)
     vats_shots_hit:
         score:
-            int: device.timers.vats_chance_timer.ticks * 1000
+            int: device.timers.vats_chance_timer.ticks * current_player.vats_hit_value // 100
         vats_hits: 1
         vats_last_chance:
             action: set
@@ -266,7 +272,8 @@ variable_player:
         # what the HIT! burst shows
         vats_last_hit_score:
             action: set
-            int: device.timers.vats_chance_timer.ticks * 1000
+            int: device.timers.vats_chance_timer.ticks * current_player.vats_hit_value // 100
+        vats_hit_value: 50000
     # each crosshair is a body part
     vats_light_cross1:
         vats_target_name:
