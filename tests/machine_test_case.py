@@ -16,8 +16,14 @@ class FalloutMachineTestCase(MpfMachineTestCase):
     built into MPF core, so we skip that mock entirely.
     """
 
+    # the Mysterious Stranger (modes/stranger) turns up at random on ramps
+    # and the scoop, paying 100,000+: off unless a test wants him, so he
+    # can't throw other tests' scores
+    STRANGER_CHANCE = 0.0
+
     def setUp(self):
         MpfTestCase.setUp(self)
+        self.machine.modes['stranger'].chance = self.STRANGER_CHANCE
 
     def get_config_file(self):
         return 'config.yaml'

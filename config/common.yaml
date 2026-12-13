@@ -664,6 +664,12 @@ player_vars:
         value_type: str
     alphas_killed:
         initial_value: 0
+    # the Mysterious Stranger (modes/stranger): what he paid last time, and
+    # how many times he's turned up this game
+    stranger_value:
+        initial_value: 0
+    strangers_met:
+        initial_value: 0
     # perk roulette (modes/perks): the running perk, what it does, seconds
     # left, and how many perks this game
     perk_name:
@@ -862,6 +868,7 @@ modes:
     - radstorm
     - creature_hunt
     - deathclaw
+    - stranger
     - quests
     - quest_hack
     - quest_lockpick

@@ -1,0 +1,44 @@
+#config_version=6
+##! mode: stranger
+#
+# THE MYSTERIOUS STRANGER - a rare surprise (modes/stranger/code/
+# stranger.py). Any of the three ramps or the scoop has a 1 in 20 chance
+# of bringing him out. He pays twice what that shot scored, on top of it,
+# so the shot is worth triple; never less than 100,000. After he's been,
+# he won't turn up again for 60 seconds. He stays away from the Great War
+# and the Battle of Hoover Dam.
+#
+# (Not the same as the perk roulette's MYSTERIOUS STRANGER perk, which
+# pays a flat 100,000.)
+
+mode:
+    start_events: ball_started
+    priority: 170
+    code: stranger.Stranger
+
+# display 1: his card and what he paid
+widget_player:
+    stranger_appeared:
+        stranger_appeared:
+            slide: base_slide
+            priority: 13
+            expire: 2500ms
+
+sound_player:
+    stranger_appeared:
+        gat:
+            action: play
+            bus: sfx
+
+show_player:
+    stranger_appeared:
+        hit_gunfire:
+            loops: 0
+            priority: 150
+            show_tokens:
+                color: FFD060
+        hit_ripple:
+            loops: 0
+            priority: 150
+            show_tokens:
+                color: FFD060

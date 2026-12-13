@@ -196,6 +196,15 @@ and the next one starts back at full health.
 During the fight the 3-bank doesn't spin the perk roulette. A multiball
 starting ends the fight.
 
+The Mysterious Stranger
+-----------------------
+
+Every shot up a **ramp** or into the **scoop** has a small chance (**1 in
+20**) of bringing out the **Mysterious Stranger**. He pays **twice** what that
+shot scored on top of it, so the shot is worth **triple**, and never less than
+**100,000**. Once he's been, he won't turn up again for a minute. He stays
+away from the Great War and the Battle of Hoover Dam.
+
 Quests
 ------
 
