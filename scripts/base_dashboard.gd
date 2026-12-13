@@ -7,9 +7,12 @@ extends Control
 ## out, or the armor comes off with the ball, the HUD strip comes back.
 ## Later engages switch straight to the dashboard (no clip): the
 ## power_armor_suited player variable holds for the rest of the game.
+## The cycling bg images (scripts/background_cycler.gd) show only while the
+## armor is off.
 
 @export var hud_strip: CanvasItem
 @export var power_armor_ui: CanvasItem
+@export var backgrounds: CanvasItem
 
 const SUIT_UP_CLIP := "res://animations/power_armor_suit_up"
 
@@ -27,3 +30,5 @@ func _process(_delta: float) -> void:
 		and str(player.get("state_machine_fusion_core", "")) == "armor"
 	power_armor_ui.visible = worn
 	hud_strip.visible = not worn
+	if backgrounds:
+		backgrounds.visible = not worn

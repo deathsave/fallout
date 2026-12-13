@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" path="res://images/fallout_hud_lower.png" id="6"]
 [ext_resource type="Script" path="res://scripts/base_dashboard.gd" id="7"]
 [ext_resource type="Script" path="res://scripts/core_gauge.gd" id="8"]
+[ext_resource type="Script" path="res://scripts/background_cycler.gd" id="9"]
 
 [sub_resource type="Gradient" id="Gradient_fade"]
 offsets = PackedFloat32Array(0, 0.45, 1)
@@ -35,7 +36,15 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 color = Color(0, 0, 0, 1)
 
+[node name="Backgrounds" type="Control" parent="."]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+script = ExtResource("9")
+
 [node name="Nuke" type="TextureRect" parent="."]
+visible = false
 layout_mode = 0
 offset_left = -496.0
 offset_top = -276.0
@@ -86,7 +95,7 @@ mouse_filter = 2
 texture = ExtResource("6")
 expand_mode = 1
 
-[node name="Dashboard" type="Control" parent="." node_paths=PackedStringArray("hud_strip", "power_armor_ui")]
+[node name="Dashboard" type="Control" parent="." node_paths=PackedStringArray("hud_strip", "power_armor_ui", "backgrounds")]
 layout_mode = 0
 offset_right = 10.0
 offset_bottom = 10.0
@@ -94,6 +103,7 @@ mouse_filter = 2
 script = ExtResource("7")
 hud_strip = NodePath("../Hud")
 power_armor_ui = NodePath("../FalloutUi")
+backgrounds = NodePath("../Backgrounds")
 
 [node name="Score" type="Label" parent="."]
 layout_mode = 0
