@@ -347,3 +347,33 @@ count_var = "hunt_spins"
 goal_var = "hunt_spins_needed"
 default_goal = 30
 template = "%s/%s"
+
+[node name="AlphaLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 1500.0
+offset_top = 30.0
+offset_right = 1880.0
+offset_bottom = 100.0
+theme_override_colors/font_color = Color(0, 0.6, 0, 1)
+theme_override_fonts/font = ExtResource("2")
+theme_override_font_sizes/font_size = 60
+text = "ALPHA"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Alpha" type="Label" parent="."]
+layout_mode = 0
+offset_left = 1500.0
+offset_top = 95.0
+offset_right = 1880.0
+offset_bottom = 215.0
+theme_override_colors/font_color = Color(0.2, 1, 0.2, 1)
+theme_override_fonts/font = ExtResource("2")
+theme_override_font_sizes/font_size = 100
+text = "0/3"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("3")
+variable_name = "alpha_drops"
+template_string = "%s/3"
+initialize_empty = false
