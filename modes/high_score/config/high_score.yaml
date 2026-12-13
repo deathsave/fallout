@@ -7,7 +7,9 @@ mode:
   use_wait_queue: true
 high_score:
   _overwrite: true
-  enter_initials_timeout: 90
+  # seconds each player gets for their initials; the countdown on the slide
+  # (Countdown in slides/high_score.tscn) must say the same
+  enter_initials_timeout: 120
   award_slide_display_time: 6s
   # define your high score categories and the awards
   categories: !!omap

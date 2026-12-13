@@ -342,6 +342,14 @@ of their score (a score of 1,234,550 is **50**). A number rolls on the main
 monitor and lands. If it's yours, it's a **MATCH - FREE GAME**. Each
 player has about a 1 in 10 chance.
 
+High Scores
+-----------
+
+A score good enough for the high score table asks for your **initials**: the
+flippers move along the letters and Start picks one (END when you're done).
+You get **2 minutes**, counting down at the top right of the main monitor; it
+turns red for the last 10 seconds. Run out of time and the score isn't saved.
+
 Scoring
 -------
 
