@@ -1,0 +1,287 @@
+#config_version=6
+##! mode: deathclaw
+#
+# DEATHCLAW ALPHA - a boss fight on the 3-bank drop targets. Every 3 full
+# drops of the 3-bank (counted per player across balls by
+# alpha_drop_counter in base) brings the Alpha out. The bank still spins
+# the perk roulette as usual, except during the fight.
+#
+# The 3-bank is the Alpha's armor:
+#   1. Knock all three targets down: its armor cracks and the three ramps
+#      flash red for a few seconds (the "window").
+#   2. Hit a ramp inside the window to wound it. The bank is back up by
+#      then (it resets itself), so it's back to step 1.
+#   3. Miss the window and the armor grows back: back to step 1, no wound.
+# The window is 4 seconds plus 2 a remaining HP, so it shrinks as the
+# Alpha weakens: 10, 8, then 6 seconds for a 3 HP Alpha.
+#
+# The fight has a 60 second clock; each wound adds 10 (up to 60). Take
+# the last of its HP to kill it for the bounty; run out of time (or drain)
+# and it gets away, and the next one starts over at full HP.
+#
+# Each kill makes the next Alpha tougher (per player, kept across balls):
+#
+#   alpha_level  HP  wound     bounty      caps
+#   0            3   250,000   1,000,000   25
+#   1            4   500,000   2,000,000   50
+#   2+           5   750,000   3,000,000   75
+#
+# A multiball or a wizard mode starting ends the fight the same way as
+# running out of time (they use the ramps for their jackpots).
+
+mode:
+    start_events: logicblock_alpha_drop_counter_complete
+    stop_events: alpha_killed, alpha_escaped,
+        multiball_mutation_multiball_started,
+        multiball_mutation_vault_multiball_started,
+        multiball_vault_multiball_started,
+        mode_great_war_started, mode_hoover_dam_started
+    priority: 165
+
+timers:
+    # seconds left in the fight; each wound adds 10, up to 60
+    alpha_timer:
+        start_value: 60
+        end_value: 0
+        direction: down
+        tick_interval: 1s
+        max_value: 60
+        start_running: true
+        control_events:
+            - event: alpha_wounded
+              action: add
+              value: 10
+    # seconds since the armor cracked; at alpha_window it grows back
+    alpha_window_timer:
+        start_value: 0
+        end_value: 60
+        direction: up
+        tick_interval: 1s
+        start_running: false
+        control_events:
+            - event: alpha_armor_cracked
+              action: restart
+            - event: alpha_wounded
+              action: stop
+            - event: alpha_armor_regrown
+              action: stop
+
+shot_profiles:
+    alpha_ramp:
+        states:
+            - name: lit
+              show: alpha_ramp_lit
+        advance_on_hit: false
+        show_when_disabled: false
+
+# the three ramps: lit only while the armor is cracked
+shots:
+    alpha_left_ramp:
+        switch: s_left_ramp
+        profile: alpha_ramp
+        persist_enable: false
+        start_enabled: false
+        enable_events: alpha_armor_cracked
+        disable_events: alpha_wounded, alpha_armor_regrown
+        show_tokens:
+            crosshair: cross2
+    alpha_center_ramp:
+        switch: s_center_ramp
+        profile: alpha_ramp
+        persist_enable: false
+        start_enabled: false
+        enable_events: alpha_armor_cracked
+        disable_events: alpha_wounded, alpha_armor_regrown
+        show_tokens:
+            crosshair: cross4
+    alpha_right_ramp:
+        switch: s_right_ramp
+        profile: alpha_ramp
+        persist_enable: false
+        start_enabled: false
+        enable_events: alpha_armor_cracked
+        disable_events: alpha_wounded, alpha_armor_regrown
+        show_tokens:
+            crosshair: cross6
+
+shot_groups:
+    alpha_ramps:
+        shots: alpha_left_ramp, alpha_center_ramp, alpha_right_ramp
+
+# the Alpha's HP: the wound that takes the last of it kills it
+counters:
+    alpha_wound_counter:
+        count_events: alpha_wounded
+        count_complete_value: current_player.alpha_hp_max
+        events_when_complete: alpha_killed
+
+event_player:
+    # the whole bank down while the armor is whole: it cracks
+    drop_target_bank_3bank_down{current_player.alpha_cracked==0}: alpha_armor_cracked
+    alpha_ramps_hit: alpha_wounded
+    timer_alpha_window_timer_tick{ticks>=current_player.alpha_window}: alpha_armor_regrown
+    timer_alpha_timer_complete: alpha_escaped
+
+variable_player:
+    # this Alpha, from how many this player has killed (alpha_level)
+    mode_deathclaw_started:
+        alpha_wound_value:
+            action: set
+            int: (current_player.alpha_level + 1) * 250000
+        alpha_bounty:
+            action: set
+            int: (current_player.alpha_level + 1) * 1000000
+        alpha_time:
+            action: set
+            int: 60
+        alpha_cracked:
+            action: set
+            int: 0
+        alpha_window_left:
+            action: set
+            int: 0
+        alpha_msg:
+            action: set
+            string: DROP ITS ARMOR
+    mode_deathclaw_started{current_player.alpha_level==0}:
+        alpha_hp_max:
+            action: set
+            int: 3
+        alpha_hp:
+            action: set
+            int: 3
+    mode_deathclaw_started{current_player.alpha_level==1}:
+        alpha_hp_max:
+            action: set
+            int: 4
+        alpha_hp:
+            action: set
+            int: 4
+    mode_deathclaw_started{current_player.alpha_level>=2}:
+        alpha_hp_max:
+            action: set
+            int: 5
+        alpha_hp:
+            action: set
+            int: 5
+    alpha_armor_cracked:
+        alpha_cracked:
+            action: set
+            int: 1
+        # 4 seconds plus 2 a remaining HP
+        alpha_window:
+            action: set
+            int: 4 + 2 * current_player.alpha_hp
+        alpha_window_left:
+            action: set
+            int: 4 + 2 * current_player.alpha_hp
+        alpha_msg:
+            action: set
+            string: HIT A RAMP!
+    timer_alpha_window_timer_tick:
+        alpha_window_left:
+            action: set
+            int: current_player.alpha_window - ticks
+    alpha_armor_regrown:
+        alpha_cracked:
+            action: set
+            int: 0
+        alpha_window_left:
+            action: set
+            int: 0
+        alpha_msg:
+            action: set
+            string: DROP ITS ARMOR
+    alpha_wounded:
+        score: current_player.alpha_wound_value
+        alpha_hp: -1
+        alpha_cracked:
+            action: set
+            int: 0
+        alpha_window_left:
+            action: set
+            int: 0
+        alpha_msg:
+            action: set
+            string: DROP ITS ARMOR
+    timer_alpha_timer_tick:
+        alpha_time:
+            action: set
+            int: ticks
+    timer_alpha_timer_time_added:
+        alpha_time:
+            action: set
+            int: ticks
+    # the bounty (the burst and its sound are in base, since this mode
+    # stops on this event); the next Alpha is tougher
+    alpha_killed:
+        score: current_player.alpha_bounty
+        caps_collected: current_player.alpha_bounty // 40000
+        alphas_killed: 1
+    alpha_killed{current_player.alpha_level<2}:
+        alpha_level: 1
+
+shows:
+    # the ramps while the armor is cracked: a fast, hard red flash
+    alpha_ramp_lit:
+        - duration: 120ms
+          lights:
+              (crosshair): FF0000
+        - duration: 120ms
+          lights:
+              (crosshair): off
+
+# display 1: the Alpha, its HP, what to shoot and the clock, for as long
+# as the fight lasts (this mode's widget, so it goes with it)
+widget_player:
+    mode_deathclaw_started:
+        deathclaw_hud:
+            slide: base_slide
+            priority: 6
+    alpha_armor_cracked:
+        deathclaw_cracked:
+            slide: base_slide
+            priority: 10
+            expire: 1500ms
+    # a wound that doesn't kill it (the kill has its own burst, in base)
+    logicblock_alpha_wound_counter_hit{remaining>0}:
+        deathclaw_wounded:
+            slide: base_slide
+            priority: 10
+            expire: 1500ms
+
+sound_player:
+    mode_deathclaw_started:
+        quest_start:
+            action: play
+            bus: sfx
+        claw_injured:
+            action: play
+            bus: voice
+    alpha_armor_cracked:
+        vault_door:
+            action: play
+            bus: sfx
+    alpha_wounded:
+        hunt_hit:
+            action: play
+            bus: sfx
+    logicblock_alpha_wound_counter_hit{remaining>0}:
+        claw_injured:
+            action: play
+            bus: voice
+
+show_player:
+    # the armor cracking: a ripple out from the bank
+    alpha_armor_cracked:
+        hit_ripple:
+            loops: 0
+            priority: 50
+            show_tokens:
+                color: FF2000
+    alpha_wounded:
+        hit_gunfire:
+            loops: 0
+            priority: 40
+            show_tokens:
+                color: FF2000

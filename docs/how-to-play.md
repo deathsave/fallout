@@ -21,7 +21,8 @@ Galaxy News Radio
 
 The radio plays through every ball: 14 songs from the wasteland's
 airwaves, shuffled. Each new song shows its title and artist at the bottom
-left of the main monitor. When V.A.T.S., a Creature Hunt, a quest, a
+left of the main monitor. When V.A.T.S., a Creature Hunt, the Deathclaw
+Alpha, a quest, a
 Radstorm or a multiball starts, the combat music takes over (the Great War
 and the Battle of Hoover Dam have their own), and when it's over the song carries on where it left off.
 
@@ -167,6 +168,33 @@ Every kill sends a tougher creature next time:
 
 After that it's Deathclaws all the way down. Your kills and the spins to the
 next hunt are on the second monitor.
+
+Deathclaw Alpha
+---------------
+
+Every **3 full drops** of the **3-bank** drop targets brings out the
+**Deathclaw Alpha**. Your drops carry over from ball to ball.
+
+The 3-bank is its **armor**, and you have **60 seconds** to bring it down:
+
+1. Knock down **all three** drop targets. Its armor **cracks** and the
+   **three ramps flash red**.
+2. Hit **any ramp** while they're flashing to **wound** it.
+3. Too slow and the armor **grows back**: drop the bank again.
+
+The ramps stay lit for **10 seconds** at first, then **8**, then **6**: the
+weaker it gets, the faster you have to be. Each wound adds **10 seconds** to
+the clock. Take its last HP to **kill** it; run out of time and it retreats,
+and the next one starts back at full health.
+
+| Alpha | HP | Each wound | Bounty |
+| --- | --- | --- | --- |
+| 1st | 3 | 250,000 | 1,000,000 + 25 caps |
+| 2nd | 4 | 500,000 | 2,000,000 + 50 caps |
+| 3rd and after | 5 | 750,000 | 3,000,000 + 75 caps |
+
+During the fight the 3-bank doesn't spin the perk roulette. A multiball
+starting ends the fight.
 
 Quests
 ------

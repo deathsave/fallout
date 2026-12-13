@@ -132,6 +132,18 @@ widget_player:
             slide: base_slide
             priority: 10
             expire: 2s
+    # Deathclaw Alpha kill / escape: here in base, since the fight stops on
+    # these events
+    alpha_killed:
+        deathclaw_killed:
+            slide: base_slide
+            priority: 10
+            expire: 3500ms
+    alpha_escaped:
+        deathclaw_escaped:
+            slide: base_slide
+            priority: 10
+            expire: 2500ms
     # VATS complete: here in base, since VATS itself stops on this event
     vats_shots_hit_complete:
         vats_complete:
@@ -314,6 +326,15 @@ variable_player:
             int: count
     logicblock_hunt_spin_counter_complete:
         hunt_spins:
+            action: set
+            int: 0
+    # full 3-bank drops toward the next Deathclaw Alpha (modes/deathclaw)
+    logicblock_alpha_drop_counter_hit:
+        alpha_drops:
+            action: set
+            int: count
+    logicblock_alpha_drop_counter_complete:
+        alpha_drops:
             action: set
             int: 0
     # bank drops toward VATS, shown on display 2 (status_monitor). The hit
@@ -694,6 +715,14 @@ sound_player:
         claw_death:
             action: play
             bus: voice
+    # Deathclaw Alpha (modes/deathclaw stops on these events)
+    alpha_killed:
+        blaster:
+            action: play
+            bus: sfx
+        claw_death:
+            action: play
+            bus: voice
     v_hit:
         vats:
             action: play
@@ -754,6 +783,18 @@ counters:
         count_interval: 1
         # 30, or 15 while Percepti-Bobble runs (modes/perks)
         count_complete_value: current_player.hunt_spins_needed
+        persist_state: true
+        reset_on_complete: true
+        disable_on_complete: false
+
+    # Deathclaw Alpha (modes/deathclaw): every 3 full drops of the 3-bank
+    # brings out the Alpha. Kept per player from ball to ball; drops don't
+    # count during the fight, a multiball or a wizard mode.
+    alpha_drop_counter:
+        count_events: drop_target_bank_3bank_down{not mode.deathclaw.active and not mode.great_war.active and not mode.hoover_dam.active and not mode.mutation_jackpot.active and not mode.vault_evacuation.active}
+        starting_count: 0
+        count_interval: 1
+        count_complete_value: 3
         persist_state: true
         reset_on_complete: true
         disable_on_complete: false
@@ -1480,6 +1521,22 @@ show_player:
             priority: 150
             show_tokens:
                 color: 33FF55
+    alpha_killed:
+        hit_ripple:
+            loops: 0
+            priority: 150
+            show_tokens:
+                color: FF2000
+        hit_slings:
+            loops: 0
+            priority: 150
+            show_tokens:
+                color: FF2000
+        hit_slash:
+            loops: 0
+            priority: 150
+            show_tokens:
+                color: FF2000
     hunt_creature_killed:
         hit_ripple:
             loops: 0

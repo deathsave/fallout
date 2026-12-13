@@ -37,6 +37,7 @@ MODE_MUSIC = (
     ('mutation_jackpot', 'combat_ready'),
     ('vault_evacuation', 'combat_ready'),
     ('creature_hunt', 'combat_ready'),
+    ('deathclaw', 'combat_ready'),
     ('radstorm', 'combat_ready'),
 ) + tuple((mode, 'combat_ready') for mode in QUEST_MODES)
 

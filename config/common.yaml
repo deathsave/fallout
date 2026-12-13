@@ -634,6 +634,36 @@ player_vars:
         initial_value: 0
     creatures_killed:
         initial_value: 0
+    # Deathclaw Alpha (modes/deathclaw): full 3-bank drops toward the next
+    # fight (0-2 of 3); how many this player has killed (0-2, sets the next
+    # one's HP and pay); this fight's HP, wound value, bounty, seconds left,
+    # whether its armor is cracked, the crack's window (seconds, and left)
+    # and what to shoot; Alphas killed this game
+    alpha_drops:
+        initial_value: 0
+    alpha_level:
+        initial_value: 0
+    alpha_hp:
+        initial_value: 0
+    alpha_hp_max:
+        initial_value: 0
+    alpha_wound_value:
+        initial_value: 0
+    alpha_bounty:
+        initial_value: 0
+    alpha_time:
+        initial_value: 0
+    alpha_cracked:
+        initial_value: 0
+    alpha_window:
+        initial_value: 0
+    alpha_window_left:
+        initial_value: 0
+    alpha_msg:
+        initial_value: ""
+        value_type: str
+    alphas_killed:
+        initial_value: 0
     # perk roulette (modes/perks): the running perk, what it does, seconds
     # left, and how many perks this game
     perk_name:
@@ -831,6 +861,7 @@ modes:
     - skill_shot
     - radstorm
     - creature_hunt
+    - deathclaw
     - quests
     - quest_hack
     - quest_lockpick

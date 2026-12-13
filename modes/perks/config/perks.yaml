@@ -2,7 +2,8 @@
 ##! mode: perks
 #
 # Perk roulette - every time the 3-bank drop targets all go down, display 1
-# spins through the perks and lands on one at random:
+# spins through the perks and lands on one at random (not during a
+# Deathclaw Alpha fight, modes/deathclaw, when the bank is its armor):
 #
 #   BLOODY MESS          double scoring        30 seconds
 #   FORTUNE FINDER       double caps           30 seconds
@@ -43,7 +44,8 @@ random_event_player:
         force_all: false
 
 event_player:
-    drop_target_bank_3bank_down: perk_spin
+    # not during a Deathclaw Alpha fight: the bank is its armor then
+    drop_target_bank_3bank_down{not mode.deathclaw.active}: perk_spin
     timer_perk_long_timer_complete: perk_over
     timer_perk_save_timer_complete: perk_over
     timer_perk_flash_timer_complete: perk_over

@@ -9,7 +9,8 @@
 #
 # The third core engages POWER ARMOR with a full core, 30 seconds:
 #   - every drain is saved
-#   - the next mode you start (VATS, Radstorm, Creature Hunt, a quest,
+#   - the next mode you start (VATS, Radstorm, Creature Hunt, the
+#     Deathclaw Alpha, a quest,
 #     mutation multiball or vault multiball) while the armor is on scores double; the 2X ends
 #     when the core runs out (or the armor comes off with the ball),
 #     whether it's still waiting for a mode or doubling one
@@ -351,6 +352,17 @@ variable_player:
             action: set
             int: 0
     mode_creature_hunt_stopped{current_player.armor_boost=="HUNT"}:
+        armor_boost:
+            action: set
+            string: ""
+    mode_deathclaw_started{current_player.armor_boost_ready==1}:
+        armor_boost:
+            action: set
+            string: ALPHA
+        armor_boost_ready:
+            action: set
+            int: 0
+    mode_deathclaw_stopped{current_player.armor_boost=="ALPHA"}:
         armor_boost:
             action: set
             string: ""
