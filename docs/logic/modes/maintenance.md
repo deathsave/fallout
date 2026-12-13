@@ -13,7 +13,7 @@ Getting in and out
   posts `maintenance_enter`, which starts `modes/maintenance` (priority
   1000, not a game mode). A single flipper press still pages the tips on
   display 2, and the hold does nothing during a game.
-- **EXIT**, or 60 seconds with no button pressed (`IDLE_TIMEOUT_MS`), posts
+- **EXIT** (once Start is let go, so its release can't start a game), or 60 seconds with no button pressed (`IDLE_TIMEOUT_MS`), posts
   `maintenance_exit` and the mode stops.
 - While it's open, Start never starts a game: the mode answers
   `request_to_start_game` with False.

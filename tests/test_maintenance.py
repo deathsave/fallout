@@ -61,8 +61,28 @@ class TestMaintenance(BallHelpers):
     def test_exit_closes_it(self):
         self.enter()
         self.pick('EXIT')
+        self.advance_time_and_run(2)
         self.assertModeNotRunning('maintenance')
         self.assertModeRunning('attract')
+
+    def test_the_start_press_that_exits_does_not_start_a_game(self):
+        """Attract starts a game when Start is released, so the press that
+        picks EXIT must not close the menu until after its release."""
+        self.enter()
+        self.pick('EXIT')                       # press and release
+        self.advance_time_and_run(3)
+        self.assertIsNone(self.machine.game)
+        self.assertModeRunning('attract')
+
+    def test_exit_waits_for_start_to_be_let_go(self):
+        self.enter()
+        while self.var('maint_index') != 3:
+            self.press('s_right_flipper')
+        self.hit_switch_and_run('s_start', 2)   # held down
+        self.assertModeRunning('maintenance')
+        self.release_switch_and_run('s_start', 2)
+        self.assertModeNotRunning('maintenance')
+        self.assertIsNone(self.machine.game)
 
     def test_it_closes_itself_after_a_minute_idle(self):
         self.enter()

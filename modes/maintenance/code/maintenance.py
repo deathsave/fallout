@@ -9,6 +9,10 @@ ITEMS = ('VOLUME', 'RESET HIGH SCORES', 'RESET AUDITS', 'EXIT')
 VOLUME_STEP = 0.05
 IDLE_TIMEOUT_MS = 60000     # no button for this long and it closes itself
 MESSAGE_MS = 2500           # how long "HIGH SCORES RESET" etc. stays up
+# EXIT closes the menu this long after Start is let go: attract mode starts
+# a game when Start is released, and the menu must still be open (refusing
+# it) when that request comes
+EXIT_AFTER_RELEASE_MS = 500
 
 # what each reset asks about, the MPF event that does it, and its data file
 RESETS = {
@@ -30,12 +34,14 @@ class Maintenance(Mode):
         del kwargs
         self.index = 0
         self.state = 'menu'
+        self.exiting = False
         self._show(message='')
         self.add_mode_event_handler('s_left_flipper_active', self._flipper,
                                     step=-1)
         self.add_mode_event_handler('s_right_flipper_active', self._flipper,
                                     step=1)
         self.add_mode_event_handler('s_start_active', self._start)
+        self.add_mode_event_handler('s_start_inactive', self._start_released)
         # Start picks menu items here, so it must not start a game too
         self.add_mode_event_handler('request_to_start_game', self._deny,
                                     priority=1000)
@@ -65,6 +71,8 @@ class Maintenance(Mode):
 
     def _flipper(self, step, **kwargs):
         del kwargs
+        if self.exiting:
+            return
         self._touch()
         if self.state == 'menu':
             self.index = (self.index + step) % len(ITEMS)
@@ -83,6 +91,8 @@ class Maintenance(Mode):
 
     def _start(self, **kwargs):
         del kwargs
+        if self.exiting:
+            return
         self._touch()
         item = ITEMS[self.index]
         if self.state == 'volume':
@@ -94,10 +104,16 @@ class Maintenance(Mode):
             self.state = 'volume'
         elif item in RESETS:
             self.state = 'confirm'
-        else:                                   # EXIT
-            self._exit()
+        else:                                   # EXIT, once Start is let go
+            self.exiting = True
             return
         self._show()
+
+    def _start_released(self, **kwargs):
+        del kwargs
+        if self.exiting:
+            self.delay.reset(name='exit', ms=EXIT_AFTER_RELEASE_MS,
+                             callback=self._exit)
 
     def _reset(self, item):
         event, data_name = RESETS[item]
