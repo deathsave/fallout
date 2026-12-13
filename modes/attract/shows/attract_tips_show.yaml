@@ -39,7 +39,7 @@
       target: display2
       tokens:
         tip_title: "V.A.T.S."
-        tip_text: "Knock down all four V-A-T-S drop targets twice. Hit the hopping amber crosshair 4 times for 200,000."
+        tip_text: "Knock down all four V-A-T-S drop targets twice. Hit the hopping amber crosshair 4 times for 150,000."
     attract_tips_title:
       action: remove
       target: display2
@@ -130,7 +130,7 @@
       target: display2
       tokens:
         tip_title: "RADSTORM"
-        tip_text: "Every 5 left ramps brings a radstorm. Shoot any ramp fast to collect up to 500,000 before the rads pile up."
+        tip_text: "Every 5 left ramps brings a radstorm. Shoot any ramp fast to collect up to 250,000 before the rads pile up."
     attract_tips_title:
       action: remove
       target: display2

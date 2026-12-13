@@ -5,7 +5,7 @@
 # counted per player across balls by radstorm_ramp_counter in base) starts
 # a storm.
 #
-# The storm is worth 500,000 and falls by 16,000 a second to 100,000 over
+# The storm is worth 250,000 and falls by 8,000 a second to 50,000 over
 # 25 seconds; any ramp collects it (display 1 shows the value). Meanwhile
 # the storm doses you: every 5 seconds the rad meter goes up a level (4
 # doses if you never collect, plus one more when it blows over). Collect
@@ -25,7 +25,7 @@ mode:
     priority: 130
 
 timers:
-    # seconds left in the storm; the value is 100,000 + 16,000 a second
+    # seconds left in the storm; the value is 50,000 + 8,000 a second
     radstorm_timer:
         start_value: 25
         end_value: 0
@@ -77,11 +77,11 @@ variable_player:
     mode_radstorm_started:
         radstorm_value:
             action: set
-            int: 500000
+            int: 250000
     timer_radstorm_timer_tick:
         radstorm_value:
             action: set
-            int: 100000 + ticks * 16000
+            int: 50000 + ticks * 8000
     radstorm_ramps_hit:
         score:
             int: current_player.radstorm_value

@@ -41,7 +41,7 @@ class TestRadstorm(BallHelpers):
         self.ramp()
         self.assertModeRunning('radstorm')
         self.assertEqual(0, self.player().radstorm_ramps)
-        self.assertTrue(self.player().radstorm_value >= 490000)
+        self.assertTrue(self.player().radstorm_value >= 240000)
 
     def test_center_and_right_ramps_dont_count(self):
         self.start_game_and_plunge()
@@ -67,8 +67,8 @@ class TestRadstorm(BallHelpers):
                 self.assertModeRunning('radstorm')
                 self.advance_time_and_run(10)
                 value = self.player().radstorm_value
-                # 500,000 falling by 16,000 a second
-                self.assertTrue(320000 <= value <= 360000, value)
+                # 250,000 falling by 8,000 a second
+                self.assertTrue(160000 <= value <= 180000, value)
                 before = self.player().score
                 self.hit_and_release_switch(switch)
                 self.advance_time_and_run(.1)
@@ -85,8 +85,8 @@ class TestRadstorm(BallHelpers):
         self.start_storm()
         self.advance_time_and_run(20)
         self.assertModeRunning('radstorm')
-        # 5 seconds left: 100,000 + 5 x 16,000
-        self.assertEqual(180000, self.player().radstorm_value)
+        # 5 seconds left: 50,000 + 5 x 8,000
+        self.assertEqual(90000, self.player().radstorm_value)
         before = self.player().score
         self.advance_time_and_run(6)
         self.assertModeNotRunning('radstorm')

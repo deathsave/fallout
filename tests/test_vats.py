@@ -220,7 +220,7 @@ class TestVats(BallHelpers):
         # 20 seconds in, the hit chance has dropped from 95% to about 45%
         chance = self.machine.game.player.vats_last_chance
         self.assertTrue(40 <= chance <= 50, chance)
-        self.assertEqual(before + chance * 1000, self.score())
+        self.assertEqual(before + chance * 500, self.score())
         self.assertEqual(1, self.vats_hits())
         self.assertEqual(30, self.machine.timers.vats_timer.ticks)
         self.assertNotEqual(first, self.lit_one())
@@ -248,16 +248,16 @@ class TestVats(BallHelpers):
         self.drop_all()
         before = self.score()
         paid = 0
-        for value in (1000, 1500, 2000):   # per % of hit chance
+        for value in (500, 750, 1000):   # per % of hit chance
             self.hit_lit()
             paid += self.machine.game.player.vats_last_chance * value
             self.advance_time_and_run(25)  # each hit beats its own timer
         self.assertModeRunning('vats')
         self.hit_lit()
-        paid += self.machine.game.player.vats_last_chance * 2500
+        paid += self.machine.game.player.vats_last_chance * 1250
         self.assertEqual(4, self.vats_hits())
         # plus 50,000 for the P of S.P.E.C.I.A.L. (the first VATS)
-        self.assertEqual(before + paid + 200000 + 50000, self.score())
+        self.assertEqual(before + paid + 150000 + 50000, self.score())
         self.assertModeNotRunning('vats')
         self.assertEqual([], self.lit())
         # drop targets reset for the next VATS
@@ -266,7 +266,7 @@ class TestVats(BallHelpers):
         self.drop_all()
         self.assertModeRunning('vats')
         self.assertEqual(0, self.vats_hits())
-        self.assertEqual(100000, self.machine.game.player.vats_hit_value)
+        self.assertEqual(50000, self.machine.game.player.vats_hit_value)
 
     def test_timer_runs_out(self):
         self.start_game_and_plunge()
@@ -420,6 +420,6 @@ class TestVats(BallHelpers):
         self.hit_lit()
         self.assertEqual(self.score() - before,
                          self.machine.game.player.vats_last_hit_score)
-        self.assertEqual(self.machine.game.player.vats_last_chance * 1000,
+        self.assertEqual(self.machine.game.player.vats_last_chance * 500,
                          self.machine.game.player.vats_last_hit_score)
 

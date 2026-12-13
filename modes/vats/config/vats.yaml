@@ -10,12 +10,12 @@
 #
 # Hit chance: a fresh target starts at 95% and drops to 20% over 30
 # seconds; a hit scores that % of the hit's value, so a quick hit pays
-# more. The value goes up with every hit: 100,000, then 150,000, 200,000
-# and 250,000 (vats_hit_value). Each crosshair is a body part (display 2
+# more. The value goes up with every hit: 50,000, then 75,000, 100,000
+# and 125,000 (vats_hit_value). Each crosshair is a body part (display 2
 # shows it with the chance, and the value).
 #
 # A hit also restarts the 30 second clock and lights a new random target.
-# Four hits complete VATS for 200,000; letting the clock run out ends it.
+# Four hits complete VATS for 150,000; letting the clock run out ends it.
 # The drop targets reset when it ends either way.
 # Every drain is saved while VATS runs.
 
@@ -259,7 +259,7 @@ variable_player:
             int: 0
         vats_hit_value:
             action: set
-            int: 100000
+            int: 50000
     # the hit chance (%) of the hit's value, which then goes up for the
     # next one (last, so everything here reads this hit's value)
     vats_shots_hit:
@@ -273,7 +273,7 @@ variable_player:
         vats_last_hit_score:
             action: set
             int: device.timers.vats_chance_timer.ticks * current_player.vats_hit_value // 100
-        vats_hit_value: 50000
+        vats_hit_value: 25000
     # each crosshair is a body part
     vats_light_cross1:
         vats_target_name:
@@ -304,7 +304,7 @@ variable_player:
             action: set
             string: RIGHT LEG
     vats_shots_hit_complete:
-        score: 200000
+        score: 150000
 
 slide_player:
     # on the second monitor; the score stays on monitor 1

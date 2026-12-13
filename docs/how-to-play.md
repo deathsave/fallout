@@ -159,10 +159,10 @@ reset after the first time, and your progress carries over between balls).
   to the next shot along every few seconds. You have **30 seconds** to hit it.
 - Your **hit chance** starts at 95% and falls to 20%. A hit scores that % of
   the hit's value, so be quick.
-- Every hit is worth more: up to **100,000**, then **150,000**, **200,000**
-  and **250,000**. It also resets the timer, lights a different crosshair and
+- Every hit is worth more: up to **50,000**, then **75,000**, **100,000**
+  and **125,000**. It also resets the timer, lights a different crosshair and
   speeds up the hops.
-- Make **4 hits** to complete V.A.T.S. for **200,000**.
+- Make **4 hits** to complete V.A.T.S. for **150,000**.
 - Run out of time and V.A.T.S. ends.
 - **Every drain is saved** while V.A.T.S. runs.
 
@@ -363,14 +363,16 @@ Scoring
 | Target | Points |
 | --- | --- |
 | Any spinner spin | 100 |
-| Left ramp, scoop, vault lock | 1,000 |
+| Ramps | 5,000 |
+| Scoop, vault lock | 2,500 |
 | Stand-ups, left stand-up | 500 |
 | Three bank targets | 300 |
 | Slingshots | 250 |
 | V-A-T-S drop targets | 200 |
 | Outlanes | 150 |
-| V.A.T.S. crosshair hit | your hit chance % of 100,000, 150,000, 200,000, 250,000 |
-| V.A.T.S. complete | 200,000 |
+| V.A.T.S. crosshair hit | your hit chance % of 50,000, 75,000, 100,000, 125,000 |
+| V.A.T.S. complete | 150,000 |
+| Radstorm | 250,000 falling to 50,000, on any ramp |
 | Creature Hunt hit | 20,000-120,000, by creature |
 | Creature Hunt kill | 50,000-300,000 bounty, by creature |
 | Mutation jackpot | 5,000-15,000 per right spinner spin, by level, collected on any ramp |

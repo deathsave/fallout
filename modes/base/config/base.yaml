@@ -436,15 +436,15 @@ variable_player:
     s_cspinner_active:
         score: 100
     s_left_ramp_active:
-        score: 1000
+        score: 5000
     s_center_ramp_active:
-        score: 1000
+        score: 5000
     s_right_ramp_active:
-        score: 1000
+        score: 5000
     s_scoop_active:
-        score: 1000
+        score: 2500
     s_lock1_active:
-        score: 1000
+        score: 2500
     s_stand_up1_active:
         score: 500
     s_stand_up2_active:

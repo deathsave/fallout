@@ -21,8 +21,8 @@ class TestRightRamp(BallHelpers):
 
     def test_right_and_center_ramps_score(self):
         self.start_game_and_plunge()
-        self.assertEqual(1000, self.scored(self.right_ramp))
-        self.assertEqual(1000, self.scored(
+        self.assertEqual(5000, self.scored(self.right_ramp))
+        self.assertEqual(5000, self.scored(
             lambda: (self.hit_and_release_switch('s_center_ramp'),
                      self.advance_time_and_run(.5))))
 
@@ -33,7 +33,7 @@ class TestRightRamp(BallHelpers):
         self.assertEventNotCalled('right_ramp_streak_award')
         self.assertEqual(1, self.player().right_ramp_streak)
         self.advance_time_and_run(4)
-        self.assertEqual(11000, self.scored(self.right_ramp))
+        self.assertEqual(15000, self.scored(self.right_ramp))
         self.assertEventCalled('right_ramp_streak_award')
         self.assertEqual(2, self.player().right_ramp_streak)
         self.assertEqual(10000, self.player().right_ramp_streak_value)
@@ -53,7 +53,7 @@ class TestRightRamp(BallHelpers):
         self.right_ramp(2)
         self.advance_time_and_run(6)
         self.assertEqual(0, self.player().right_ramp_streak)
-        self.assertEqual(1000, self.scored(self.right_ramp))
+        self.assertEqual(5000, self.scored(self.right_ramp))
         self.assertEqual(1, self.player().right_ramp_streak)
 
     def test_streak_does_not_carry_to_the_next_ball(self):
