@@ -3,8 +3,9 @@
 #
 # Skill shot - at the start of every ball. While the ball waits in the
 # shooter lane a purple crosshair sits on one of the seven shots (a random
-# one to start); the left flipper button moves it one shot left, the right
-# one moves it one shot right, wrapping around the ends. Plunging freezes
+# one to start). The first flipper press of the ball chooses karma
+# (modes/karma); after that, the left flipper button moves it one shot
+# left, the right one moves it one shot right, wrapping around the ends. Plunging freezes
 # it. Hit that shot as your first shot (within 10 seconds of the plunge)
 # for its value (50,000 to 200,000 by difficulty; see variable_player
 # below) and 5 caps. Hitting any of the other six first, or letting the
@@ -111,21 +112,22 @@ random_event_player:
 event_player:
     mode_skill_shot_started: skill_pick
     # flipper buttons move the crosshair while the ball is in the shooter lane
-    # (read here, before skill_hop puts it out)
-    s_left_flipper_active{device.shots.skill_left_spinner.enabled and device.switches.s_shooter_lane.state}: skill_hop, skill_light_cross7
-    s_left_flipper_active{device.shots.skill_left_ramp.enabled and device.switches.s_shooter_lane.state}: skill_hop, skill_light_cross1
-    s_left_flipper_active{device.shots.skill_vault_lock.enabled and device.switches.s_shooter_lane.state}: skill_hop, skill_light_cross2
-    s_left_flipper_active{device.shots.skill_center_ramp.enabled and device.switches.s_shooter_lane.state}: skill_hop, skill_light_cross3
-    s_left_flipper_active{device.shots.skill_scoop.enabled and device.switches.s_shooter_lane.state}: skill_hop, skill_light_cross4
-    s_left_flipper_active{device.shots.skill_right_ramp.enabled and device.switches.s_shooter_lane.state}: skill_hop, skill_light_cross5
-    s_left_flipper_active{device.shots.skill_right_spinner.enabled and device.switches.s_shooter_lane.state}: skill_hop, skill_light_cross6
-    s_right_flipper_active{device.shots.skill_left_spinner.enabled and device.switches.s_shooter_lane.state}: skill_hop, skill_light_cross2
-    s_right_flipper_active{device.shots.skill_left_ramp.enabled and device.switches.s_shooter_lane.state}: skill_hop, skill_light_cross3
-    s_right_flipper_active{device.shots.skill_vault_lock.enabled and device.switches.s_shooter_lane.state}: skill_hop, skill_light_cross4
-    s_right_flipper_active{device.shots.skill_center_ramp.enabled and device.switches.s_shooter_lane.state}: skill_hop, skill_light_cross5
-    s_right_flipper_active{device.shots.skill_scoop.enabled and device.switches.s_shooter_lane.state}: skill_hop, skill_light_cross6
-    s_right_flipper_active{device.shots.skill_right_ramp.enabled and device.switches.s_shooter_lane.state}: skill_hop, skill_light_cross7
-    s_right_flipper_active{device.shots.skill_right_spinner.enabled and device.switches.s_shooter_lane.state}: skill_hop, skill_light_cross1
+    # (read here, before skill_hop puts it out), once the karma menu
+    # (modes/karma) is closed: until then a press chooses GOOD / EVIL
+    s_left_flipper_active{device.shots.skill_left_spinner.enabled and device.switches.s_shooter_lane.state and current_player.karma_choosing==0}: skill_hop, skill_light_cross7
+    s_left_flipper_active{device.shots.skill_left_ramp.enabled and device.switches.s_shooter_lane.state and current_player.karma_choosing==0}: skill_hop, skill_light_cross1
+    s_left_flipper_active{device.shots.skill_vault_lock.enabled and device.switches.s_shooter_lane.state and current_player.karma_choosing==0}: skill_hop, skill_light_cross2
+    s_left_flipper_active{device.shots.skill_center_ramp.enabled and device.switches.s_shooter_lane.state and current_player.karma_choosing==0}: skill_hop, skill_light_cross3
+    s_left_flipper_active{device.shots.skill_scoop.enabled and device.switches.s_shooter_lane.state and current_player.karma_choosing==0}: skill_hop, skill_light_cross4
+    s_left_flipper_active{device.shots.skill_right_ramp.enabled and device.switches.s_shooter_lane.state and current_player.karma_choosing==0}: skill_hop, skill_light_cross5
+    s_left_flipper_active{device.shots.skill_right_spinner.enabled and device.switches.s_shooter_lane.state and current_player.karma_choosing==0}: skill_hop, skill_light_cross6
+    s_right_flipper_active{device.shots.skill_left_spinner.enabled and device.switches.s_shooter_lane.state and current_player.karma_choosing==0}: skill_hop, skill_light_cross2
+    s_right_flipper_active{device.shots.skill_left_ramp.enabled and device.switches.s_shooter_lane.state and current_player.karma_choosing==0}: skill_hop, skill_light_cross3
+    s_right_flipper_active{device.shots.skill_vault_lock.enabled and device.switches.s_shooter_lane.state and current_player.karma_choosing==0}: skill_hop, skill_light_cross4
+    s_right_flipper_active{device.shots.skill_center_ramp.enabled and device.switches.s_shooter_lane.state and current_player.karma_choosing==0}: skill_hop, skill_light_cross5
+    s_right_flipper_active{device.shots.skill_scoop.enabled and device.switches.s_shooter_lane.state and current_player.karma_choosing==0}: skill_hop, skill_light_cross6
+    s_right_flipper_active{device.shots.skill_right_ramp.enabled and device.switches.s_shooter_lane.state and current_player.karma_choosing==0}: skill_hop, skill_light_cross7
+    s_right_flipper_active{device.shots.skill_right_spinner.enabled and device.switches.s_shooter_lane.state and current_player.karma_choosing==0}: skill_hop, skill_light_cross1
     # made it: award (in base, so the burst outlives this mode), then end
     skill_shots_lit_hit: skill_shot_made, skill_shot_over
     timer_skill_window_timer_complete: skill_shot_over

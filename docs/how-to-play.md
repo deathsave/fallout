@@ -11,7 +11,7 @@ The Displays
 ------------
 
 - **Main monitor** - your score, ball and player.
-- **Second monitor** - your status: caps collected, loops, creature kills,
+- **Second monitor** - your status: karma, caps collected, loops, creature kills,
   spins to the next creature hunt, and the V-A-T-S letters you've knocked
   down. V.A.T.S. and mutation multiball take this screen
   over while they run.
@@ -31,6 +31,26 @@ Starting a Ball
 
 Every ball starts with a **10 second ball save** once the ball leaves the
 shooter lane.
+
+Karma
+-----
+
+Before every ball, while the ball waits in the shooter lane, the main monitor
+asks you to **choose your karma**. One press of a flipper decides it:
+
+- **Left flipper: GOOD.** Quests and Vault Evacuation score **+50%**, and every
+  quest you win pays **10 extra caps**.
+- **Right flipper: EVIL.** V.A.T.S., Creature Hunts and the Deathclaw Alpha
+  score **+50%**, and every kill pays **10 extra caps**: finishing V.A.T.S.,
+  killing a creature or killing an Alpha.
+
+Plunge without pressing and you keep last ball's side (on your first ball,
+that means **NEUTRAL**: nothing extra). After that the flippers aim the skill
+shot as usual. You can switch sides every ball. Your side shows at the top left
+of the second monitor.
+
+Every good deed done while GOOD, and every kill made while EVIL, also pays
+**25,000** in the end-of-ball bonus, for the rest of the game.
 
 Bottle Caps
 -----------
@@ -308,9 +328,10 @@ At the end of every ball the bonus counts up on the main monitor:
 - **Loops** - 10,000 per loop
 - **Quests completed** - 50,000 per quest won
 - **Creatures killed** - 75,000 per kill
+- **Karma** - 25,000 per good deed done while GOOD or kill made while EVIL
 - **Caps collected** - 1,000 per cap you're holding
 
-Loops, quests and kills are running totals, so they keep counting in the
+Loops, quests, kills and karma are running totals, so they keep counting in the
 bonus on every ball. A tilted ball gets no bonus.
 
 Match

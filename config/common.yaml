@@ -670,6 +670,23 @@ player_vars:
         initial_value: 0
     strangers_met:
         initial_value: 0
+    # karma (modes/karma): this ball's side (GOOD / EVIL / NEUTRAL), the
+    # side picked in the menu, the last side chosen (comes up picked next
+    # ball), 1 while the menu is open, and deeds done on the chosen side
+    # this game (paid in the bonus)
+    karma:
+        initial_value: NEUTRAL
+        value_type: str
+    karma_pick:
+        initial_value: ""
+        value_type: str
+    karma_last:
+        initial_value: ""
+        value_type: str
+    karma_choosing:
+        initial_value: 0
+    karma_deeds:
+        initial_value: 0
     # perk roulette (modes/perks): the running perk, what it does, seconds
     # left, and how many perks this game
     perk_name:
@@ -869,6 +886,7 @@ modes:
     - creature_hunt
     - deathclaw
     - stranger
+    - karma
     - quests
     - quest_hack
     - quest_lockpick

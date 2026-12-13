@@ -13,6 +13,7 @@ Entries
 | `loops` | `loops` | 10,000 |
 | `quests` | `quests_completed` | 50,000 |
 | `creatures` | `creatures_killed` | 75,000 |
+| `karma` | `karma_deeds` (modes/karma) | 25,000 |
 | `caps` | `caps_collected` | 1,000 |
 
 Each entry is shown for 1.5 seconds

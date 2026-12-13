@@ -1,0 +1,68 @@
+#config_version=6
+##! mode: karma
+#
+# KARMA - GOOD or EVIL, chosen before every ball (code/karma.py). While
+# the ball waits in the shooter lane, display 1 shows the menu: one press
+# of the left flipper chooses GOOD, the right one EVIL. Plunging without a
+# press keeps last ball's side (NEUTRAL on a first ball). Once it's chosen
+# the flippers aim the skill shot as usual. Start isn't used, so on ball 1
+# it still adds players.
+#
+# For the rest of the ball:
+#   GOOD     quests and Vault Evacuation score +50%; each quest won +10 caps
+#   EVIL     V.A.T.S., Creature Hunt and the Deathclaw Alpha score +50%;
+#            each kill (V.A.T.S. completed, a creature, an Alpha) +10 caps
+#   NEUTRAL  nothing extra
+# Each of those deeds done on the chosen side counts in karma_deeds, which
+# the end-of-ball bonus pays 25,000 apiece (modes/bonus).
+
+mode:
+    start_events: ball_started
+    priority: 125
+    code: karma.Karma
+
+variable_player:
+    # +50% on the side's modes: half of whatever they score, again
+    player_score{current_player.karma=="GOOD" and change>0 and (source=="quest_hack" or source=="quest_lockpick" or source=="quest_sneak" or source=="quest_fat_man" or source=="quest_caravan" or source=="quest_water_chip" or source=="quest_ghouls" or source=="quest_settlement" or source=="vault_evacuation")}:
+        score:
+            int: change // 2
+    player_score{current_player.karma=="EVIL" and change>0 and (source=="vats" or source=="creature_hunt" or source=="deathclaw")}:
+        score:
+            int: change // 2
+    # the deeds: caps now, and the bonus at the end of the ball
+    quest_completed{current_player.karma=="GOOD"}:
+        caps_collected: 10
+        karma_deeds: 1
+    vats_shots_hit_complete{current_player.karma=="EVIL"}:
+        caps_collected: 10
+        karma_deeds: 1
+    hunt_creature_killed{current_player.karma=="EVIL"}:
+        caps_collected: 10
+        karma_deeds: 1
+    alpha_killed{current_player.karma=="EVIL"}:
+        caps_collected: 10
+        karma_deeds: 1
+
+# display 1: the menu, over the skill shot prompt, until it's chosen
+widget_player:
+    slide_base_slide_created{current_player.karma_choosing==1}:
+        karma_menu:
+            slide: base_slide
+            priority: 14
+    karma_chosen:
+        karma_menu:
+            action: remove
+        karma_chosen:
+            slide: base_slide
+            priority: 14
+            expire: 1500ms
+
+sound_player:
+    karma_chosen{karma=="GOOD"}:
+        objective:
+            action: play
+            bus: sfx
+    karma_chosen{karma=="EVIL"}:
+        claw_injured:
+            action: play
+            bus: voice

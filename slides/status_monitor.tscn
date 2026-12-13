@@ -377,3 +377,32 @@ script = ExtResource("3")
 variable_name = "alpha_drops"
 template_string = "%s/3"
 initialize_empty = false
+
+[node name="KarmaLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 30.0
+offset_right = 420.0
+offset_bottom = 100.0
+theme_override_colors/font_color = Color(0, 0.6, 0, 1)
+theme_override_fonts/font = ExtResource("2")
+theme_override_font_sizes/font_size = 60
+text = "KARMA"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Karma" type="Label" parent="."]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 95.0
+offset_right = 420.0
+offset_bottom = 215.0
+theme_override_colors/font_color = Color(0.2, 1, 0.2, 1)
+theme_override_fonts/font = ExtResource("2")
+theme_override_font_sizes/font_size = 80
+text = "NEUTRAL"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("3")
+variable_name = "karma"
+initialize_empty = false
