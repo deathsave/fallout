@@ -35,6 +35,15 @@ Running the Game
 - Test Suite, in parallel: `bin/test-fast` (one process per test file, about
   25s instead of 2.5 minutes; `-j N` sets how many at once, and it takes test
   modules like `bin/test-fast tests.test_vats` to run just those)
+- Tests for what changed: `bin/test-changed` (only the test files covering the
+  staged changes, or the files you name; docs, widgets and art run nothing,
+  shared config runs everything). The git pre-commit hook runs it and blocks a
+  commit whose tests fail (`git commit --no-verify` to skip). Install the hook
+  in a fresh clone with:
+
+  ```bash
+  printf '#!/bin/bash\nexec "$(git rev-parse --show-toplevel)/bin/test-changed"\n' > .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit
+  ```
 - Docs: `bin/docs` (serves the [MkDocs](https://www.mkdocs.org) site in `docs/` at http://localhost:8000)
 
 ![fallout pinball](https://github.com/deathsave/fallout/raw/main/monitor/playfield.jpg)
