@@ -7,12 +7,14 @@ extends Control
 ## out, or the armor comes off with the ball, the HUD strip comes back.
 ## Later engages switch straight to the dashboard (no clip): the
 ## power_armor_suited player variable holds for the rest of the game.
-## The cycling bg images (scripts/background_cycler.gd) show only while the
-## armor is off.
+## The background follows the armor too: the animated nuke
+## (shaders/nuke_burn.gdshader) while it's on, the cycling bg images
+## (scripts/background_cycler.gd) while it's off.
 
 @export var hud_strip: CanvasItem
 @export var power_armor_ui: CanvasItem
 @export var backgrounds: CanvasItem
+@export var nuke: CanvasItem
 
 const SUIT_UP_CLIP := "res://animations/power_armor_suit_up"
 
@@ -32,3 +34,5 @@ func _process(_delta: float) -> void:
 	hud_strip.visible = not worn
 	if backgrounds:
 		backgrounds.visible = not worn
+	if nuke:
+		nuke.visible = worn

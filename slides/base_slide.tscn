@@ -122,7 +122,7 @@ mouse_filter = 2
 texture = ExtResource("6")
 expand_mode = 1
 
-[node name="Dashboard" type="Control" parent="." node_paths=PackedStringArray("hud_strip", "power_armor_ui", "backgrounds")]
+[node name="Dashboard" type="Control" parent="." node_paths=PackedStringArray("hud_strip", "power_armor_ui", "backgrounds", "nuke")]
 layout_mode = 0
 offset_right = 10.0
 offset_bottom = 10.0
@@ -131,6 +131,7 @@ script = ExtResource("7")
 hud_strip = NodePath("../Hud")
 power_armor_ui = NodePath("../FalloutUi")
 backgrounds = NodePath("../Backgrounds")
+nuke = NodePath("../Nuke")
 
 [node name="Score" type="Label" parent="."]
 layout_mode = 0

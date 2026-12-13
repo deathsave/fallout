@@ -10,7 +10,7 @@ extends Control
 ## starting over at bg1.
 ##
 ## Hidden while the power armor dashboard is up (scripts/base_dashboard.gd
-## sets `visible`). The Nuke image (same slide) is for special conditions.
+## sets `visible`); the animated Nuke (same slide) takes its place.
 
 ## Folder holding the background images.
 @export_dir var image_dir: String = "res://images"
