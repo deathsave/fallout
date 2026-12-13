@@ -10,11 +10,15 @@
 # for its value (50,000 to 200,000 by difficulty; see variable_player
 # below) and 5 caps. Hitting any of the other six first, or letting the
 # 10 seconds run out, ends it with no award.
+#
+# While it runs, holding the left flipper button switches the left spinner
+# off: its hits count for nothing at all (code/skill_shot.py).
 
 mode:
     start_events: ball_started
     stop_events: skill_shot_over
     priority: 120
+    code: skill_shot.SkillShot
 
 shot_profiles:
     skill_target:

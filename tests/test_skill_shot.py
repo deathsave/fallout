@@ -185,3 +185,82 @@ class TestSkillShot(BallHelpers):
         self.assertEqual(2, self.machine.game.player.ball)
         self.assertModeRunning('skill_shot')
         self.lit_one()
+
+    # --- the left spinner is off while the left flipper is held ---
+
+    def spin_left(self):
+        self.hit_and_release_switch('s_lspinner')
+        self.advance_time_and_run(.1)
+
+    def aim_away_from_the_left_spinner(self):
+        while self.lit_one() == 'cross1':
+            self.hit_and_release_switch('s_right_flipper')
+            self.advance_time_and_run(.1)
+
+    def test_held_left_flipper_switches_the_left_spinner_off(self):
+        self.start_game()
+        self.aim_away_from_the_left_spinner()
+        self.plunge()
+        self.mock_event('s_lspinner_active')
+        before = self.machine.game.player.score
+        self.hit_switch_and_run('s_left_flipper', .1)
+        for _ in range(5):
+            self.spin_left()
+        self.assertEqual(before, self.machine.game.player.score)
+        self.assertEventNotCalled('s_lspinner_active')
+        self.assertModeRunning('skill_shot')    # a dropped spin isn't a shot
+        self.assertEqual(0, self.machine.switches['s_lspinner'].state)
+        self.release_switch_and_run('s_left_flipper', .1)
+
+    def test_let_go_and_the_left_spinner_counts_again(self):
+        self.start_game()
+        self.aim_away_from_the_left_spinner()
+        self.plunge()
+        self.hit_switch_and_run('s_left_flipper', .1)
+        self.release_switch_and_run('s_left_flipper', .1)
+        before = self.machine.game.player.score
+        self.spin_left()
+        self.assertGreater(self.machine.game.player.score, before)
+        self.assertModeNotRunning('skill_shot')     # it was the first shot
+
+    def test_after_the_skill_shot_the_left_flipper_does_not_matter(self):
+        self.start_game()
+        self.plunge()
+        self.advance_time_and_run(11)
+        self.assertModeNotRunning('skill_shot')
+        self.hit_switch_and_run('s_left_flipper', .1)
+        before = self.machine.game.player.score
+        self.spin_left()
+        self.assertGreater(self.machine.game.player.score, before)
+        self.release_switch_and_run('s_left_flipper', .1)
+
+    def test_the_right_spinner_is_never_switched_off(self):
+        self.start_game()
+        self.plunge()
+        self.hit_switch_and_run('s_left_flipper', .1)
+        before = self.machine.game.player.score
+        self.hit_and_release_switch('s_rspinner')
+        self.advance_time_and_run(.1)
+        self.assertGreater(self.machine.game.player.score, before)
+        self.release_switch_and_run('s_left_flipper', .1)
+
+    def test_a_spin_already_under_way_still_finishes(self):
+        """The spinner's state is still tracked while it's off, so it can't
+        be left reading active when the flipper is pressed mid-spin."""
+        self.start_game()
+        self.plunge()
+        self.hit_switch_and_run('s_lspinner', .05)
+        self.hit_switch_and_run('s_left_flipper', .05)
+        self.release_switch_and_run('s_lspinner', .05)
+        self.assertEqual(0, self.machine.switches['s_lspinner'].state)
+        self.release_switch_and_run('s_left_flipper', .1)
+
+    def test_holding_when_the_skill_shot_ends_turns_the_spinner_back_on(self):
+        self.start_game()
+        self.plunge()
+        self.hit_switch_and_run('s_left_flipper', .1)
+        self.assertTrue(self.machine.switches['s_lspinner'].is_muted)
+        self.advance_time_and_run(11)           # skill shot times out
+        self.assertModeNotRunning('skill_shot')
+        self.assertFalse(self.machine.switches['s_lspinner'].is_muted)
+        self.release_switch_and_run('s_left_flipper', .1)

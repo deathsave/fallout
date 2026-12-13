@@ -32,6 +32,13 @@ Starting a Ball
 Every ball starts with a **10 second ball save** once the ball leaves the
 shooter lane.
 
+Every ball also has a **skill shot**: a purple crosshair lights one of the
+seven shots, the flippers move it (once you've chosen your karma), and the
+plunge locks it in. Make that shot first, within 10 seconds, for 50,000 to
+200,000 and 5 caps. While the skill shot is on, **holding the left flipper
+switches the left spinner off**: the ball can pass it without scoring or
+spoiling the skill shot.
+
 Karma
 -----
 
