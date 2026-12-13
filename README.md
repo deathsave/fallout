@@ -32,6 +32,9 @@ Running the Game
 - Production: `bin/run`
 - Development: `bin/dev`
 - Test Suite: `bin/test`
+- Test Suite, in parallel: `bin/test-fast` (one process per test file, about
+  25s instead of 2.5 minutes; `-j N` sets how many at once, and it takes test
+  modules like `bin/test-fast tests.test_vats` to run just those)
 - Docs: `bin/docs` (serves the [MkDocs](https://www.mkdocs.org) site in `docs/` at http://localhost:8000)
 
 ![fallout pinball](https://github.com/deathsave/fallout/raw/main/monitor/playfield.jpg)
