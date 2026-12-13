@@ -537,6 +537,21 @@ sound_player:
 machine_vars:
     master_volume:
         initial_value: 0.8
+    # maintenance menu (modes/maintenance), shown on display 1; not saved
+    maint_index:
+        initial_value: 0
+        persist: false
+    maint_state:
+        initial_value: menu
+        value_type: str
+        persist: false
+    maint_volume:
+        initial_value: 80
+        persist: false
+    maint_message:
+        initial_value: ""
+        value_type: str
+        persist: false
 
 player_vars:
     spinner_hits:
@@ -910,6 +925,7 @@ modes:
     - hoover_dam
     - radio
     - match
+    - maintenance
 #    - stim_pack_save
 
 # The other players' scores, left side of display 1 under PLAYER / BALL,

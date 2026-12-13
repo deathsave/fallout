@@ -1,0 +1,39 @@
+#config_version=6
+##! mode: maintenance
+#
+# MAINTENANCE - volume and resets, with no service buttons needed. In
+# attract mode, hold both flipper buttons for 5 seconds (the combo switch
+# in modes/attract) and display 1 shows the menu:
+#   VOLUME             Start, then the flippers turn it down / up 5% at a
+#                      time (a sound plays at the new level); Start again
+#                      goes back to the menu. It's saved (master_volume).
+#   RESET HIGH SCORES  Start, then Start again to confirm (a flipper
+#                      cancels): the table goes back to the defaults.
+#   RESET AUDITS       the same, for MPF's audits.
+#   EXIT               Start closes the menu.
+# The flippers move up and down the menu. Each reset first copies its file
+# (data/high_scores.yaml, data/audits.yaml) to <file>.bak-<date-time>.
+# Start never starts a game while the menu is open, and 60 seconds with no
+# button press closes it. The logic is in code/maintenance.py.
+
+mode:
+    start_events: maintenance_enter
+    stop_events: maintenance_exit
+    priority: 1000
+    game_mode: false
+    code: maintenance.Maintenance
+
+slide_player:
+    mode_maintenance_started:
+        maintenance:
+            priority: 1000
+
+sound_player:
+    maintenance_volume_changed:
+        cap_collect:
+            action: play
+            bus: sfx
+    maintenance_reset:
+        vault_door:
+            action: play
+            bus: sfx

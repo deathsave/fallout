@@ -31,3 +31,12 @@ slide_player:
     mode_attract_started:
         display2_idle:
             target: display2
+
+# Maintenance (modes/maintenance): hold both flipper buttons for 5 seconds.
+# A single press still pages the tips above.
+combo_switches:
+    maintenance_combo:
+        switches_1: s_left_flipper
+        switches_2: s_right_flipper
+        hold_time: 5s
+        events_when_both: maintenance_enter

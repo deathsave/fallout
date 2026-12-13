@@ -44,6 +44,9 @@ Running the Game
   ```bash
   printf '#!/bin/bash\nexec "$(git rev-parse --show-toplevel)/bin/test-changed"\n' > .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit
   ```
+- Maintenance (volume, reset high scores / audits): in attract mode, hold
+  both flipper buttons for 5 seconds
+  ([docs/logic/modes/maintenance.md](docs/logic/modes/maintenance.md))
 - Docs: `bin/docs` (serves the [MkDocs](https://www.mkdocs.org) site in `docs/` at http://localhost:8000)
 
 ![fallout pinball](https://github.com/deathsave/fallout/raw/main/monitor/playfield.jpg)
