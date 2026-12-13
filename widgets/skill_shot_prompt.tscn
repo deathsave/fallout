@@ -20,15 +20,6 @@ offset_bottom = 1080.0
 mouse_filter = 2
 script = ExtResource("4")
 
-[node name="Band" type="ColorRect" parent="Prompt"]
-layout_mode = 0
-offset_left = 360.0
-offset_top = 760.0
-offset_right = 1560.0
-offset_bottom = 1060.0
-mouse_filter = 2
-color = Color(0.08, 0, 0.14, 0.8)
-
 [node name="Label" type="Label" parent="Prompt"]
 layout_mode = 0
 offset_left = 360.0
