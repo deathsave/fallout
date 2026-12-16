@@ -192,6 +192,16 @@ lights:
     cross7:                 # right spinner (s_rspinner)
         number: playfield-3-1
         tags: cross7, crosshairs, inserts
+    # Fallout sign
+    sign1:
+        number: playfield-3-8
+        tags: sign
+    sign2:
+        number: playfield-3-9
+        tags: sign
+    sign3:
+        number: playfield-3-10
+        tags: sign
     # rad dial inserts
     r_dial1:
         number: playfield-4-1
@@ -229,7 +239,7 @@ lights:
     # QUEST: flashes at the left ramp when a quest is lit (modes/quests).
     # PLACEHOLDER number until the insert is wired.
     quest_ready:
-        number: playfield-3-8
+        number: playfield-3-11
         tags: inserts, quest_ready
 # --8<-- [end:lights]
 
@@ -253,6 +263,40 @@ light_player:
         crosshairs: white
         r_dial: red
         quest_ready: white
+        sign: white
+
+# The Fallout sign flickers like a candle for the whole game, between balls
+# too (so it's here, not in base). Attract's light show has it otherwise.
+show_player:
+    mode_game_started:
+        candle_sign1:
+            show: candle
+            key: candle_sign1
+            speed: 1
+            loops: -1
+            priority: 10
+            show_tokens:
+                light: sign1
+        candle_sign2:
+            show: candle
+            key: candle_sign2
+            speed: 0.83
+            loops: -1
+            priority: 10
+            show_tokens:
+                light: sign2
+        candle_sign3:
+            show: candle
+            key: candle_sign3
+            speed: 1.19
+            loops: -1
+            priority: 10
+            show_tokens:
+                light: sign3
+    mode_game_stopped:
+        candle_sign1: stop
+        candle_sign2: stop
+        candle_sign3: stop
 
 # --8<-- [start:switches]
 switches:

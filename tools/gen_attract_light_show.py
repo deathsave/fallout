@@ -26,11 +26,12 @@ VLOCK = ["vlock1", "vlock2", "vlock3"]
 VATS = ["v", "a", "t", "s"]
 CROSS = [f"cross{i}" for i in range(1, 8)]
 R_DIAL = [f"r_dial{i}" for i in range(1, 12)]
+SIGN = ["sign1", "sign2", "sign3"]
 
 # every light the show drives, used to blank the playfield between segments
 ALL = (RADS + ["big_rad"] + CAPS + MEDS + VLOCK + ["vend1", "vedn2", "vault_boy",
        "shoot_again", "stim_left", "stim_right"] + HELMET + LEFT_SLINGS + RIGHT_SLINGS
-       + VATS + CROSS + ["quest_ready"] + R_DIAL)
+       + VATS + CROSS + ["quest_ready"] + R_DIAL + SIGN)
 
 steps = []  # (comment, duration_ms, {light: color}, {coil: on/off})
 
@@ -117,7 +118,7 @@ step(3000, {**{r: RAD_RED for r in RADS}, **{c: WHITE for c in CAPS},
             **{h: YELLOW for h in HELMET}, "vault_boy": BLUE,
             **{s: YELLOW for s in LEFT_SLINGS + RIGHT_SLINGS},
             **{v: WHITE for v in VATS}, **{c: WHITE for c in CROSS}, "quest_ready": WHITE,
-            **{r: RED for r in R_DIAL}},
+            **{r: RED for r in R_DIAL}, **{s: WHITE for s in SIGN}},
      "Rest: steady attract colours", coils={"c_uv": "on", "c_rdial": "on"})
 
 total = sum(ms for _, ms, _, _ in steps)

@@ -74,6 +74,9 @@
     r_dial9: off
     r_dial10: off
     r_dial11: off
+    sign1: off
+    sign2: off
+    sign3: off
   coils:
     c_uv: off
     c_rdial:
@@ -581,6 +584,9 @@
     r_dial9: white
     r_dial10: white
     r_dial11: white
+    sign1: white
+    sign2: white
+    sign3: white
   coils:
     c_uv:
       action: enable
@@ -653,6 +659,9 @@
     r_dial9: off
     r_dial10: off
     r_dial11: off
+    sign1: off
+    sign2: off
+    sign3: off
 - duration: 120ms
   lights:
     rads1: white
@@ -720,6 +729,9 @@
     r_dial9: white
     r_dial10: white
     r_dial11: white
+    sign1: white
+    sign2: white
+    sign3: white
 - duration: 120ms
   lights:
     rads1: off
@@ -787,6 +799,9 @@
     r_dial9: off
     r_dial10: off
     r_dial11: off
+    sign1: off
+    sign2: off
+    sign3: off
 - duration: 120ms
   lights:
     rads1: white
@@ -854,6 +869,9 @@
     r_dial9: white
     r_dial10: white
     r_dial11: white
+    sign1: white
+    sign2: white
+    sign3: white
 - duration: 120ms
   lights:
     rads1: off
@@ -921,6 +939,9 @@
     r_dial9: off
     r_dial10: off
     r_dial11: off
+    sign1: off
+    sign2: off
+    sign3: off
 - duration: 120ms
   lights:
     rads1: white
@@ -988,6 +1009,9 @@
     r_dial9: white
     r_dial10: white
     r_dial11: white
+    sign1: white
+    sign2: white
+    sign3: white
 - duration: 120ms
   lights:
     rads1: off
@@ -1055,6 +1079,9 @@
     r_dial9: off
     r_dial10: off
     r_dial11: off
+    sign1: off
+    sign2: off
+    sign3: off
 # fallout colour wave
 - duration: 400ms
   lights:
@@ -1123,6 +1150,9 @@
     r_dial9: red
     r_dial10: red
     r_dial11: red
+    sign1: red
+    sign2: red
+    sign3: red
 - duration: 400ms
   lights:
     rads1: orange
@@ -1190,6 +1220,9 @@
     r_dial9: orange
     r_dial10: orange
     r_dial11: orange
+    sign1: orange
+    sign2: orange
+    sign3: orange
 - duration: 400ms
   lights:
     rads1: yellow
@@ -1257,6 +1290,9 @@
     r_dial9: yellow
     r_dial10: yellow
     r_dial11: yellow
+    sign1: yellow
+    sign2: yellow
+    sign3: yellow
 - duration: 400ms
   lights:
     rads1: lime
@@ -1324,6 +1360,9 @@
     r_dial9: lime
     r_dial10: lime
     r_dial11: lime
+    sign1: lime
+    sign2: lime
+    sign3: lime
 # Rest: steady attract colours
 - duration: 3000ms
   lights:
@@ -1390,6 +1429,9 @@
     r_dial9: red
     r_dial10: red
     r_dial11: red
+    sign1: white
+    sign2: white
+    sign3: white
   coils:
     c_rdial:
       action: enable

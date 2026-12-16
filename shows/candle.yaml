@@ -1,0 +1,101 @@
+#show_version=6
+##! show: candle
+# One light flickering like a candle: a warm yellow with uneven dips to amber.
+# The Fallout sign plays it once per light, each at its own speed, so the
+# lights drift apart and the flicker doesn't visibly repeat (config/common.yaml).
+
+- duration: 150ms
+  lights:
+    (light):
+      color: FFB428
+      fade: 90ms
+- duration: 90ms
+  lights:
+    (light):
+      color: C87814
+      fade: 70ms
+- duration: 170ms
+  lights:
+    (light):
+      color: FFAA23
+      fade: 60ms
+- duration: 160ms
+  lights:
+    (light):
+      color: E69119
+      fade: 120ms
+- duration: 250ms
+  lights:
+    (light):
+      color: FFBE32
+      fade: 80ms
+- duration: 60ms
+  lights:
+    (light):
+      color: 96500A
+      fade: 50ms
+- duration: 90ms
+  lights:
+    (light):
+      color: DC8C19
+      fade: 50ms
+- duration: 220ms
+  lights:
+    (light):
+      color: FFB428
+      fade: 90ms
+- duration: 170ms
+  lights:
+    (light):
+      color: D28219
+      fade: 110ms
+- duration: 160ms
+  lights:
+    (light):
+      color: FFAF28
+      fade: 70ms
+- duration: 70ms
+  lights:
+    (light):
+      color: AA5F0F
+      fade: 50ms
+- duration: 100ms
+  lights:
+    (light):
+      color: F09B1E
+      fade: 70ms
+- duration: 80ms
+  lights:
+    (light):
+      color: BE6E12
+      fade: 60ms
+- duration: 320ms
+  lights:
+    (light):
+      color: FFBE32
+      fade: 100ms
+- duration: 200ms
+  lights:
+    (light):
+      color: E6961E
+      fade: 140ms
+- duration: 200ms
+  lights:
+    (light):
+      color: FFB42D
+      fade: 80ms
+- duration: 60ms
+  lights:
+    (light):
+      color: 824108
+      fade: 50ms
+- duration: 90ms
+  lights:
+    (light):
+      color: C87814
+      fade: 60ms
+- duration: 260ms
+  lights:
+    (light):
+      color: FFB428
+      fade: 110ms
