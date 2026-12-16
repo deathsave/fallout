@@ -44,6 +44,7 @@ nav:
       - Switches: build/switches.md
       - Coils: build/coils.md
       - Lights: build/lights.md
+      - Quest Display: build/quest-display.md
 
 markdown_extensions:
   - pymdownx.superfences:

@@ -1,0 +1,80 @@
+Quest Display
+=============
+
+A round 240x240 GC9A01 display in place of the quest insert at the left ramp.
+An ESP32 draws it; the cabinet PC only sends it short messages over USB. The
+sketch is in `hardware/quest_display/`.
+
+!!! note
+    Not in the game yet: MPF doesn't send the messages, and `quest_ready` is
+    still a light in `config/common.yaml`.
+
+![Every screen](quest-display.png)
+
+Wiring
+------
+
+For an ESP32-WROOM-32 board (DevKitC, DevKit V1). The S2, S3, C3 and C6 use
+other pins.
+
+| Display | ESP32 |
+|---|---|
+| VCC | 3V3 |
+| GND | GND |
+| SCL / CLK | GPIO 18 |
+| SDA / MOSI / DIN | GPIO 23 |
+| CS | GPIO 5 |
+| DC | GPIO 16 |
+| RST | GPIO 17 |
+| BL, if it has one | 3V3 |
+
+Wire it with the USB cable unplugged. Keep these wires short (6 inches or
+less) and away from the coil wiring.
+
+Loading the sketch
+------------------
+
+1. Install the [Arduino IDE](https://www.arduino.cc/en/software).
+1. In **Boards Manager**, install **esp32** by Espressif Systems.
+1. In **Library Manager**, install **LovyanGFX**.
+1. Open `hardware/quest_display/quest_display.ino`.
+1. Choose the board **ESP32 Dev Module** and its port, then **Upload**. If it
+   stops at "Connecting...", hold the board's BOOT button until it starts.
+
+It runs a demo of every screen until it gets a message.
+
+| Problem | Try |
+|---|---|
+| Blank, backlight on | Check the CS, DC and RST wires |
+| Blank, no backlight | Check VCC, GND and BL |
+| Speckled or scrambled | Shorter wires, or `SPI_HZ` at 10000000 |
+| Colors are negatives | `p.invert = false` |
+| Red and blue swapped | `p.rgb_order = true` |
+| Wrong way up | `ROTATION` 1, 2 or 3 |
+
+Messages
+--------
+
+One per line at 115200 baud. Each is answered `OK`, or `ERR` if it makes no
+sense. To try them, open the IDE's Serial Monitor with line endings set to
+**New Line**.
+
+| Message | Shows |
+|---|---|
+| `ATTRACT` | The turning vault door |
+| `NEXT hack 1 3` | The next quest, dim, with 1 of 3 crosshairs hit |
+| `LIT hack` | The quest is lit: its icon, then SHOOT |
+| `INTRO hack` | The quest's title, while the post holds the ball |
+| `RUN sneak 40` | The quest running with 40 seconds left; 0 for no clock |
+| `TIME 39` | Moves the running quest's clock |
+| `WIN`, `FAIL` | The result, for at least 2.5 seconds before a `NEXT` or `LIT` |
+| `OFF` | Black |
+| `DEMO` | The demo again |
+| `PING` | Nothing: just answers `OK` |
+
+The quests are the keys in `QUESTS` in `modes/quests/code/quests.py`: `hack`,
+`lockpick`, `sneak`, `fat_man`, `caravan`, `water_chip`, `ghouls` and
+`settlement`.
+
+Opening the port restarts most ESP32 boards. Wait for the line
+`READY quest_display 1` before sending anything.
