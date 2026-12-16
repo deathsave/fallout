@@ -31,7 +31,7 @@ class QuestDisplay : public lgfx::LGFX_Device {
  public:
   QuestDisplay() {
     auto b = bus.config();
-    b.spi_host = VSPI_HOST;
+    b.spi_host = SPI3_HOST;
     b.spi_mode = 0;
     b.freq_write = SPI_HZ;
     b.pin_sclk = PIN_SCLK;
