@@ -1,4 +1,4 @@
-"""Tests karma (modes/karma): GOOD or EVIL, chosen before every ball."""
+"""Tests karma (modes/karma): GOOD, EVIL or NEUTRAL, chosen once, on ball 1."""
 
 from tests.test_vault_multiball import BallHelpers
 
@@ -18,8 +18,16 @@ class TestKarma(BallHelpers):
         self.assertModeRunning('karma')
 
     def flip(self, switch):
+        """Press and release a flipper, then wait out the window in which
+        the other flipper would make it NEUTRAL."""
         self.hit_and_release_switch(switch)
-        self.advance_time_and_run(.1)
+        self.advance_time_and_run(.4)
+
+    def both_flippers(self):
+        self.hit_switch_and_run('s_left_flipper', .05)
+        self.hit_switch_and_run('s_right_flipper', .05)
+        self.release_switch_and_run('s_left_flipper', 0)
+        self.release_switch_and_run('s_right_flipper', .4)
 
     def plunge(self):
         self.release_switch_and_run('s_shooter_lane', 1)
@@ -37,6 +45,7 @@ class TestKarma(BallHelpers):
         self.drain_ball()
         self.advance_time_and_run(15)   # bonus, then the next ball
         self.assertModeRunning('karma')
+        self.assertEqual(2, self.player().ball)
 
     def crosshair(self):
         lit = [c for c in CROSSHAIRS
@@ -73,6 +82,45 @@ class TestKarma(BallHelpers):
         self.assertEqual('EVIL', self.player().karma)
         self.assertEqual(0, self.player().karma_choosing)
 
+    def test_both_flippers_choose_neutral(self):
+        self.start_game()
+        self.mock_event('karma_chosen')
+        self.both_flippers()
+        self.assertEqual('NEUTRAL', self.player().karma)
+        self.assertEqual(0, self.player().karma_choosing)
+        self.assertEqual(1, self.player().karma_decided)
+        self.assertEventCalledWith('karma_chosen', karma='NEUTRAL')
+
+    def test_a_press_waits_for_the_other_flipper(self):
+        self.start_game()
+        self.hit_and_release_switch('s_right_flipper')
+        self.advance_time_and_run(.1)
+        self.assertEqual(1, self.player().karma_choosing)
+        self.hit_and_release_switch('s_left_flipper')
+        self.advance_time_and_run(.1)
+        self.assertEqual('NEUTRAL', self.player().karma)
+
+    def test_the_other_flipper_too_late_aims_the_skill_shot(self):
+        self.start_game()
+        self.flip('s_left_flipper')
+        start = self.crosshair()
+        self.flip('s_right_flipper')
+        self.assertEqual('GOOD', self.player().karma)
+        self.assertNotEqual(start, self.crosshair())
+
+    def test_choosing_neutral_does_not_move_the_skill_shot(self):
+        self.start_game()
+        start = self.crosshair()
+        self.both_flippers()
+        self.assertEqual(start, self.crosshair())
+
+    def test_plunging_right_after_a_press_keeps_it(self):
+        self.start_game()
+        self.hit_and_release_switch('s_right_flipper')
+        self.advance_time_and_run(.05)
+        self.plunge()
+        self.assertEqual('EVIL', self.player().karma)
+
     def test_one_press_decides_it(self):
         self.start_game()
         self.flip('s_right_flipper')
@@ -108,21 +156,32 @@ class TestKarma(BallHelpers):
         self.assertEqual(2, self.machine.game.num_players)
         self.assertEqual(1, self.player().karma_choosing)
 
-    def test_menu_opens_again_every_ball_on_last_balls_side(self):
+    def test_no_menu_after_ball_one(self):
         self.choose_and_plunge('s_right_flipper')
         self.next_ball()
-        self.assertEqual(1, self.player().karma_choosing)
-        self.assertEqual('EVIL', self.player().karma_pick)
-        self.assertEqual('NEUTRAL', self.player().karma,
-                         "nothing pays until it's chosen again")
-        self.plunge()                       # keeps last ball's side
-        self.assertEqual('EVIL', self.player().karma)
+        self.assertEqual(0, self.player().karma_choosing)
+        self.assertEqual('EVIL', self.player().karma,
+                         "ball 1's choice pays from the start of ball 2")
 
-    def test_a_player_can_switch_sides_between_balls(self):
+    def test_karma_lasts_the_whole_game(self):
         self.choose_and_plunge('s_left_flipper')
         self.next_ball()
-        self.flip('s_right_flipper')
-        self.assertEqual('EVIL', self.player().karma)
+        start = self.crosshair()
+        self.mock_event('karma_chosen')
+        self.flip('s_right_flipper')        # aims the skill shot
+        self.assertNotEqual(start, self.crosshair())
+        self.assertEventNotCalled('karma_chosen')
+        self.plunge()
+        self.assertEqual('GOOD', self.player().karma)
+        self.assertEqual(15000, self.scored(10000, 'quest_hack'))
+
+    def test_neutral_on_ball_one_stays_neutral(self):
+        self.start_game()
+        self.plunge()
+        self.next_ball()
+        self.assertEqual(0, self.player().karma_choosing)
+        self.flip('s_left_flipper')
+        self.assertEqual('NEUTRAL', self.player().karma)
 
     # --- what each side pays ---
 
@@ -156,7 +215,6 @@ class TestKarma(BallHelpers):
 
     def test_no_boost_while_the_menu_is_open(self):
         self.start_game()
-        self.player().karma_last = 'GOOD'   # as if chosen last ball
         self.assertEqual(10000, self.scored(10000, 'quest_hack'))
 
     def deed(self, event, **kwargs):
@@ -169,13 +227,11 @@ class TestKarma(BallHelpers):
 
     def test_a_good_quest_pays_ten_caps_and_a_deed(self):
         self.start_game()
-        self.plunge()                       # ball 1 NEUTRAL: the baseline
+        self.plunge()                       # NEUTRAL: the baseline
         neutral_caps, neutral_deeds = self.deed('quest_completed',
                                                 quest='hack')
         self.assertEqual(0, neutral_deeds)
-        self.next_ball()
-        self.flip('s_left_flipper')
-        self.plunge()
+        self.player().karma = 'GOOD'        # as if chosen on ball 1
         caps, deeds = self.deed('quest_completed', quest='hack')
         self.assertEqual(1, deeds)
         self.assertEqual(10, caps - neutral_caps)

@@ -42,19 +42,19 @@ spoiling the skill shot.
 Karma
 -----
 
-Before every ball, while the ball waits in the shooter lane, the main monitor
-asks you to **choose your karma**. One press of a flipper decides it:
+On your first ball, while it waits in the shooter lane, the main monitor asks
+you to **choose your karma**. Your flippers decide it for your whole game:
 
 - **Left flipper: GOOD.** Quests and Vault Evacuation score **+50%**, and every
   quest you win pays **10 extra caps**.
 - **Right flipper: EVIL.** V.A.T.S., Creature Hunts and the Deathclaw Alpha
   score **+50%**, and every kill pays **10 extra caps**: finishing V.A.T.S.,
   killing a creature or killing an Alpha.
+- **Both flippers together: NEUTRAL.** Nothing extra, just your skill.
 
-Plunge without pressing and you keep last ball's side (on your first ball,
-that means **NEUTRAL**: nothing extra). After that the flippers aim the skill
-shot as usual. You can switch sides every ball. Your side shows at the top left
-of the second monitor.
+Plunge without pressing and you're NEUTRAL too.
+After that the flippers aim the skill shot as usual, and later balls skip the
+menu. Your side shows at the top left of the second monitor.
 
 Every good deed done while GOOD, and every kill made while EVIL, also pays
 **25,000** in the end-of-ball bonus, for the rest of the game.

@@ -1,4 +1,4 @@
-"""Karma: GOOD or EVIL, chosen before every ball."""
+"""Karma: GOOD, EVIL or NEUTRAL, chosen before a player's first ball."""
 
 from mpf.core.mode import Mode
 
@@ -9,49 +9,78 @@ SIDES = ('GOOD', 'EVIL')
 # move the crosshair
 FLIPPER_PRIORITY = -200
 
+# how long one flipper press waits for the other before it counts on its
+# own; both inside this window choose NEUTRAL
+BOTH_FLIPPERS_MS = 300
+
 
 class Karma(Mode):
 
-    """The GOOD / EVIL menu while the ball waits in the shooter lane.
+    """The GOOD / NEUTRAL / EVIL menu while the player's first ball waits in
+    the shooter lane.
 
-    Runs the whole ball. At its start the menu is open (karma_choosing 1)
-    with last ball's side showing (karma_pick; none on the first ball). One
-    flipper press chooses: left GOOD, right EVIL. Plunging without one keeps
-    last ball's side, or NEUTRAL with none. Either way karma is set and
-    karma_chosen posted, and the flippers go back to aiming the skill shot.
-    Start is left alone: on ball 1 it still adds players. What each side
-    pays is in karma.yaml.
+    Runs every ball, so karma.yaml's boosts and deeds stay live, but opens
+    the menu (karma_choosing 1) only until the player has decided
+    (karma_decided), which happens on their first ball. The left flipper
+    chooses GOOD, the right EVIL, both together NEUTRAL: a press waits
+    BOTH_FLIPPERS_MS for the other flipper before it counts alone.
+    Plunging without a press is NEUTRAL too. Either way karma is set for
+    the rest of the player's game, karma_chosen is posted, and the flippers
+    go back to aiming the skill shot. Start is left alone: on ball 1 it
+    still adds players. What each side pays is in karma.yaml.
     """
+
+    def mode_init(self):
+        self._pressed = None
 
     def mode_start(self, **kwargs):
         del kwargs
+        self._pressed = None
         player = self.player
+        if player['karma_decided']:
+            return
         player['karma'] = 'NEUTRAL'
-        player['karma_pick'] = player['karma_last']
+        player['karma_pick'] = ''
         player['karma_choosing'] = 1
-        self.add_mode_event_handler('s_left_flipper_active', self._choose,
+        self.add_mode_event_handler('s_left_flipper_active', self._press,
                                     FLIPPER_PRIORITY, side='GOOD')
-        self.add_mode_event_handler('s_right_flipper_active', self._choose,
+        self.add_mode_event_handler('s_right_flipper_active', self._press,
                                     FLIPPER_PRIORITY, side='EVIL')
-        self.add_mode_event_handler('s_shooter_lane_inactive', self._choose,
-                                    side=None)
+        self.add_mode_event_handler('s_shooter_lane_inactive', self._plunged)
 
     def mode_stop(self, **kwargs):
         del kwargs
+        self.delay.remove('karma_press')
+        self._pressed = None
         if self.player is not None:
             self.player['karma_choosing'] = 0
 
-    def _choose(self, side, **kwargs):
-        """Close the menu on side, or on last ball's side if None."""
+    def _press(self, side, **kwargs):
+        """A flipper press: wait for the other one, or make it NEUTRAL."""
         del kwargs
+        if not self.player['karma_choosing']:
+            return
+        if self._pressed is None:
+            self._pressed = side
+            self.delay.add(BOTH_FLIPPERS_MS, self._choose, 'karma_press',
+                           side=side)
+        elif self._pressed != side:
+            self._choose('NEUTRAL')
+
+    def _plunged(self, **kwargs):
+        """Plunged with the menu open: a waiting press, or NEUTRAL."""
+        del kwargs
+        self._choose(self._pressed or 'NEUTRAL')
+
+    def _choose(self, side):
+        """Close the menu on side (GOOD, EVIL or NEUTRAL)."""
         player = self.player
+        self.delay.remove('karma_press')
+        self._pressed = None
         if not player['karma_choosing']:
             return
-        if side is None:
-            side = player['karma_pick']
         player['karma_pick'] = side
         player['karma'] = side if side in SIDES else 'NEUTRAL'
-        if side in SIDES:
-            player['karma_last'] = side
+        player['karma_decided'] = 1
         player['karma_choosing'] = 0
         self.machine.events.post('karma_chosen', karma=player['karma'])

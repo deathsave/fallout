@@ -25,7 +25,7 @@ class TestSkillShot(BallHelpers):
         self.advance_time_and_run(4)
         self.assertModeRunning('skill_shot')
         self.hit_and_release_switch('s_left_flipper')
-        self.advance_time_and_run(.1)
+        self.advance_time_and_run(.4)       # past the wait for both flippers
         self.assertEqual(0, self.machine.game.player.karma_choosing)
 
     def plunge(self):

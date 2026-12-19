@@ -1,14 +1,14 @@
 #config_version=6
 ##! mode: karma
 #
-# KARMA - GOOD or EVIL, chosen before every ball (code/karma.py). While
-# the ball waits in the shooter lane, display 1 shows the menu: one press
-# of the left flipper chooses GOOD, the right one EVIL. Plunging without a
-# press keeps last ball's side (NEUTRAL on a first ball). Once it's chosen
-# the flippers aim the skill shot as usual. Start isn't used, so on ball 1
-# it still adds players.
+# KARMA - GOOD, EVIL or NEUTRAL, chosen once, before each player's first
+# ball (code/karma.py). While that ball waits in the shooter lane, display 1
+# shows the menu: the left flipper chooses GOOD, the right one EVIL, both
+# together NEUTRAL. Plunging without a press is NEUTRAL too. Once it's chosen the flippers
+# aim the skill shot as usual, and later balls skip the menu. Start isn't
+# used, so on ball 1 it still adds players.
 #
-# For the rest of the ball:
+# For the rest of the player's game:
 #   GOOD     quests and Vault Evacuation score +50%; each quest won +10 caps
 #   EVIL     V.A.T.S., Creature Hunt and the Deathclaw Alpha score +50%;
 #            each kill (V.A.T.S. completed, a creature, an Alpha) +10 caps

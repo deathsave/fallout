@@ -729,19 +729,18 @@ player_vars:
         initial_value: 0
     strangers_met:
         initial_value: 0
-    # karma (modes/karma): this ball's side (GOOD / EVIL / NEUTRAL), the
-    # side picked in the menu, the last side chosen (comes up picked next
-    # ball), 1 while the menu is open, and deeds done on the chosen side
-    # this game (paid in the bonus)
+    # karma (modes/karma): the player's side for the game (GOOD / EVIL /
+    # NEUTRAL), the side picked in the menu, 1 once it's decided (on their
+    # first ball), 1 while the menu is open, and deeds done on the chosen
+    # side this game (paid in the bonus)
     karma:
         initial_value: NEUTRAL
         value_type: str
     karma_pick:
         initial_value: ""
         value_type: str
-    karma_last:
-        initial_value: ""
-        value_type: str
+    karma_decided:
+        initial_value: 0
     karma_choosing:
         initial_value: 0
     karma_deeds:
