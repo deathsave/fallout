@@ -22,7 +22,11 @@ A letter's first event lights it, scores 50,000 (`LETTER_AWARD`) and posts
 `special_letter_earned` (`letter`, `word`, `count`; not `name`, which is
 the sound and slide players' own argument). Display 2's title row
 (`scripts/special_letters.gd`) shows the letters, earned ones gold, all
-seven flashing. No letters are earned while the Dam runs.
+seven flashing. Display 1's pop-up and its sound wait for
+`special_letter_show` (same arguments), posted once the big pop-ups listed
+in `POPUPS` (the feat's own, a quest's intro or result, ...) have cleared,
+one letter at a time. Letters still waiting when the ball ends or the Dam
+starts don't pop up, but still count. No letters are earned while the Dam runs.
 
 The seventh sets `dam_lit` and posts `hoover_dam_lit`. The scoop crosshair
 flashes gold (modes/quests, which owns the crosshair lights; red for the
