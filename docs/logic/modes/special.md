@@ -26,7 +26,9 @@ seven flashing. Display 1's pop-up and its sound wait for
 `special_letter_show` (same arguments), posted once the big pop-ups listed
 in `POPUPS` (the feat's own, a quest's intro or result, ...) have cleared,
 one letter at a time. Letters still waiting when the ball ends or the Dam
-starts don't pop up, but still count. No letters are earned while the Dam runs.
+starts don't pop up, but still count. The pop-up
+(`widgets/special_letter.tscn`) is one row under the score, right of BALL,
+where no other HUD draws, in the high score initials' font. No letters are earned while the Dam runs.
 
 The seventh sets `dam_lit` and posts `hoover_dam_lit`. The scoop crosshair
 flashes gold (modes/quests, which owns the crosshair lights; red for the
