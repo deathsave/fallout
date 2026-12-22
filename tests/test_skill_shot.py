@@ -192,10 +192,14 @@ class TestSkillShot(BallHelpers):
         self.hit_and_release_switch('s_lspinner')
         self.advance_time_and_run(.1)
 
-    def aim_away_from_the_left_spinner(self):
-        while self.lit_one() == 'cross1':
+    def aim_at(self, crosshair):
+        while self.lit_one() != crosshair:
             self.hit_and_release_switch('s_right_flipper')
             self.advance_time_and_run(.1)
+
+    def aim_away_from_the_left_spinner(self):
+        # at the right spinner: the left one counts unless the flipper's held
+        self.aim_at('cross7')
 
     def test_held_left_flipper_switches_the_left_spinner_off(self):
         self.start_game()
@@ -236,6 +240,7 @@ class TestSkillShot(BallHelpers):
 
     def test_the_right_spinner_is_never_switched_off(self):
         self.start_game()
+        self.aim_at('cross1')
         self.plunge()
         self.hit_switch_and_run('s_left_flipper', .1)
         before = self.machine.game.player.score
@@ -264,3 +269,54 @@ class TestSkillShot(BallHelpers):
         self.assertModeNotRunning('skill_shot')
         self.assertFalse(self.machine.switches['s_lspinner'].is_muted)
         self.release_switch_and_run('s_left_flipper', .1)
+
+    # --- spinners and slings can't be the first shot ---
+
+    def test_spinners_do_not_count_when_another_shot_is_lit(self):
+        self.start_game()
+        self.aim_at('cross4')
+        self.plunge()
+        before = self.machine.game.player.score
+        for spinner in ('s_lspinner', 's_rspinner'):
+            for _ in range(5):
+                self.hit_and_release_switch(spinner)
+                self.advance_time_and_run(.1)
+        self.assertEqual(before, self.machine.game.player.score)
+        self.assertModeRunning('skill_shot')
+        self.mock_event('skill_shot_made')
+        self.shoot('cross4')
+        self.assertEventCalled('skill_shot_made')
+
+    def test_the_unlit_spinner_counts_when_a_spinner_is_lit(self):
+        self.start_game()
+        self.aim_at('cross1')
+        self.plunge()
+        before = self.machine.game.player.score
+        self.hit_and_release_switch('s_rspinner')
+        self.advance_time_and_run(.1)
+        self.assertGreater(self.machine.game.player.score, before)
+        self.assertModeNotRunning('skill_shot')
+
+    def test_slings_do_not_count(self):
+        self.start_game()
+        self.plunge()
+        before = self.machine.game.player.score
+        for sling in ('s_left_sling', 's_right_sling'):
+            self.hit_and_release_switch(sling)
+            self.advance_time_and_run(.1)
+        self.assertEqual(before, self.machine.game.player.score)
+        self.assertModeRunning('skill_shot')
+
+    def test_spinners_and_slings_count_after_the_skill_shot(self):
+        self.start_game()
+        self.aim_at('cross4')
+        self.plunge()
+        self.advance_time_and_run(11)
+        self.assertModeNotRunning('skill_shot')
+        for switch in ('s_lspinner', 's_rspinner', 's_left_sling',
+                       's_right_sling'):
+            self.assertFalse(self.machine.switches[switch].is_muted, switch)
+            before = self.machine.game.player.score
+            self.hit_and_release_switch(switch)
+            self.advance_time_and_run(.1)
+            self.assertGreater(self.machine.game.player.score, before, switch)

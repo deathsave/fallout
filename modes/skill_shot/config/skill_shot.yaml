@@ -11,8 +11,10 @@
 # below) and 5 caps. Hitting any of the other six first, or letting the
 # 10 seconds run out, ends it with no award.
 #
-# While it runs, holding the left flipper button switches the left spinner
-# off: its hits count for nothing at all (code/skill_shot.py).
+# While it runs, some switches count for nothing at all, so they can't be
+# the first shot (code/skill_shot.py): the slings always, both spinners
+# while the crosshair is on any other shot, and the left spinner while the
+# left flipper button is held.
 
 mode:
     start_events: ball_started
