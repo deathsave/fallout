@@ -2,19 +2,18 @@
 ##! mode: skill_shot
 #
 # Skill shot - at the start of every ball. While the ball waits in the
-# shooter lane a purple crosshair sits on one of the seven shots (a random
-# one to start). The first flipper press of the ball chooses karma
-# (modes/karma); after that, the left flipper button moves it one shot
-# left, the right one moves it one shot right, wrapping around the ends. Plunging freezes
-# it. Hit that shot as your first shot (within 10 seconds of the plunge)
-# for its value (50,000 to 200,000 by difficulty; see variable_player
-# below) and 5 caps. Hitting any of the other six first, or letting the
-# 10 seconds run out, ends it with no award.
+# shooter lane the left spinner's crosshair is lit purple. Plunge hard
+# enough for the ball to go all the way around: if the left spinner is the
+# first shot it hits, the other six shots light purple and you have 5
+# seconds to hit any one of them for its value (50,000 to 200,000 by
+# difficulty; see variable_player below) and 5 caps. Hitting one of those
+# six before the left spinner, letting 10 seconds pass after the plunge
+# without reaching the left spinner, or letting the 5 seconds run out, ends
+# it with no award. A ball that falls back into the shooter lane can be
+# plunged again.
 #
-# While it runs, some switches count for nothing at all, so they can't be
-# the first shot (code/skill_shot.py): the slings always, both spinners
-# while the crosshair is on any other shot, and the left spinner while the
-# left flipper button is held.
+# While it runs, the slings count for nothing at all (code/skill_shot.py),
+# so they can't spoil it.
 
 mode:
     start_events: ball_started
@@ -31,20 +30,11 @@ shot_profiles:
         show_when_disabled: false
 
 shots:
-    skill_left_spinner:
-        switch: s_lspinner
-        profile: skill_target
-        start_enabled: false
-        persist_enable: false
-        enable_events: skill_light_cross1
-        show_tokens:
-            crosshair: cross1
     skill_left_ramp:
         switch: s_left_ramp
         profile: skill_target
         start_enabled: false
         persist_enable: false
-        enable_events: skill_light_cross2
         show_tokens:
             crosshair: cross2
     skill_vault_lock:
@@ -52,7 +42,6 @@ shots:
         profile: skill_target
         start_enabled: false
         persist_enable: false
-        enable_events: skill_light_cross3
         show_tokens:
             crosshair: cross3
     skill_center_ramp:
@@ -60,7 +49,6 @@ shots:
         profile: skill_target
         start_enabled: false
         persist_enable: false
-        enable_events: skill_light_cross4
         show_tokens:
             crosshair: cross4
     skill_scoop:
@@ -68,7 +56,6 @@ shots:
         profile: skill_target
         start_enabled: false
         persist_enable: false
-        enable_events: skill_light_cross5
         show_tokens:
             crosshair: cross5
     skill_right_ramp:
@@ -76,7 +63,6 @@ shots:
         profile: skill_target
         start_enabled: false
         persist_enable: false
-        enable_events: skill_light_cross6
         show_tokens:
             crosshair: cross6
     skill_right_spinner:
@@ -84,142 +70,124 @@ shots:
         profile: skill_target
         start_enabled: false
         persist_enable: false
-        enable_events: skill_light_cross7
         show_tokens:
             crosshair: cross7
 
 shot_groups:
+    # lit together once the left spinner opens the window
     skill_shots:
-        shots: skill_left_spinner, skill_left_ramp, skill_vault_lock, skill_center_ramp, skill_scoop, skill_right_ramp, skill_right_spinner
-        disable_events: skill_hop
+        shots: skill_left_ramp, skill_vault_lock, skill_center_ramp, skill_scoop, skill_right_ramp, skill_right_spinner
+        enable_events: skill_window_opened
 
 timers:
-    # 10 seconds from the plunge to make the shot
-    skill_window_timer:
+    # 10 seconds from the plunge to reach the left spinner
+    skill_plunge_timer:
         start_value: 10
         end_value: 0
         direction: down
+        start_running: false
         control_events:
             - event: s_shooter_lane_inactive
               action: restart
-
-random_event_player:
-    skill_pick:
-        events:
-            - skill_light_cross1
-            - skill_light_cross2
-            - skill_light_cross3
-            - skill_light_cross4
-            - skill_light_cross5
-            - skill_light_cross6
-            - skill_light_cross7
-        force_all: false
+            - event: skill_window_opened
+              action: stop
+    # then 5 seconds to hit a lit shot
+    skill_window_timer:
+        start_value: 5
+        end_value: 0
+        direction: down
+        start_running: false
+        control_events:
+            - event: skill_window_opened
+              action: restart
 
 event_player:
-    mode_skill_shot_started: skill_pick
-    # flipper buttons move the crosshair while the ball is in the shooter lane
-    # (read here, before skill_hop puts it out), once the karma menu
-    # (modes/karma) is closed: until then a press chooses GOOD / EVIL
-    s_left_flipper_active{device.shots.skill_left_spinner.enabled and device.switches.s_shooter_lane.state and current_player.karma_choosing==0}: skill_hop, skill_light_cross7
-    s_left_flipper_active{device.shots.skill_left_ramp.enabled and device.switches.s_shooter_lane.state and current_player.karma_choosing==0}: skill_hop, skill_light_cross1
-    s_left_flipper_active{device.shots.skill_vault_lock.enabled and device.switches.s_shooter_lane.state and current_player.karma_choosing==0}: skill_hop, skill_light_cross2
-    s_left_flipper_active{device.shots.skill_center_ramp.enabled and device.switches.s_shooter_lane.state and current_player.karma_choosing==0}: skill_hop, skill_light_cross3
-    s_left_flipper_active{device.shots.skill_scoop.enabled and device.switches.s_shooter_lane.state and current_player.karma_choosing==0}: skill_hop, skill_light_cross4
-    s_left_flipper_active{device.shots.skill_right_ramp.enabled and device.switches.s_shooter_lane.state and current_player.karma_choosing==0}: skill_hop, skill_light_cross5
-    s_left_flipper_active{device.shots.skill_right_spinner.enabled and device.switches.s_shooter_lane.state and current_player.karma_choosing==0}: skill_hop, skill_light_cross6
-    s_right_flipper_active{device.shots.skill_left_spinner.enabled and device.switches.s_shooter_lane.state and current_player.karma_choosing==0}: skill_hop, skill_light_cross2
-    s_right_flipper_active{device.shots.skill_left_ramp.enabled and device.switches.s_shooter_lane.state and current_player.karma_choosing==0}: skill_hop, skill_light_cross3
-    s_right_flipper_active{device.shots.skill_vault_lock.enabled and device.switches.s_shooter_lane.state and current_player.karma_choosing==0}: skill_hop, skill_light_cross4
-    s_right_flipper_active{device.shots.skill_center_ramp.enabled and device.switches.s_shooter_lane.state and current_player.karma_choosing==0}: skill_hop, skill_light_cross5
-    s_right_flipper_active{device.shots.skill_scoop.enabled and device.switches.s_shooter_lane.state and current_player.karma_choosing==0}: skill_hop, skill_light_cross6
-    s_right_flipper_active{device.shots.skill_right_ramp.enabled and device.switches.s_shooter_lane.state and current_player.karma_choosing==0}: skill_hop, skill_light_cross7
-    s_right_flipper_active{device.shots.skill_right_spinner.enabled and device.switches.s_shooter_lane.state and current_player.karma_choosing==0}: skill_hop, skill_light_cross1
+    # the left spinner first (the window isn't open, so none of the six is
+    # lit yet): open the window. Spins after that don't matter.
+    s_lspinner_active{current_player.skill_window==0 and not device.switches.s_shooter_lane.state}: skill_window_opened
     # made it: award (in base, so the burst outlives this mode), then end
     skill_shots_lit_hit: skill_shot_made, skill_shot_over
+    timer_skill_plunge_timer_complete: skill_shot_over
     timer_skill_window_timer_complete: skill_shot_over
-    # one of the other shots first: no award
-    s_lspinner_active{not device.shots.skill_left_spinner.enabled}: skill_shot_over
-    s_left_ramp_active{not device.shots.skill_left_ramp.enabled}: skill_shot_over
-    balldevice_bd_lock_ball_entered{not device.shots.skill_vault_lock.enabled}: skill_shot_over
-    s_center_ramp_active{not device.shots.skill_center_ramp.enabled}: skill_shot_over
-    s_scoop_active{not device.shots.skill_scoop.enabled}: skill_shot_over
-    s_right_ramp_active{not device.shots.skill_right_ramp.enabled}: skill_shot_over
-    s_rspinner_active{not device.shots.skill_right_spinner.enabled}: skill_shot_over
+    # one of the six before the left spinner: no award
+    s_left_ramp_active{current_player.skill_window==0}: skill_shot_over
+    balldevice_bd_lock_ball_entered{current_player.skill_window==0}: skill_shot_over
+    s_center_ramp_active{current_player.skill_window==0}: skill_shot_over
+    s_scoop_active{current_player.skill_window==0}: skill_shot_over
+    s_right_ramp_active{current_player.skill_window==0}: skill_shot_over
+    s_rspinner_active{current_player.skill_window==0}: skill_shot_over
 
 variable_player:
-    # display 1 shows the flipper arrows and hint only while this is 1
+    # display 1: skill_window is 0 until the left spinner opens the window,
+    # then 1; skill_window_left counts its seconds down
     mode_skill_shot_started:
-        skill_selecting:
-            action: set
-            int: 1
-    s_shooter_lane_active:
-        skill_selecting:
-            action: set
-            int: 1
-    s_shooter_lane_inactive:
-        skill_selecting:
+        skill_window:
             action: set
             int: 0
-    # what each shot is worth, by how hard it is from the plunger:
-    # spinners 50,000, ramps 100,000, scoop 150,000, vault 200,000
-    # (base awards skill_shot_value when skill_shot_made posts)
-    skill_light_cross1:
         skill_target_name:
             action: set
             string: LEFT SPINNER
-        skill_shot_value:
+    skill_window_opened:
+        skill_window:
             action: set
-            int: 50000
-    skill_light_cross2:
+            int: 1
+        skill_window_left:
+            action: set
+            int: 5
         skill_target_name:
             action: set
-            string: LEFT RAMP
+            string: HIT A LIT SHOT
+    timer_skill_window_timer_tick:
+        skill_window_left:
+            action: set
+            int: ticks
+    # what each shot is worth, by how hard it is: right spinner 50,000,
+    # ramps 100,000, scoop 150,000, vault 200,000 (base awards
+    # skill_shot_value when skill_shot_made posts, just after this)
+    skill_shots_lit_hit{shot=="skill_left_ramp"}:
         skill_shot_value:
             action: set
             int: 100000
-    skill_light_cross3:
-        skill_target_name:
-            action: set
-            string: VAULT
+    skill_shots_lit_hit{shot=="skill_vault_lock"}:
         skill_shot_value:
             action: set
             int: 200000
-    skill_light_cross4:
-        skill_target_name:
-            action: set
-            string: CENTER RAMP
+    skill_shots_lit_hit{shot=="skill_center_ramp"}:
         skill_shot_value:
             action: set
             int: 100000
-    skill_light_cross5:
-        skill_target_name:
-            action: set
-            string: SCOOP
+    skill_shots_lit_hit{shot=="skill_scoop"}:
         skill_shot_value:
             action: set
             int: 150000
-    skill_light_cross6:
-        skill_target_name:
-            action: set
-            string: RIGHT RAMP
+    skill_shots_lit_hit{shot=="skill_right_ramp"}:
         skill_shot_value:
             action: set
             int: 100000
-    skill_light_cross7:
-        skill_target_name:
-            action: set
-            string: RIGHT SPINNER
+    skill_shots_lit_hit{shot=="skill_right_spinner"}:
         skill_shot_value:
             action: set
             int: 50000
+
+show_player:
+    # the left spinner's crosshair until the window opens
+    mode_skill_shot_started:
+        skill_lead:
+            show: skill_crosshair
+            show_tokens:
+                crosshair: cross1
+    skill_window_opened:
+        skill_lead:
+            action: stop
 
 shows:
     skill_crosshair:
         - lights:
               (crosshair): 9933FF   # purple
 
-# display 1: which shot to aim for, what it is worth, and (until the plunge)
-# a flipper hint; this mode's widget, so it goes with it
+# display 1: the left spinner and a plunge hint, then HIT A LIT SHOT and its
+# seconds (scripts/skill_shot_prompt.gd); this mode's widget, so it goes
+# with it
 widget_player:
     # added once base_slide exists: this mode starts on ball_started ahead
     # of base (higher priority), so on its own start event base_slide isn't

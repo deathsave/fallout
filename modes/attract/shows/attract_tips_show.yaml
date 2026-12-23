@@ -169,7 +169,7 @@
       target: display2
       tokens:
         tip_title: "SKILL SHOT"
-        tip_text: "Before you plunge, move the purple crosshair with the flippers. Make that shot first for up to 200,000."
+        tip_text: "Plunge all the way around to the left spinner, then hit any lit shot within 5 seconds for up to 200,000."
     attract_tips_title:
       action: remove
       target: display2

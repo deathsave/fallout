@@ -4,9 +4,8 @@
 # KARMA - GOOD, EVIL or NEUTRAL, chosen once, before each player's first
 # ball (code/karma.py). While that ball waits in the shooter lane, display 1
 # shows the menu: the left flipper chooses GOOD, the right one EVIL, both
-# together NEUTRAL. Plunging without a press is NEUTRAL too. Once it's chosen the flippers
-# aim the skill shot as usual, and later balls skip the menu. Start isn't
-# used, so on ball 1 it still adds players.
+# together NEUTRAL. Plunging without a press is NEUTRAL too. Later balls
+# skip the menu. Start isn't used, so on ball 1 it still adds players.
 #
 # For the rest of the player's game:
 #   GOOD     quests and Vault Evacuation score +50%; each quest won +10 caps

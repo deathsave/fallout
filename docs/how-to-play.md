@@ -32,12 +32,11 @@ Starting a Ball
 Every ball starts with a **10 second ball save** once the ball leaves the
 shooter lane.
 
-Every ball also has a **skill shot**: a purple crosshair lights one of the
-seven shots, the flippers move it (once you've chosen your karma), and the
-plunge locks it in. Make that shot first, within 10 seconds, for 50,000 to
-200,000 and 5 caps. While the skill shot is on, **holding the left flipper
-switches the left spinner off**: the ball can pass it without scoring or
-spoiling the skill shot.
+Every ball also has a **skill shot**: plunge hard enough for the ball to go
+all the way around. If the **left spinner** is the first shot it hits, the
+other six shots light purple and you have **5 seconds** to hit any of them,
+for 50,000 to 200,000 (the harder the shot, the more it's worth) and 5 caps.
+Hitting one of those six before the left spinner spoils it.
 
 Karma
 -----
@@ -53,8 +52,7 @@ you to **choose your karma**. Your flippers decide it for your whole game:
 - **Both flippers together: NEUTRAL.** Nothing extra, just your skill.
 
 Plunge without pressing and you're NEUTRAL too.
-After that the flippers aim the skill shot as usual, and later balls skip the
-menu. Your side shows at the top left of the second monitor.
+Later balls skip the menu. Your side shows at the top left of the second monitor.
 
 Every good deed done while GOOD, and every kill made while EVIL, also pays
 **25,000** in the end-of-ball bonus, for the rest of the game.

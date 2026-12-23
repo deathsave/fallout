@@ -1444,13 +1444,6 @@ event_player:
 show_player:
     # Mode finishers, here since those modes stop on these events. The
     # shows are shared (shows/, made by tools/gen_hit_shows.py).
-    skill_shots_lit_hit{shot=="skill_left_spinner"}:
-        hit_burst:
-            loops: 0
-            priority: 150
-            show_tokens:
-                crosshair: cross1
-                color: 9933FF
     skill_shots_lit_hit{shot=="skill_left_ramp"}:
         hit_burst:
             loops: 0

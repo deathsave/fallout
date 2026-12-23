@@ -2,9 +2,6 @@
 
 from tests.test_vault_multiball import BallHelpers
 
-CROSSHAIRS = ['cross%d' % n for n in range(1, 8)]
-PURPLE = '(153, 51, 255)'      # the skill shot crosshair
-
 
 class TestKarma(BallHelpers):
 
@@ -46,12 +43,6 @@ class TestKarma(BallHelpers):
         self.advance_time_and_run(15)   # bonus, then the next ball
         self.assertModeRunning('karma')
         self.assertEqual(2, self.player().ball)
-
-    def crosshair(self):
-        lit = [c for c in CROSSHAIRS
-               if str(self.machine.lights[c].get_color()) == PURPLE]
-        self.assertEqual(1, len(lit))
-        return lit[0]
 
     def scored(self, points, source):
         """What adding points from source comes to, with karma's boost."""
@@ -100,19 +91,11 @@ class TestKarma(BallHelpers):
         self.advance_time_and_run(.1)
         self.assertEqual('NEUTRAL', self.player().karma)
 
-    def test_the_other_flipper_too_late_aims_the_skill_shot(self):
+    def test_the_other_flipper_too_late_does_not_change_it(self):
         self.start_game()
         self.flip('s_left_flipper')
-        start = self.crosshair()
         self.flip('s_right_flipper')
         self.assertEqual('GOOD', self.player().karma)
-        self.assertNotEqual(start, self.crosshair())
-
-    def test_choosing_neutral_does_not_move_the_skill_shot(self):
-        self.start_game()
-        start = self.crosshair()
-        self.both_flippers()
-        self.assertEqual(start, self.crosshair())
 
     def test_plunging_right_after_a_press_keeps_it(self):
         self.start_game()
@@ -124,7 +107,7 @@ class TestKarma(BallHelpers):
     def test_one_press_decides_it(self):
         self.start_game()
         self.flip('s_right_flipper')
-        self.flip('s_left_flipper')         # aims the skill shot now
+        self.flip('s_left_flipper')         # too late to change it
         self.assertEqual('EVIL', self.player().karma)
 
     def test_plunging_without_a_press_is_neutral_on_ball_one(self):
@@ -140,14 +123,6 @@ class TestKarma(BallHelpers):
         self.plunge()
         self.flip('s_left_flipper')
         self.assertEqual('NEUTRAL', self.player().karma)
-
-    def test_the_choosing_press_does_not_move_the_skill_shot(self):
-        self.start_game()
-        start = self.crosshair()
-        self.flip('s_right_flipper')        # chooses EVIL only
-        self.assertEqual(start, self.crosshair())
-        self.flip('s_right_flipper')        # now it aims
-        self.assertNotEqual(start, self.crosshair())
 
     def test_start_still_adds_a_player(self):
         self.start_game()
@@ -166,10 +141,8 @@ class TestKarma(BallHelpers):
     def test_karma_lasts_the_whole_game(self):
         self.choose_and_plunge('s_left_flipper')
         self.next_ball()
-        start = self.crosshair()
         self.mock_event('karma_chosen')
-        self.flip('s_right_flipper')        # aims the skill shot
-        self.assertNotEqual(start, self.crosshair())
+        self.flip('s_right_flipper')        # no menu to choose from
         self.assertEventNotCalled('karma_chosen')
         self.plunge()
         self.assertEqual('GOOD', self.player().karma)

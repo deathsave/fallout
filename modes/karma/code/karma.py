@@ -4,9 +4,8 @@ from mpf.core.mode import Mode
 
 SIDES = ('GOOD', 'EVIL')
 
-# below the skill shot's flipper handlers (its mode priority, 120), so the
-# press that chooses karma still finds the menu open there and doesn't also
-# move the crosshair
+# late, after other flipper handlers have seen the press with the menu
+# still open
 FLIPPER_PRIORITY = -200
 
 # how long one flipper press waits for the other before it counts on its
@@ -25,8 +24,7 @@ class Karma(Mode):
     chooses GOOD, the right EVIL, both together NEUTRAL: a press waits
     BOTH_FLIPPERS_MS for the other flipper before it counts alone.
     Plunging without a press is NEUTRAL too. Either way karma is set for
-    the rest of the player's game, karma_chosen is posted, and the flippers
-    go back to aiming the skill shot. Start is left alone: on ball 1 it
+    the rest of the player's game and karma_chosen is posted. Start is left alone: on ball 1 it
     still adds players. What each side pays is in karma.yaml.
     """
 
