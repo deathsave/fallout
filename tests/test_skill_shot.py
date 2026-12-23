@@ -99,17 +99,32 @@ class TestSkillShot(BallHelpers):
         self.assertModeNotRunning('skill_shot')
         self.assertEqual([], self.purple())
 
-    def test_five_seconds_after_the_spinner_ends_it(self):
+    def test_seven_seconds_and_the_grace_after_the_spinner_end_it(self):
         self.start_game()
         self.plunge()
         self.spin_left()
-        self.advance_time_and_run(4)
+        self.assertEqual(7, self.player().skill_window_left)
+        self.advance_time_and_run(6)
         self.assertModeRunning('skill_shot')
         self.assertEqual(1, self.player().skill_window_left)
-        self.advance_time_and_run(1.5)
+        self.advance_time_and_run(1.5)      # countdown at 0: the grace
+        self.assertModeRunning('skill_shot')
+        self.assertEqual(0, self.player().skill_window_left)
+        self.assertEqual(sorted(self.SHOTS), sorted(self.purple()))
+        self.advance_time_and_run(2)        # 9.5s: grace over too
         self.assertModeNotRunning('skill_shot')
         self.assertEqual(0, self.player().skill_shots_made)
         self.assertEqual([], self.purple())
+
+    def test_a_shot_in_the_grace_still_counts(self):
+        self.start_game()
+        self.plunge()
+        self.spin_left()
+        self.advance_time_and_run(8)        # countdown done, 1s of grace
+        self.mock_event('skill_shot_made')
+        self.shoot('cross6')
+        self.assertEventCalled('skill_shot_made')
+        self.assertEqual(1, self.player().skill_shots_made)
 
     def check_shot_before_the_spinner_ends_it(self, crosshair):
         self.start_game()

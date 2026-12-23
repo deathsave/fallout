@@ -34,9 +34,10 @@ shooter lane.
 
 Every ball also has a **skill shot**: plunge hard enough for the ball to go
 all the way around. If the **left spinner** is the first shot it hits, the
-other six shots light purple and you have **5 seconds** to hit any of them,
+other six shots light purple and you have **7 seconds** to hit any of them,
 for 50,000 to 200,000 (the harder the shot, the more it's worth) and 5 caps.
-Hitting one of those six before the left spinner spoils it.
+A shot that lands just after the countdown hits 0 still counts. Hitting one of
+those six before the left spinner spoils it.
 
 Karma
 -----

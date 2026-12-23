@@ -4,11 +4,13 @@
 # Skill shot - at the start of every ball. While the ball waits in the
 # shooter lane the left spinner's crosshair is lit purple. Plunge hard
 # enough for the ball to go all the way around: if the left spinner is the
-# first shot it hits, the other six shots light purple and you have 5
+# first shot it hits, the other six shots light purple and you have 7
 # seconds to hit any one of them for its value (50,000 to 200,000 by
-# difficulty; see variable_player below) and 5 caps. Hitting one of those
-# six before the left spinner, letting 10 seconds pass after the plunge
-# without reaching the left spinner, or letting the 5 seconds run out, ends
+# difficulty; see variable_player below) and 5 caps. After the countdown
+# reaches 0 the shots stay lit for a 2 second grace period, so a shot
+# already on its way still counts. Hitting one of those six before the
+# left spinner, letting 10 seconds pass after the plunge without reaching
+# the left spinner, or letting the 7 seconds and the grace run out, ends
 # it with no award. A ball that falls back into the shooter lane can be
 # plunged again.
 #
@@ -91,14 +93,23 @@ timers:
               action: restart
             - event: skill_window_opened
               action: stop
-    # then 5 seconds to hit a lit shot
+    # then 7 seconds to hit a lit shot (the countdown on display 1)
     skill_window_timer:
-        start_value: 5
+        start_value: 7
         end_value: 0
         direction: down
         start_running: false
         control_events:
             - event: skill_window_opened
+              action: restart
+    # and 2 seconds' grace once it reaches 0, the shots still lit
+    skill_grace_timer:
+        start_value: 2
+        end_value: 0
+        direction: down
+        start_running: false
+        control_events:
+            - event: timer_skill_window_timer_complete
               action: restart
 
 event_player:
@@ -108,7 +119,7 @@ event_player:
     # made it: award (in base, so the burst outlives this mode), then end
     skill_shots_lit_hit: skill_shot_made, skill_shot_over
     timer_skill_plunge_timer_complete: skill_shot_over
-    timer_skill_window_timer_complete: skill_shot_over
+    timer_skill_grace_timer_complete: skill_shot_over
     # one of the six before the left spinner: no award
     s_left_ramp_active{current_player.skill_window==0}: skill_shot_over
     balldevice_bd_lock_ball_entered{current_player.skill_window==0}: skill_shot_over
@@ -133,7 +144,7 @@ variable_player:
             int: 1
         skill_window_left:
             action: set
-            int: 5
+            int: 7
         skill_target_name:
             action: set
             string: HIT A LIT SHOT
@@ -141,6 +152,11 @@ variable_player:
         skill_window_left:
             action: set
             int: ticks
+    # the countdown's last tick is 1: show 0 through the grace
+    timer_skill_window_timer_complete:
+        skill_window_left:
+            action: set
+            int: 0
     # what each shot is worth, by how hard it is: right spinner 50,000,
     # ramps 100,000, scoop 150,000, vault 200,000 (base awards
     # skill_shot_value when skill_shot_made posts, just after this)
