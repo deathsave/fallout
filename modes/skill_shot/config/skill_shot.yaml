@@ -201,7 +201,7 @@ shows:
         - lights:
               (crosshair): 9933FF   # purple
 
-# display 1: the left spinner and a plunge hint, then HIT A LIT SHOT and its
+# display 1: the left spinner, then HIT A LIT SHOT and its
 # seconds (scripts/skill_shot_prompt.gd); this mode's widget, so it goes
 # with it
 widget_player:
