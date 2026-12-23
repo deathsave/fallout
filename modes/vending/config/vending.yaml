@@ -53,7 +53,7 @@ ball_saves:
         enable_events: vending_purchased_stimpak
         disable_events: ball_will_end, service_mode_entered
 
-# NUKA-COLA: 30 seconds of double scoring (nuka_time, shown top right)
+# NUKA-COLA: 30 seconds of double scoring (nuka_time, shown bottom right)
 timers:
     nuka_timer:
         start_value: 30
@@ -92,7 +92,8 @@ variable_player:
         score:
             int: change
 
-# NUKA-COLA 2X and its seconds, top right on display 1, while it lasts
+# NUKA-COLA 2X and its seconds, bottom right on display 1 (above the caps),
+# while it lasts
 widget_player:
     vending_purchased_nuka_cola:
         nuka_cola_active:
