@@ -1,6 +1,7 @@
 """Checks display 1's widget layout (scripts/widget_layout.gd) knows every
-widget the modes put on base_slide: each mode HUD takes its turn in the
-middle, and each pop-up is high enough to count as one."""
+widget the modes put on base_slide: each one that stays up in the middle
+is a mode HUD that takes its turn. (Pop-ups are the ones with an expire;
+the layout finds those itself.)"""
 
 import glob
 import os
@@ -45,42 +46,33 @@ def base_slide_widgets():
     return found
 
 
-def layout_constants():
+def mode_huds():
     with open(os.path.join(ROOT, 'scripts', 'widget_layout.gd')) as f:
         script = f.read()
     huds = re.search(r'const MODE_HUDS := \{(.*?)\n\}', script, re.S).group(1)
-    return (set(re.findall(r'"(\w+)":', huds)),
-            int(re.search(r'const POPUP_PRIORITY := (\d+)', script).group(1)),
-            set(re.findall(r'"(\w+)"', re.search(
-                r'const NOT_POPUPS := \[(.*?)\]', script).group(1))))
+    return set(re.findall(r'"(\w+)":', huds))
 
 
 class TestWidgetLayout(unittest.TestCase):
 
     def test_every_mode_hud_takes_turns(self):
-        huds, popup_priority, _ = layout_constants()
-        for name, priority, expire in base_slide_widgets():
+        huds = mode_huds()
+        for name, _, expire in base_slide_widgets():
             if expire or name in OWN_PLACE:
                 continue
             self.assertIn(name, huds,
                           '%s stays up in the middle: add it to MODE_HUDS'
                           % name)
-            self.assertLess(priority, popup_priority, name)
 
-    def test_every_popup_counts_as_one(self):
-        huds, popup_priority, not_popups = layout_constants()
-        for name, priority, expire in base_slide_widgets():
-            if not expire or name in OWN_PLACE:
-                continue
-            self.assertGreaterEqual(
-                priority, popup_priority,
-                '%s comes and goes: give it priority %d or more'
-                % (name, popup_priority))
-            self.assertNotIn(name, not_popups)
-            self.assertNotIn(name, huds)
+    def test_no_mode_hud_expires(self):
+        huds = mode_huds()
+        for name, _, expire in base_slide_widgets():
+            if expire:
+                self.assertNotIn(name, huds, '%s would count as a pop-up'
+                                 % name)
 
     def test_mode_huds_exist(self):
-        huds, _, _ = layout_constants()
+        huds = mode_huds()
         for name in huds:
             self.assertTrue(os.path.exists(
                 os.path.join(ROOT, 'widgets', name + '.tscn')), name)
@@ -91,3 +83,14 @@ class TestWidgetLayout(unittest.TestCase):
         self.assertIn('res://scripts/widget_layout.gd', slide)
         self.assertIn('[node name="Tabs" type="HBoxContainer" '
                       'parent="WidgetLayout"]', slide)
+
+    def test_own_place_widgets_exist(self):
+        with open(os.path.join(ROOT, 'scripts', 'widget_layout.gd')) as f:
+            script = f.read()
+        names = re.findall(r'"(\w+)"', re.search(
+            r'const OWN_PLACE := \[(.*?)\]', script).group(1))
+        names.append(re.search(r'const TABS_WAIT_FOR := "(\w+)"',
+                               script).group(1))
+        for name in names:
+            self.assertTrue(os.path.exists(
+                os.path.join(ROOT, 'widgets', name + '.tscn')), name)

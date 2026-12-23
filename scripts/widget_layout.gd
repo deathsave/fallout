@@ -13,13 +13,16 @@ extends Control
 ##   a row of tabs under the middle (Tabs) names them all, the one showing
 ##   lit up. The tabs are drawn over the widgets and hide while a pop-up is
 ##   up.
-## - shows only the newest pop-up (any other widget at POPUP_PRIORITY or
-##   above, but NOT_POPUPS), and no HUD or tabs while it's up. An older one
-##   still up comes back when the newer one goes; MPF still expires each on
-##   its own time.
+## - shows only the newest pop-up, and no HUD or tabs while it's up. A
+##   pop-up is any widget with an expire (base_slide holds a live expire
+##   timer for it; priorities can't tell, since GMC adds the mode's own
+##   priority to each widget's). An older one still up comes back when the
+##   newer one goes; each still expires on its own time.
 ##
 ## Everything else (perk, power armor, Nuka-Cola, skill shot, other scores,
-## radio) has its own place on screen and is left alone.
+## and OWN_PLACE: the radio's song and the S.P.E.C.I.A.L. letter) has its
+## own place on screen and is left alone. The tabs wait while the skill shot
+## prompt (TABS_WAIT_FOR) is up, since they'd run into it.
 
 ## widget name -> its tab
 const MODE_HUDS := {
@@ -32,10 +35,12 @@ const MODE_HUDS := {
 	"hoover_dam_hud": "HOOVER DAM",
 	"mutation_jackpot": "MUTATION",
 }
-const POPUP_PRIORITY := 9
-## at pop-up priority, but up the whole time it's needed
-const NOT_POPUPS := ["karma_menu"]
 const ROTATE_SECS := 3.0
+## come and go, but each has its own place (the radio's song at the bottom
+## left, the S.P.E.C.I.A.L. letter under the score), so they're not pop-ups
+const OWN_PLACE := ["radio_now_playing", "special_letter"]
+## the tabs would run into it (bottom middle), so they wait while it's up
+const TABS_WAIT_FOR := "skill_shot_prompt"
 
 const TAB_ON := Color(0.2, 1, 0.3, 1)
 const TAB_OFF := Color(0.2, 1, 0.3, 0.55)
@@ -65,6 +70,7 @@ func _process(delta: float) -> void:
 	var huds: Array = []
 	var popups: Array = []
 	var live := {}
+	var tabs_wait := false
 	for w in box.get_children():
 		var id := w.get_instance_id()
 		live[id] = true
@@ -74,7 +80,9 @@ func _process(delta: float) -> void:
 		var name := _widget_name(w)
 		if MODE_HUDS.has(name):
 			huds.append(w)
-		elif _priority(w) >= POPUP_PRIORITY and name not in NOT_POPUPS:
+		elif name == TABS_WAIT_FOR:
+			tabs_wait = true
+		elif _expires(w) and name not in OWN_PLACE:
 			popups.append(w)
 	for id in _seen.keys():
 		if not live.has(id):
@@ -94,6 +102,8 @@ func _process(delta: float) -> void:
 	if not popups.is_empty():
 		for w in huds:
 			w.visible = false
+		_tabs.visible = false
+	if tabs_wait:
 		_tabs.visible = false
 
 
@@ -159,6 +169,10 @@ func _widget_name(w: Node) -> String:
 	return key if key is String and key != "" else String(w.name)
 
 
-func _priority(w: Node) -> int:
-	var p = w.get("priority")
-	return p if p is int else 0
+## true if base_slide will take w away on a timer (a widget_player expire)
+func _expires(w: Node) -> bool:
+	var timers = get_parent().get("_expirations")
+	if not timers is Dictionary:
+		return false
+	var timer = timers.get(_widget_name(w))
+	return is_instance_valid(timer) and not timer.is_stopped()
