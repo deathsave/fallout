@@ -24,12 +24,33 @@ class Karma(Mode):
     chooses GOOD, the right EVIL, both together NEUTRAL: a press waits
     BOTH_FLIPPERS_MS for the other flipper before it counts alone.
     Plunging without a press is NEUTRAL too. Either way karma is set for
-    the rest of the player's game and karma_chosen is posted. Start is left alone: on ball 1 it
-    still adds players. What each side pays is in karma.yaml.
+    the rest of the player's game and karma_chosen is posted. Start is
+    left alone: on ball 1 it still adds players. What each side pays is in
+    karma.yaml; NEUTRAL's 10% off comes as the game ends
+    (_neutral_penalty).
     """
 
     def mode_init(self):
         self._pressed = None
+        # a machine handler, not a mode one: karma stops with each ball,
+        # and the game ends after the last ball's bonus
+        self.machine.events.add_handler('game_will_end', self._neutral_penalty)
+
+    def _neutral_penalty(self, **kwargs):
+        """NEUTRAL loses 10% of the final score (rounded down to 50s, so
+        scores stay multiples of 50),
+        just before the game ends, so the high scores and the match number
+        see what's left. Nothing says so until then: the match shows it
+        first (modes/match), from neutral_penalty."""
+        del kwargs
+        if not self.machine.game:
+            return
+        for player in self.machine.game.player_list:
+            penalty = player['score'] // 500 * 50 \
+                if player['karma'] == 'NEUTRAL' else 0
+            player['neutral_penalty'] = penalty
+            if penalty:
+                player['score'] -= penalty
 
     def mode_start(self, **kwargs):
         del kwargs

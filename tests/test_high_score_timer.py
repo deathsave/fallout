@@ -15,6 +15,8 @@ class TestHighScoreTimer(BallHelpers):
     def play_game_to(self, score):
         """Play a 3-ball game to score; ends with initials being asked."""
         self.start_game_and_plunge()
+        # not NEUTRAL, so the game end doesn't take 10% off (modes/karma)
+        self.machine.game.player.karma = 'GOOD'
         self.machine.game.player.score = score
         for ball in range(3):
             if ball:                                # plunge the next ball

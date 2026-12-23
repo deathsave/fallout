@@ -10,12 +10,27 @@
 # Display 1 (slides/match_slide.tscn): every player's number and a rolling
 # number for 3 seconds, then it lands: MATCH - FREE GAME or NO MATCH, for
 # 3 seconds. The cabinet runs on free play, so a match is for the glory.
+#
+# Before the match, each NEUTRAL player sees their karma cost them: NEUTRAL,
+# NO ONE LIKED THAT, -10% SCORE, how much and what's left
+# (slides/neutral_penalty.tscn), 3 seconds each. That's the only place the
+# penalty shows.
 
 mode:
     code: match.FalloutMatch
 
 slide_player:
+    # first, each NEUTRAL player's 10% off (code/match.py, modes/karma)
+    neutral_penalty{first}:
+        neutral_penalty:
+            target: display1
+            priority: 1100
+    neutral_penalty{not first}:
+        neutral_penalty:
+            action: update
     match_start:
+        neutral_penalty:
+            action: remove
         match_slide:
             target: display1
             priority: 1100

@@ -233,3 +233,99 @@ class TestKarma(BallHelpers):
         self.assertEqual(1, len(karma))
         self.assertEqual('karma_deeds', karma[0]['player_score_entry'])
         self.assertEqual(25000, karma[0]['score'].evaluate({}))
+
+    # --- NEUTRAL loses 10% as the game ends ---
+
+    def end_game(self):
+        """Play the rest of the game out (3 balls), through the match.
+        Returns each player's score just before the penalty, and the
+        events in the order they came."""
+        before = {}
+        order = []
+
+        def will_end(**kwargs):
+            del kwargs
+            for p in self.machine.game.player_list:
+                before[p.number] = p.score
+        self.machine.events.add_handler('game_will_end', will_end,
+                                        priority=10000)
+        def record(name, **kwargs):
+            order.append((name, kwargs))
+        for event in ('neutral_penalty', 'match_start'):
+            self.machine.events.add_handler(event, record, name=event)
+        while self.machine.game and not before:
+            self.advance_time_and_run(16)
+            self.drain_ball()
+            self.advance_time_and_run(15)
+            if self.machine.game and self.machine.game.balls_in_play \
+                    and self.machine.switches['s_shooter_lane'].state:
+                self.plunge()
+        self.advance_time_and_run(10)       # the penalty and the match
+        return before, order
+
+    def test_neutral_loses_ten_percent_at_the_end(self):
+        self.start_game()
+        self.both_flippers()
+        self.plunge()
+        player = self.player()
+        player.score = 1234550
+        self.mock_event('neutral_penalty')
+        self.advance_time_and_run(1)
+        self.assertEventNotCalled('neutral_penalty')     # not in the game
+        before, order = self.end_game()
+        penalty = before[1] // 500 * 50
+        self.assertEqual(before[1] - penalty, player.score)
+        self.assertEqual(0, player.score % 50)
+        self.assertEqual(penalty, player.neutral_penalty)
+        self.assertEqual(['neutral_penalty', 'match_start'],
+                         [e for e, _ in order])
+        args = order[0][1]
+        self.assertTrue(args['first'])
+        self.assertEqual('', args['player'], "one player: no PLAYER n")
+        self.assertEqual('-{:,}'.format(penalty), args['penalty'])
+        self.assertEqual('{:,}'.format(player.score), args['score'])
+
+    def test_no_press_is_neutral_and_loses_it_too(self):
+        self.start_game()
+        self.plunge()
+        player = self.player()
+        player.score = 500000
+        before, _ = self.end_game()
+        self.assertEqual(before[1] - before[1] // 500 * 50, player.score)
+
+    def check_no_penalty(self, flipper):
+        self.choose_and_plunge(flipper)
+        player = self.player()
+        player.score = 1234550
+        before, order = self.end_game()
+        self.assertEqual(before[1], player.score)
+        self.assertEqual(0, player.neutral_penalty)
+        self.assertEqual(['match_start'], [e for e, _ in order])
+
+    def test_good_loses_nothing(self):
+        self.check_no_penalty('s_left_flipper')
+
+    def test_evil_loses_nothing(self):
+        self.check_no_penalty('s_right_flipper')
+
+    def test_two_players_only_the_neutral_one_loses_it(self):
+        self.start_game()
+        self.hit_and_release_switch('s_start')      # player 2
+        self.advance_time_and_run(1)
+        self.flip('s_right_flipper')                # player 1 EVIL
+        self.plunge()
+        p1 = self.player()
+        p1.score = 1000000
+        self.advance_time_and_run(16)
+        self.drain_ball()
+        self.advance_time_and_run(15)
+        self.assertEqual(2, self.player().number)
+        self.plunge()                               # player 2 NEUTRAL
+        p2 = self.player()
+        p2.score = 2000000
+        before, order = self.end_game()
+        self.assertEqual(before[1], p1.score)
+        self.assertEqual(before[2] - before[2] // 500 * 50, p2.score)
+        self.assertEqual(['neutral_penalty', 'match_start'],
+                         [e for e, _ in order])
+        self.assertEqual('PLAYER 2', order[0][1]['player'])

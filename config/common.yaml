@@ -745,6 +745,9 @@ player_vars:
         initial_value: 0
     karma_deeds:
         initial_value: 0
+    # NEUTRAL's 10% off the final score, taken as the game ends (karma.py)
+    neutral_penalty:
+        initial_value: 0
     # perk roulette (modes/perks): the running perk, what it does, seconds
     # left, and how many perks this game
     perk_name:
