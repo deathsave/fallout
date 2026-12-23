@@ -1,11 +1,11 @@
 #config_version=6
 ##! mode: skill_shot
 #
-# Skill shot - at the start of every ball. While the ball waits in the
-# shooter lane the left spinner's crosshair is lit purple. Plunge hard
-# enough for the ball to go all the way around: if the left spinner is the
-# first shot it hits, the other six shots light purple and you have 7
-# seconds to hit any one of them for its value (50,000 to 200,000 by
+# Skill shot - at the start of every ball. The six skill shots' crosshairs
+# (every shot but the left spinner, which isn't one) pulse purple from
+# the start of the ball. Plunge hard enough for the ball to go all the way
+# around: if the left spinner is the first shot it hits, display 1 shows
+# HIT A LIT SHOT and you have 7 seconds to hit any one of them for its value (50,000 to 200,000 by
 # difficulty; see variable_player below) and 5 caps. After the countdown
 # reaches 0 the shots stay lit for a 2 second grace period, so a shot
 # already on its way still counts. Hitting one of those six before the
@@ -24,10 +24,11 @@ mode:
     code: skill_shot.SkillShot
 
 shot_profiles:
+    # no show of its own: skill_six_crosshairs (below) lights them, pulsing,
+    # for the whole skill shot
     skill_target:
         states:
             - name: lit
-              show: skill_crosshair
         advance_on_hit: false
         show_when_disabled: false
 
@@ -37,43 +38,31 @@ shots:
         profile: skill_target
         start_enabled: false
         persist_enable: false
-        show_tokens:
-            crosshair: cross2
     skill_vault_lock:
         hit_events: balldevice_bd_lock_ball_entered
         profile: skill_target
         start_enabled: false
         persist_enable: false
-        show_tokens:
-            crosshair: cross3
     skill_center_ramp:
         switch: s_center_ramp
         profile: skill_target
         start_enabled: false
         persist_enable: false
-        show_tokens:
-            crosshair: cross4
     skill_scoop:
         switch: s_scoop
         profile: skill_target
         start_enabled: false
         persist_enable: false
-        show_tokens:
-            crosshair: cross5
     skill_right_ramp:
         switch: s_right_ramp
         profile: skill_target
         start_enabled: false
         persist_enable: false
-        show_tokens:
-            crosshair: cross6
     skill_right_spinner:
         switch: s_rspinner
         profile: skill_target
         start_enabled: false
         persist_enable: false
-        show_tokens:
-            crosshair: cross7
 
 shot_groups:
     # lit together once the left spinner opens the window
@@ -137,7 +126,7 @@ variable_player:
             int: 0
         skill_target_name:
             action: set
-            string: LEFT SPINNER
+            string: ""
     skill_window_opened:
         skill_window:
             action: set
@@ -186,23 +175,35 @@ variable_player:
             int: 50000
 
 show_player:
-    # the left spinner's crosshair until the window opens
+    # the six skill shots' crosshairs pulse purple for as long as the skill
+    # shot runs (they only count once the left spinner opens the window)
     mode_skill_shot_started:
-        skill_lead:
-            show: skill_crosshair
-            show_tokens:
-                crosshair: cross1
-    skill_window_opened:
-        skill_lead:
-            action: stop
+        skill_shots_lit:
+            show: skill_six_crosshairs
+            loops: -1
 
 shows:
-    skill_crosshair:
-        - lights:
-              (crosshair): 9933FF   # purple
+    # a pulse: up to purple and back down to a dim purple, 0.8s a beat
+    skill_six_crosshairs:
+        - duration: 400ms
+          lights:
+              cross2: 9933FF-f350ms
+              cross3: 9933FF-f350ms
+              cross4: 9933FF-f350ms
+              cross5: 9933FF-f350ms
+              cross6: 9933FF-f350ms
+              cross7: 9933FF-f350ms
+        - duration: 400ms
+          lights:
+              cross2: 2B0F47-f350ms
+              cross3: 2B0F47-f350ms
+              cross4: 2B0F47-f350ms
+              cross5: 2B0F47-f350ms
+              cross6: 2B0F47-f350ms
+              cross7: 2B0F47-f350ms
 
-# display 1: the left spinner, then HIT A LIT SHOT and its
-# seconds (scripts/skill_shot_prompt.gd); this mode's widget, so it goes
+# display 1: nothing until the left spinner opens the window, then SKILL
+# SHOT, HIT A LIT SHOT and its seconds (scripts/skill_shot_prompt.gd); this mode's widget, so it goes
 # with it
 widget_player:
     # added once base_slide exists: this mode starts on ball_started ahead

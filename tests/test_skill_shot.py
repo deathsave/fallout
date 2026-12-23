@@ -14,7 +14,6 @@ class TestSkillShot(BallHelpers):
         'cross6': ('s_right_ramp', 100000),
         'cross7': ('s_rspinner', 50000),
     }
-    PURPLE = '(153, 51, 255)'
 
     def player(self):
         return self.machine.game.player
@@ -37,8 +36,18 @@ class TestSkillShot(BallHelpers):
         self.advance_time_and_run(.1)
 
     def purple(self):
-        return [c for c in ['cross1'] + list(self.SHOTS)
-                if str(self.machine.lights[c].get_color()) == self.PURPLE]
+        """Crosshairs the skill shot lights: purple at any point of its
+        pulse (red and blue on, green low), while the mode (and so its
+        pulse) runs; the award's light show sweeps purple across the
+        crosshairs after the skill shot ends."""
+        if not self.machine.modes['skill_shot'].active:
+            return []
+        lit = []
+        for c in ['cross1'] + list(self.SHOTS):
+            r, g, b = self.machine.lights[c].get_color().rgb
+            if r and b and g < r < b:
+                lit.append(c)
+        return lit
 
     def shoot(self, crosshair):
         how = self.SHOTS[crosshair][0]
@@ -50,18 +59,28 @@ class TestSkillShot(BallHelpers):
             self.hit_and_release_switch(how)
             self.advance_time_and_run(.5)
 
-    def test_left_spinner_is_lit_before_the_plunge(self):
+    def test_the_six_are_lit_before_the_plunge(self):
         self.start_game()
-        self.assertEqual(['cross1'], self.purple())
-        self.assertEqual('LEFT SPINNER', self.player().skill_target_name)
+        self.assertEqual(sorted(self.SHOTS), sorted(self.purple()))
+        self.assertEqual('', self.player().skill_target_name)
         self.assertEqual(0, self.player().skill_window)
+
+    def test_the_six_pulse(self):
+        self.start_game()
+        seen = set()
+        for _ in range(20):
+            self.advance_time_and_run(.05)
+            seen.add(self.machine.lights['cross2'].get_color().rgb)
+            self.assertEqual(sorted(self.SHOTS), sorted(self.purple()))
+        self.assertIn((153, 51, 255), seen)
+        self.assertGreater(len(seen), 4, "it fades up and down")
 
     def test_flippers_do_not_move_it(self):
         self.start_game()
         for switch in ('s_left_flipper', 's_right_flipper'):
             self.hit_and_release_switch(switch)
             self.advance_time_and_run(.5)
-        self.assertEqual(['cross1'], self.purple())
+        self.assertEqual(sorted(self.SHOTS), sorted(self.purple()))
 
     def test_left_spinner_first_lights_the_other_six(self):
         self.start_game()
@@ -165,7 +184,7 @@ class TestSkillShot(BallHelpers):
         self.advance_time_and_run(5)
         self.assertEqual(2, self.player().ball)
         self.assertModeRunning('skill_shot')
-        self.assertEqual(['cross1'], self.purple())
+        self.assertEqual(sorted(self.SHOTS), sorted(self.purple()))
         self.assertEqual(0, self.player().skill_window)
 
     # --- the slings can't spoil it ---

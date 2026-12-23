@@ -32,9 +32,10 @@ Starting a Ball
 Every ball starts with a **10 second ball save** once the ball leaves the
 shooter lane.
 
-Every ball also has a **skill shot**: plunge hard enough for the ball to go
-all the way around. If the **left spinner** is the first shot it hits, the
-other six shots light purple and you have **7 seconds** to hit any of them,
+Every ball also has a **skill shot**: the six skill shots (every shot but the
+left spinner) pulse purple. Plunge hard enough for the ball to go all the way
+around. If the **left spinner** is the first shot it hits, you have
+**7 seconds** to hit any of the purple shots,
 for 50,000 to 200,000 (the harder the shot, the more it's worth) and 5 caps.
 A shot that lands just after the countdown hits 0 still counts. Hitting one of
 those six before the left spinner spoils it.
