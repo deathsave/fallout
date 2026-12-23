@@ -1,6 +1,7 @@
 """Tests the attract mode light show."""
 
 from tests.machine_test_case import FalloutMachineTestCase
+from tests.test_vault_multiball import BallHelpers
 
 
 class TestAttractLightShow(FalloutMachineTestCase):
@@ -87,11 +88,11 @@ class TestAttractSlides(FalloutMachineTestCase):
     def test_slides_restart_when_show_loops(self):
         show = self.machine.shows['attract_display_show']
         show.play(priority=300, loops=-1)
-        self.advance_time_and_run(50)            # a little over one loop
+        self.advance_time_and_run(55)            # a little over one loop
         first = list(self.on_screen)
-        self.advance_time_and_run(48)
-        expected = ['attract_slide1', 'fo1_logo_slide', 'fo1_get_ready_slide',
-                    'dspc_animation_slide', 'show_final_scores',
+        self.advance_time_and_run(53)
+        expected = ['show_final_scores', 'attract_slide1', 'fo1_logo_slide',
+                    'fo1_get_ready_slide', 'dspc_animation_slide',
                     'attract_slide2', 'fo2_logo_slide', 'fo2_get_ready_slide',
                     'show_high_scores', 'attract_slide3']
         self.assertEqual(expected, first[:10])
@@ -226,3 +227,34 @@ class TestAttractTips(FalloutMachineTestCase):
         self.flip('s_left_flipper')
         self.assertEqual(before, (self.tips, self.stacks['display2']))
 
+
+
+class TestFinalScoresAfterAGame(BallHelpers):
+
+    """Attract starts with the final scores, for 10 seconds, after a game
+    as well as on every loop."""
+
+    def test_first_slide_for_ten_seconds(self):
+        show = self.machine.shows['attract_display_show']
+        steps = [s for s in show.show_steps if 'slides' in s]
+        self.assertEqual('play',
+                         steps[0]['slides']['show_final_scores']['action'])
+        self.assertEqual(10, steps[0]['duration'])
+        self.assertEqual('remove',
+                         steps[1]['slides']['show_final_scores']['action'])
+        shown = [n for s in steps for n, e in s['slides'].items()
+                 if e.get('action', 'play') == 'play']
+        self.assertEqual(1, shown.count('show_final_scores'), "once a loop")
+
+    def test_a_game_ending_goes_to_attract_with_the_scores(self):
+        self.start_game_and_plunge()
+        self.machine.game.player.score = 0       # no high score to enter
+        while self.machine.game:
+            self.advance_time_and_run(16)
+            self.drain_ball()
+            self.advance_time_and_run(15)
+            if self.machine.game and self.machine.game.balls_in_play:
+                self.release_switch_and_run('s_shooter_lane', 1)
+        self.advance_time_and_run(1)
+        self.assertModeRunning('attract')
+        self.assertIn('player1_score', self.machine.variables.machine_vars)
