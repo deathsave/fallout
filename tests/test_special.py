@@ -50,6 +50,51 @@ class TestSpecial(QuestHelpers):
         self.assertEqual(1, self.player().special_count)
         self.assertEventCalled('special_letter_earned', times=1)
 
+    def test_the_letter_pops_up_after_the_skill_shot_does(self):
+        self.start_play()
+        self.mock_event('special_letter_show')
+        self.feat(5)
+        self.assertEqual(1 << 5, self.player().special_mask)
+        self.advance_time_and_run(2.3)
+        self.assertEventNotCalled('special_letter_show')
+        self.advance_time_and_run(.6)
+        self.assertEventCalledWith('special_letter_show', letter='A',
+                                   word='AGILITY', count=1)
+
+    def test_the_letter_waits_for_a_quest_intro(self):
+        self.start_play()
+        self.mock_event('special_letter_show')
+        self.feat(5)
+        self.advance_time_and_run(2)
+        self.post_event('quest_intro')
+        self.advance_time_and_run(2.9)
+        self.assertEventNotCalled('special_letter_show')
+        self.advance_time_and_run(.6)
+        self.assertEventCalled('special_letter_show', times=1)
+
+    def test_letters_pop_up_one_at_a_time(self):
+        self.start_play()
+        self.mock_event('special_letter_show')
+        self.feat(0)
+        self.feat(2)
+        self.advance_time_and_run(3.5)
+        self.assertEventCalled('special_letter_show', times=1)
+        self.advance_time_and_run(2.5)
+        self.assertEventCalled('special_letter_show', times=2)
+        self.assertEqual('E', self._last_event_kwargs[
+            'special_letter_show']['letter'])
+        self.advance_time_and_run(10)
+        self.assertEventCalled('special_letter_show', times=2)
+
+    def test_waiting_letters_are_dropped_when_the_dam_starts(self):
+        self.start_play()
+        self.mock_event('special_letter_show')
+        self.spell_all()
+        self.scoop()
+        self.assertModeRunning('hoover_dam')
+        self.advance_time_and_run(10)
+        self.assertEventNotCalled('special_letter_show')
+
     def test_either_multiball_super_is_intelligence(self):
         self.start_play()
         self.post_event('mutation_super_collect')

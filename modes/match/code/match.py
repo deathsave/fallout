@@ -9,6 +9,8 @@ from mpf.modes.match.code.match import Match
 # stays up this long after
 ROLL_SECS = 3
 RESULT_SECS = 3
+# each NEUTRAL player's 10% off (modes/karma) is up this long, first
+NEUTRAL_SECS = 3
 
 NUMBERS = tuple(range(0, 100, 10))     # 00, 10, ... 90
 
@@ -23,12 +25,31 @@ class FalloutMatch(Match):
     of a chance to match: with 2 players that's about 19%. MPF's own
     formula makes any 2 different numbers a sure match, so it's replaced.
 
-    The game ending posts match_start (match_number0-3, empty for players
+    First, for each NEUTRAL player whose score lost 10% as the game ended
+    (neutral_penalty, modes/karma), neutral_penalty is posted (first,
+    player, penalty, score) and display 1 says so for NEUTRAL_SECS.
+
+    Then match_start is posted (match_number0-3, empty for players
     not in the game): display 1 shows the numbers and a rolling one for
     ROLL_SECS. Then match_has_match or match_no_match (winner_number,
     winners, result) lands it, for RESULT_SECS. The cabinet is on free
     play, so a match is the knocker's moment: MATCH - FREE GAME.
     """
+
+    async def _show_neutral_penalties(self) -> None:
+        players = self.machine.game.player_list
+        first = True
+        for player in players:
+            if not player['neutral_penalty']:
+                continue
+            self.machine.events.post(
+                'neutral_penalty', first=first,
+                player='PLAYER {}'.format(player.number)
+                if len(players) > 1 else '',
+                penalty='-{:,}'.format(player['neutral_penalty']),
+                score='{:,}'.format(player['score']))
+            first = False
+            await asyncio.sleep(NEUTRAL_SECS)
 
     def _get_match_numbers(self):
         return [(player.score // 100 % 10) * 10
@@ -43,6 +64,7 @@ class FalloutMatch(Match):
     async def _run(self) -> None:
         if not self.machine.game or not self.machine.game.player_list:
             return
+        await self._show_neutral_penalties()
         match_percentage = self.machine.settings.get_setting_value(
             "match_percentage")
         match_numbers = self._get_match_numbers()

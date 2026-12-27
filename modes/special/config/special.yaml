@@ -51,10 +51,11 @@ ball_holds:
             - ball_will_end
         release_all_events: hoover_dam_go, ball_will_end
 
-# display 1: the letter just earned; THE BATTLE OF HOOVER DAM IS LIT; the
+# display 1: the letter just earned, once the pop-up for the feat itself
+# (and any other in POPUPS, special.py) has cleared; THE BATTLE OF HOOVER DAM IS LIT; the
 # battle's total once it's over (posted as hoover_dam stops)
 widget_player:
-    special_letter_earned:
+    special_letter_show:
         special_letter:
             slide: base_slide
             priority: 11
@@ -71,7 +72,7 @@ widget_player:
             expire: 5s
 
 sound_player:
-    special_letter_earned:
+    special_letter_show:
         objective:
             action: play
             bus: sfx

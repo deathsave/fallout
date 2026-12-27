@@ -32,29 +32,29 @@ Starting a Ball
 Every ball starts with a **10 second ball save** once the ball leaves the
 shooter lane.
 
-Every ball also has a **skill shot**: a purple crosshair lights one of the
-seven shots, the flippers move it (once you've chosen your karma), and the
-plunge locks it in. Make that shot first, within 10 seconds, for 50,000 to
-200,000 and 5 caps. While the skill shot is on, **holding the left flipper
-switches the left spinner off**: the ball can pass it without scoring or
-spoiling the skill shot.
+Every ball also has a **skill shot**: the six skill shots (every shot but the
+left spinner) pulse purple. Plunge hard enough for the ball to go all the way
+around. If the **left spinner** is the first shot it hits, you have
+**7 seconds** to hit any of the purple shots,
+for 50,000 to 200,000 (the harder the shot, the more it's worth) and 5 caps.
+A shot that lands just after the countdown hits 0 still counts. Hitting one of
+those six before the left spinner spoils it.
 
 Karma
 -----
 
-Before every ball, while the ball waits in the shooter lane, the main monitor
-asks you to **choose your karma**. One press of a flipper decides it:
+On your first ball, while it waits in the shooter lane, the main monitor asks
+you to **choose your karma**. Your flippers decide it for your whole game:
 
 - **Left flipper: GOOD.** Quests and Vault Evacuation score **+50%**, and every
   quest you win pays **10 extra caps**.
 - **Right flipper: EVIL.** V.A.T.S., Creature Hunts and the Deathclaw Alpha
   score **+50%**, and every kill pays **10 extra caps**: finishing V.A.T.S.,
   killing a creature or killing an Alpha.
+- **Both flippers together: NEUTRAL.** Nothing extra, just your skill.
 
-Plunge without pressing and you keep last ball's side (on your first ball,
-that means **NEUTRAL**: nothing extra). After that the flippers aim the skill
-shot as usual. You can switch sides every ball. Your side shows at the top left
-of the second monitor.
+Plunge without pressing and you're NEUTRAL too.
+Later balls skip the menu. Your side shows at the top left of the second monitor.
 
 Every good deed done while GOOD, and every kill made while EVIL, also pays
 **25,000** in the end-of-ball bonus, for the rest of the game.

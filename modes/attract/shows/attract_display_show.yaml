@@ -10,11 +10,20 @@
 #
 # The fo1_/fo2_ slides show the Fallout 1 and 2 logos and "Get Ready"
 # loading screens from images/attract/.
+#
+# Each loop starts with the last game's final scores, for 10 seconds; a
+# game ending starts attract, so that's also the first thing after a game.
     - time: "+.3"
+      slides:
+        show_final_scores:
+          action: play
+        attract_slide3:          # left over from the previous loop
+          action: remove
+    - time: "+10"
       slides:
         attract_slide1:
           action: play
-        attract_slide3:          # left over from the previous loop
+        show_final_scores:
           action: remove
     - time: "+5"
       slides:
@@ -36,15 +45,9 @@
           action: remove
     - time: "+7"
       slides:
-        show_final_scores:
-          action: play
-        dspc_animation_slide:
-          action: remove
-    - time: "+5"
-      slides:
         attract_slide2:
           action: play
-        show_final_scores:
+        dspc_animation_slide:
           action: remove
     - time: "+5"
       slides:
