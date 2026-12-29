@@ -6,8 +6,8 @@ An ESP32 draws it; the cabinet PC only sends it short messages over USB. The
 sketch is in `hardware/quest_display/`.
 
 !!! note
-    Not in the game yet: MPF doesn't send the messages, and `quest_ready` is
-    still a light in `config/common.yaml`.
+    Tested with the real display and the game on a Mac, but not on the cabinet
+    yet. `quest_ready` is still a light in `config/common.yaml` too.
 
 ![Every screen](quest-display.png)
 
@@ -78,3 +78,37 @@ The quests are the keys in `QUESTS` in `modes/quests/code/quests.py`: `hack`,
 
 Opening the port restarts most ESP32 boards. Wait for the line
 `READY quest_display 1` before sending anything.
+
+In the game
+-----------
+
+`custom_code/quest_display.py` follows the game and sends the messages.
+`config/quest_display.yaml` loads it, and `production_linux.yaml` includes that,
+so the cabinet needs no other setup. To run it on another computer:
+`mpf both -c development,quest_display`.
+
+| In the game | Sent |
+|---|---|
+| No game | `ATTRACT` |
+| White crosshairs being put out | `NEXT` |
+| Quest lit, also while another mode blocks it | `LIT` |
+| Ball held for the intro | `INTRO` |
+| Quest running | `RUN`, then `TIME` each second |
+| Settlement Defense, which has no clock | `RUN settlement 0` |
+| Quest completed or failed | `WIN` or `FAIL`, then the following `NEXT` |
+| Quest cut short by a drain or a multiball | The following `NEXT`, no result |
+| MPF shutting down | `OFF` |
+
+The display is found by its USB chip (CP2102, CH340 or CH9102), never by port
+name, and FAST boards are never opened. It can be plugged in or restarted at any
+time and catches up within about 10 seconds. Without it the game runs the same.
+The log says `Quest display: ready on ...` once it's found.
+
+!!! warning
+    A board with a CH9102 chip shows up on Linux as `/dev/ttyACM*`, like the FAST
+    boards. That can renumber them, and `config/production/ubuntu.yaml` expects
+    the expansion board on `/dev/ttyACM1`. CP2102 and CH340 boards show up as
+    `/dev/ttyUSB*` and don't have this problem.
+
+On Ubuntu 22.04 the `brltty` package (for Braille displays) can take over a
+CH340 board, so its `/dev/ttyUSB*` never appears.

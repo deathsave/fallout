@@ -1,0 +1,9 @@
+#config_version=6
+
+# The round quest display at the left ramp: an ESP32 on USB
+# (custom_code/quest_display.py, docs/build/quest-display.md). It's found by
+# its USB chip, so there's no port to set, and the game runs the same when
+# it isn't plugged in.
+
+custom_code:
+    - custom_code.quest_display.QuestDisplay

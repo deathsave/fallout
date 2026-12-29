@@ -9,6 +9,7 @@
 # What runs:
 #   tests/test_X.py                that file, and the test files that import it
 #   modes/X/...                    tests/test_X.py, and any test file naming X
+#   custom_code/X.py               tests/test_X.py
 #   modes/base, config/, shows/,
 #   tests/machine_test_case.py     the whole suite (everything depends on them)
 #   anything else (docs, widgets, slides, scripts, images, sounds, bin, ...)
@@ -45,6 +46,9 @@ for f in "${files[@]}"; do
       [ -f "$f" ] && add "$f"
       mod=$(basename "$f" .py)
       while IFS= read -r t; do add "$t"; done < <(importers "$mod") ;;
+    custom_code/*.py)
+      mod=$(basename "$f" .py)
+      [ -f "tests/test_$mod.py" ] && add "tests/test_$mod.py" ;;
     modes/*/*)
       mode=${f#modes/}; mode=${mode%%/*}
       [ -f "tests/test_$mode.py" ] && add "tests/test_$mode.py"

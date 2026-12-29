@@ -1,0 +1,7 @@
+#config_version=6
+
+# For tests/test_quest_display.py: the game with the quest display's code.
+
+config:
+    - development.yaml
+    - quest_display.yaml

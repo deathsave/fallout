@@ -3,4 +3,5 @@
 config:
 - common.yaml
 - production/ubuntu.yaml
+- quest_display.yaml
 # - inlane_post.yaml    # once the quest post is wired: set its number first
