@@ -6,8 +6,8 @@ An ESP32 draws it; the cabinet PC only sends it short messages over USB. The
 sketch is in `hardware/quest_display/`.
 
 !!! note
-    Tested with the real display and the game on a Mac, but not on the cabinet
-    yet. `quest_ready` is still a light in `config/common.yaml` too.
+    Running on the cabinet since December 2026. `quest_ready` is still a light
+    in `config/common.yaml` too.
 
 ![Every screen](quest-display.png)
 
@@ -52,6 +52,25 @@ It runs a demo of every screen until it gets a message.
 | Red and blue swapped | `p.rgb_order = true` |
 | Wrong way up | `ROTATION` 1, 2 or 3 |
 
+Attract show
+------------
+
+Between games the display goes round these scenes, 48 seconds in all. They're
+in the sketch (`SCENES` in `screens.h` has the order and lengths), so changing
+them means loading it again.
+
+![The attract show](quest-display-attract.png)
+
+| Scene | Seconds |
+|---|---|
+| The vault door turns, then rolls open | 6.5 |
+| PRESS START | 3.6 |
+| A radar sweep | 5.5 |
+| 8 QUESTS, then each one's icon and title | 17.6 |
+| Hit 3 crosshairs, shoot the left ramp | 6.2 |
+| A mini nuke falls and goes off | 5 |
+| PRESS START | 3.6 |
+
 Messages
 --------
 
@@ -61,7 +80,7 @@ sense. To try them, open the IDE's Serial Monitor with line endings set to
 
 | Message | Shows |
 |---|---|
-| `ATTRACT` | The turning vault door |
+| `ATTRACT` | The attract show, from its start |
 | `NEXT hack 1 3` | The next quest, dim, with 1 of 3 crosshairs hit |
 | `LIT hack` | The quest is lit: its icon, then SHOOT |
 | `INTRO hack` | The quest's title, while the post holds the ball |

@@ -12,7 +12,9 @@
 // screen sets what INK_MAIN, INK_SHADE and INK_DARK are (usePalette).
 enum {
   INK_BLACK, INK_MAIN, INK_SHADE, INK_DARK, INK_WHITE,
-  INK_GREEN, INK_RED, INK_AMBER, INK_GREY
+  INK_GREEN, INK_RED, INK_AMBER, INK_GREY,
+  INK_FADE,             // the first of FADES more, for a scene's own shades
+  FADES = 7
 };
 
 struct QuestInfo {
@@ -85,12 +87,19 @@ inline void thickLine(Canvas& c, float x0, float y0, float x1, float y1,
 }
 
 inline void text(Canvas& c, const char* s, int y, const lgfx::IFont* font, int color,
-                 float size = 1) {
+                 float size = 1, int x = C) {
   c.setFont(font);
   c.setTextSize(size);
   c.setTextDatum(textdatum_t::middle_center);
   c.setTextColor(color);
-  c.drawString(s, C, y);
+  c.drawString(s, x, y);
+}
+
+inline void title(Canvas& c, const QuestInfo& q) {
+  const lgfx::IFont* big = &fonts::FreeSansBold24pt7b;
+  const lgfx::IFont* small = &fonts::FreeSansBold18pt7b;
+  text(c, q.line1, 94, strlen(q.line1) > 5 ? small : big, INK_MAIN);
+  text(c, q.line2, 146, strlen(q.line2) > 5 ? small : big, INK_WHITE);
 }
 
 // ---- the quest icons: each fills about 80 pixels either side of the middle
@@ -235,20 +244,218 @@ struct State {
   uint32_t since = 0;             // when the screen came up
 };
 
-inline void drawAttract(Canvas& c, uint32_t t) {  // a turning vault door
+// ---- the attract show: scenes one after another, round and round --------
+// Each gets t, the time since it came up, and its length, both in ms.
+
+inline float ease(float x) {  // 0 to 1, slow at both ends
+  x = fmaxf(0, fminf(x, 1));
+  return x * x * (3 - 2 * x);
+}
+
+// The vault door turns, then rolls aside and lets the light in.
+inline void sceneVault(Canvas& c, uint32_t t, uint32_t length) {
+  const uint32_t ROLL_MS = 1800;
   usePalette(c, 0xFFD000);
   setColor(c, INK_SHADE, 0x1050C0);
   setColor(c, INK_DARK, 0x082860);
-  float turn = t / 4000.0f;
+  float roll = t + ROLL_MS > length ? ease((t + ROLL_MS - length) / (float)ROLL_MS) : 0;
+  if (roll > 0) {  // the way out, brighter toward the middle
+    for (int i = 0; i < FADES; i++) {
+      setColor(c, INK_FADE + i, dim(0xFFE8A0, (i + 1) / (float)FADES));
+      c.fillCircle(C, C, 104 - i * 14, INK_FADE + i);
+    }
+  }
+  int x = C + 236 * roll;
+  float turn = t / 4000.0f + 236 * roll / 106;  // rolls without slipping
   for (int i = 0; i < 12; i++) {
     float a = turn + i * 6.28319f / 12;
-    thickLine(c, C + 88 * cosf(a), C + 88 * sinf(a), C + 106 * cosf(a),
+    thickLine(c, x + 88 * cosf(a), C + 88 * sinf(a), x + 106 * cosf(a),
               C + 106 * sinf(a), 22, INK_MAIN);
   }
-  c.fillCircle(C, C, 94, INK_MAIN);
-  c.fillCircle(C, C, 82, INK_SHADE);
-  c.fillCircle(C, C, 74, INK_DARK);
-  text(c, "QUEST", C, &fonts::FreeSansBold18pt7b, INK_MAIN);
+  c.fillCircle(x, C, 94, INK_MAIN);
+  c.fillCircle(x, C, 82, INK_SHADE);
+  c.fillCircle(x, C, 74, INK_DARK);
+  text(c, "QUEST", C, &fonts::FreeSansBold18pt7b, INK_MAIN, 1, x);
+}
+
+inline void sceneStart(Canvas& c, uint32_t t, uint32_t) {
+  usePalette(c, 0xFFB000);
+  ring(c, 0, 1, INK_DARK);
+  for (int i = 0; i < 3; i++) {  // three lights chasing round the edge
+    float a = t * .15f + i * 120;
+    c.fillArc(C, C, 106, 119, a, a + 50, INK_MAIN);
+  }
+  if (t % 900 < 650) {
+    text(c, "PRESS", 96, &fonts::FreeSansBold24pt7b, INK_WHITE);
+    text(c, "START", 146, &fonts::FreeSansBold24pt7b, INK_MAIN);
+  }
+}
+
+// A radar sweep; whatever it passes over lights up, then fades.
+inline void sceneRadar(Canvas& c, uint32_t t, uint32_t) {
+  const float SWEEP = 6.28319f / 2200;  // once round in 2.2 seconds
+  usePalette(c, 0x00FF40);
+  float now = t * SWEEP;
+  for (int i = 0; i < FADES; i++) {  // the trail, faintest first
+    setColor(c, INK_FADE + i, dim(0x00FF40, .06f + .05f * i));
+    float a = now * 57.29578f - (FADES - i) * 9;
+    c.fillArc(C, C, 0, 112, a, a + 9.5f, INK_FADE + i);
+  }
+  for (int r = 37; r <= 111; r += 37) c.drawCircle(C, C, r, INK_SHADE);
+  c.drawFastHLine(8, C, 224, INK_SHADE);
+  c.drawFastVLine(C, 8, 224, INK_SHADE);
+  thickLine(c, C, C, C + 110 * cosf(now), C + 110 * sinf(now), 4, INK_MAIN);
+  ring(c, 0, 1, INK_DARK);
+  const struct { float angle; int radius; bool hostile; } BLIPS[] = {
+      {.7f, 70, false}, {2.3f, 48, true}, {3.6f, 84, false}, {5.2f, 62, true}};
+  for (const auto& blip : BLIPS) {
+    if (now < blip.angle) continue;  // not found yet
+    float since = fmodf(now - blip.angle, 6.28319f) / 6.28319f;
+    int size = 10 - 7 * since;
+    c.fillCircle(C + blip.radius * cosf(blip.angle), C + blip.radius * sinf(blip.angle),
+                 size, blip.hostile ? INK_RED : INK_WHITE);
+  }
+}
+
+// How many quests there are, then each one: its icon, then its title.
+inline void sceneQuests(Canvas& c, uint32_t t, uint32_t length) {
+  const uint32_t COUNT_MS = 1600;
+  if (t < COUNT_MS) {
+    char number[4];
+    snprintf(number, sizeof(number), "%d", QUEST_COUNT);
+    usePalette(c, 0xFFD000);
+    for (int i = 0; i < QUEST_COUNT; i++) {  // a part in each quest's color
+      float part = 1.0f / QUEST_COUNT;
+      if (t < i * 120u) break;
+      // the last quest's color takes a spare ink: there are FADES of them
+      int ink = i < FADES ? INK_FADE + i : (int)INK_SHADE;
+      setColor(c, ink, QUESTS[i].color);
+      ring(c, i * part + .008f, (i + 1) * part - .008f, ink);
+    }
+    text(c, number, 98, &fonts::FreeSansBold24pt7b, INK_WHITE, 2);
+    text(c, "QUESTS", 164, &fonts::FreeSansBold18pt7b, INK_MAIN);
+    return;
+  }
+  uint32_t each = (length - COUNT_MS) / QUEST_COUNT;
+  uint32_t into = (t - COUNT_MS) % each;
+  int quest = (t - COUNT_MS) / each;
+  if (quest >= QUEST_COUNT) quest = QUEST_COUNT - 1;
+  const QuestInfo& q = QUESTS[quest];
+  usePalette(c, q.color);
+  ring(c, 0, 1, INK_DARK);
+  ring(c, 0, fminf(into / 500.0f, 1), INK_MAIN);
+  if (into < each * 3 / 5) icon(c, quest, into + 400);
+  else title(c, q);
+}
+
+// How to start one: put three crosshairs out, then the left ramp.
+inline void sceneHow(Canvas& c, uint32_t t, uint32_t) {
+  const uint32_t HITS_MS = 3400;
+  usePalette(c, 0x00FF40);
+  if (t < HITS_MS) {
+    int hits = t < 900 ? 0 : (t - 900) / 700 + 1;
+    if (hits > 3) hits = 3;
+    for (int i = 0; i < 3; i++) {
+      ring(c, i / 3.0f + .012f, (i + 1) / 3.0f - .012f, i < hits ? INK_MAIN : INK_GREY);
+    }
+    bool hit = t >= 900 && (t - 900) % 700 < 160 && t < 900 + 3 * 700;
+    int ink = hit ? INK_MAIN : INK_WHITE;
+    c.fillArc(C, 86, 28, 35, 0.0f, 360.0f, ink);
+    c.fillRect(C - 3, 40, 7, 30, ink);
+    c.fillRect(C - 3, 103, 7, 30, ink);
+    c.fillRect(74, 83, 30, 7, ink);
+    c.fillRect(137, 83, 30, 7, ink);
+    text(c, "HIT 3", 158, &fonts::FreeSansBold18pt7b, INK_MAIN);
+    text(c, "CROSSHAIRS", 188, &fonts::FreeSansBold9pt7b, INK_WHITE);
+    return;
+  }
+  ring(c, 0, 1, t / 200 % 2 ? INK_MAIN : INK_DARK);
+  text(c, "SHOOT", 70, &fonts::FreeSansBold18pt7b, INK_WHITE);
+  text(c, "LEFT RAMP", 108, &fonts::FreeSansBold18pt7b, INK_MAIN, .85f);
+  for (int i = 0; i < 2; i++) {
+    int y = 142 + i * 24 - t / 60 % 8;
+    thickLine(c, 92, y + 20, C, y, 10, INK_MAIN);
+    thickLine(c, C, y, 148, y + 20, 10, INK_MAIN);
+  }
+}
+
+// A mini nuke falls, and the cloud goes up.
+inline void sceneNuke(Canvas& c, uint32_t t, uint32_t length) {
+  const uint32_t FALL_MS = 1100, FLASH_MS = 180;
+  usePalette(c, 0xFF6000);
+  if (t < FALL_MS) {
+    float fall = t / (float)FALL_MS;
+    int y = -40 + 220 * fall * fall;
+    c.fillRect(0, 196, 240, 44, INK_DARK);
+    c.fillTriangle(C, y - 12, C - 22, y - 44, C - 12, y - 14, INK_SHADE);
+    c.fillTriangle(C, y - 12, C + 22, y - 44, C + 12, y - 14, INK_SHADE);
+    c.fillRect(C - 20, y - 46, 40, 7, INK_SHADE);
+    c.fillEllipse(C, y, 19, 26, INK_MAIN);
+    c.fillCircle(C, y, 8, INK_AMBER);
+    return;
+  }
+  t -= FALL_MS;
+  if (t < FLASH_MS) {
+    c.fillCircle(C, C, 120, INK_WHITE);
+    return;
+  }
+  float grow = (t - FLASH_MS) / (float)(length - FALL_MS - FLASH_MS);
+  float up = 1 - (1 - grow) * (1 - grow);  // fast, then slowing
+  setColor(c, INK_FADE, dim(0xFF3000, .30f * (1 - grow) + .08f));  // the sky
+  setColor(c, INK_FADE + 1, 0x902000);
+  setColor(c, INK_FADE + 2, 0xE05000);
+  setColor(c, INK_FADE + 3, 0xFFB030);
+  c.fillCircle(C, C, 120, INK_FADE);
+  int top = 176 - 96 * up;             // the middle of the cap
+  float size = .35f + .65f * up;
+  int wide = 13 + 9 * up;              // the stem, wider at the ground
+  c.fillRect(C - wide, top, 2 * wide + 1, 204 - top, INK_FADE + 1);
+  c.fillRect(C - wide / 2, top, wide + 1, 204 - top, INK_FADE + 2);
+  c.fillEllipse(C, 200, 30 + 44 * up, 9 + 8 * up, INK_FADE + 1);
+  for (int layer = 0; layer < 3; layer++) {  // three shades of billows
+    float s = size * (1 - layer * .24f);
+    int ink = INK_FADE + 1 + layer, y = top - layer * 5;
+    float churn = 3 * sinf(t / 260.0f + layer);
+    c.fillEllipse(C, y, 66 * s, 34 * s, ink);
+    c.fillCircle(C - 44 * s, y + 6 * s + churn, 27 * s, ink);
+    c.fillCircle(C + 44 * s, y + 6 * s - churn, 27 * s, ink);
+    c.fillCircle(C, y - 16 * s + churn, 34 * s, ink);
+  }
+  c.fillRect(0, 206, 240, 34, INK_BLACK);
+}
+
+struct Scene {
+  void (*draw)(Canvas&, uint32_t t, uint32_t length);
+  uint32_t length;  // ms
+};
+
+const Scene SCENES[] = {
+    {sceneVault, 6500}, {sceneStart, 3600}, {sceneRadar, 5500}, {sceneQuests, 17600},
+    {sceneHow, 6200},   {sceneNuke, 5000},  {sceneStart, 3600},
+};
+
+inline uint32_t attractLength() {
+  uint32_t total = 0;
+  for (const Scene& scene : SCENES) total += scene.length;
+  return total;
+}
+
+inline void drawAttract(Canvas& c, uint32_t t) {
+  t %= attractLength();
+  for (const Scene& scene : SCENES) {
+    if (t >= scene.length) {
+      t -= scene.length;
+      continue;
+    }
+    scene.draw(c, t, scene.length);
+    // closes to a dot at the end of each scene and opens on the next
+    const uint32_t IRIS_MS = 220;
+    uint32_t edge = t < scene.length - t ? t : scene.length - t;
+    if (edge < IRIS_MS) {
+      c.fillArc(C, C, 120 * edge / IRIS_MS, 172, 0.0f, 360.0f, INK_BLACK);
+    }
+    return;
+  }
 }
 
 // Not lit yet: the next quest, dim, and a ring with a part per crosshair.
@@ -289,10 +496,7 @@ inline void drawIntro(Canvas& c, const State& s, uint32_t t) {
     icon(c, s.quest, t);
     return;
   }
-  const lgfx::IFont* big = &fonts::FreeSansBold24pt7b;
-  const lgfx::IFont* small = &fonts::FreeSansBold18pt7b;
-  text(c, q.line1, 94, strlen(q.line1) > 5 ? small : big, INK_MAIN);
-  text(c, q.line2, 146, strlen(q.line2) > 5 ? small : big, INK_WHITE);
+  title(c, q);
 }
 
 // Running: the seconds left, in a ring that empties. Red for the last 5.
@@ -464,9 +668,9 @@ class Screens {
     return false;
   }
 
-  // Attract, then each quest from its first crosshair to its result.
+  // The attract show, then each quest from its first crosshair to its result.
   void runDemo(uint32_t now) {
-    const uint32_t ATTRACT_MS = 4000, QUEST_MS = 18500;
+    const uint32_t ATTRACT_MS = attractLength(), QUEST_MS = 18500;
     if (demoStep < 0) {
       demoStart = now;
       demoStep = 0;
