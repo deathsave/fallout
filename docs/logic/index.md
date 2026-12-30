@@ -28,7 +28,9 @@ Where Things Live
   Creature Hunt, Radstorm), with the others named in a row of tabs. A
   pop-up (any widget with an `expire`) replaces it for a second. The ones in
   `LONG_POPUPS` (intros, the vault door, extra ball, ...) stay longer, and
-  short ones can't cut them off. A new mode HUD, long pop-up or side widget
+  short ones can't cut them off. Every short one also shows in a strip along
+  the top of display 2 (`scripts/award_banner.gd`), one after another, so
+  none is missed. A new mode HUD, long pop-up or side widget
   has to be added to its lists; `tests/test_widget_layout.py` checks.
 - `sounds/`, `default_bus_layout.tres`, `gmc.cfg` - sound and keyboard
   mappings.

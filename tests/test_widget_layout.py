@@ -121,6 +121,31 @@ class TestWidgetLayout(unittest.TestCase):
         self.assertLessEqual(long_popups(), {
             name for name, _, expire in base_slide_widgets() if expire})
 
+    def test_short_pop_ups_can_be_read_by_display_2(self):
+        """award_banner.gd shows a pop-up's labels, or builds the text from a
+        hidden one for the pop-ups it lists."""
+        with open(os.path.join(ROOT, 'scripts', 'award_banner.gd')) as f:
+            listed = dict(re.findall(r'"(\w+)": \[.*"(\w+)"\],', f.read()))
+        for name, _, expire in base_slide_widgets():
+            if not expire or name in OWN_PLACE or name in long_popups():
+                continue
+            with open(os.path.join(ROOT, 'widgets', name + '.tscn')) as f:
+                scene = f.read()
+            if name in listed:
+                self.assertIn('[node name="%s" type="Label"' % listed[name],
+                              scene, name)
+                continue
+            labels = re.findall(r'\[node name="\w+" type="Label"[^\[]*', scene)
+            self.assertTrue([x for x in labels if 'visible = false' not in x],
+                            '%s has no text for display 2' % name)
+
+    def test_display_2_has_the_award_banner(self):
+        with open(os.path.join(ROOT, 'window.tscn')) as f:
+            window = f.read()
+        self.assertIn('res://scripts/award_banner.gd', window)
+        self.assertIn('[node name="AwardBanner" type="Control" '
+                      'parent="SecondMonitor"]', window)
+
     def test_side_widgets_are_all_known(self):
         self.assertEqual(OWN_PLACE - {'karma_menu'}, side_widgets())
 

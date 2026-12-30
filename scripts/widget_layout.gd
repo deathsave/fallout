@@ -16,7 +16,8 @@ extends Control
 ##   priority to each widget's). A newer pop-up replaces the one showing,
 ##   which doesn't come back. The exception: a LONG_POPUPS one is only
 ##   replaced by another of those, and a short one that comes meanwhile is
-##   skipped.
+##   skipped. Every short one also goes to display 2, skipped or not
+##   (scripts/award_banner.gd).
 ## - the side widgets (perk, power armor, Nuka-Cola, other scores, the
 ##   radio's song, the S.P.E.C.I.A.L. letter, the skill shot prompt) have
 ##   their own places, and hide only when what's showing would run into
@@ -145,6 +146,8 @@ func _pick_popup(popups: Array) -> Node:
 			fresh.append(w)
 	_time_left = left
 	for w in fresh:
+		if not _is_long(w):
+			get_tree().call_group("award_banner", "add_popup", w, _widget_name(w))
 		if current == null or _is_long(w) or not _is_long(current):
 			current = w
 	_popup_id = current.get_instance_id() if current else 0

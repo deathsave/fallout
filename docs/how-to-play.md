@@ -14,7 +14,7 @@ The Displays
 - **Second monitor** - your status: karma, caps collected, loops, creature kills,
   spins to the next creature hunt, and the V-A-T-S letters you've knocked
   down. V.A.T.S. and mutation multiball take this screen
-  over while they run.
+  over while they run. Awards flash up along the top as you earn them.
 
 Galaxy News Radio
 -----------------

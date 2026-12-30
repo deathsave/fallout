@@ -5,6 +5,7 @@
 [ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_display.gd" id="3"]
 [ext_resource type="Script" path="res://scripts/second_monitor.gd" id="4"]
 [ext_resource type="PackedScene" path="res://slides/display2_idle.tscn" id="5"]
+[ext_resource type="Script" path="res://scripts/award_banner.gd" id="6"]
 
 [node name="MPFWindow" type="Control"]
 custom_minimum_size = Vector2(1920, 1080)
@@ -42,3 +43,11 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("3")
 initial_slide = ExtResource("5")
+
+[node name="AwardBanner" type="Control" parent="SecondMonitor"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 200.0
+mouse_filter = 2
+script = ExtResource("6")
