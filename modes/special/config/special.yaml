@@ -59,17 +59,17 @@ widget_player:
         special_letter:
             slide: base_slide
             priority: 11
-            expire: 2500ms
+            expire: 1500ms
     hoover_dam_lit:
         hoover_dam_lit:
             slide: base_slide
             priority: 12
-            expire: 4s
+            expire: 2s
     hoover_dam_ended:
         hoover_dam_over:
             slide: base_slide
             priority: 12
-            expire: 5s
+            expire: 2s
 
 sound_player:
     special_letter_show:

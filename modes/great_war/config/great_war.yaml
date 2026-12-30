@@ -51,7 +51,7 @@ widget_player:
         great_war_message:
             slide: base_slide
             priority: 10
-            expire: 2s
+            expire: 1s
 
 light_player:
     mode_great_war_started:

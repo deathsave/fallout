@@ -1,57 +1,78 @@
 extends Control
-## Keeps display 1's mode widgets from drawing over each other
+## Shows one graphic at a time in the middle of display 1
 ## (slides/base_slide.tscn, node WidgetLayout).
 ##
 ## GMC puts every widget the modes add to base_slide into one container,
-## _base_slide_widgets, and draws them all at once. Several modes can run
-## together (V.A.T.S., Radstorm, Creature Hunt, the Deathclaw Alpha and a
-## quest; V.A.T.S. carries on into a multiball), and their HUDs all use the
-## middle of the screen, so they used to pile up. This script, every frame:
+## _base_slide_widgets, and draws them all at once; a widget's priority only
+## says which is in front. This script picks, every frame:
 ##
-## - shows one mode HUD (MODE_HUDS) at a time. A new one comes to the front
-##   when it starts; with two or more they take turns, ROTATE_SECS each, and
-##   a row of tabs under the middle (Tabs) names them all, the one showing
-##   lit up. The tabs are drawn over the widgets and hide while a pop-up is
-##   up.
-## - shows only the newest pop-up, and no HUD or tabs while it's up. A
+## - the mode HUD: the running mode highest in MODE_HUDS. With two or more
+##   running, a row of small tabs under the middle (Tabs) names them all,
+##   the one showing lit up (not on V.A.T.S., which fills the screen).
+## - a pop-up (something was achieved) replaces the HUD, the tabs and the
+##   side widgets until it expires, about a second, then the HUD is back. A
 ##   pop-up is any widget with an expire (base_slide holds a live expire
 ##   timer for it; priorities can't tell, since GMC adds the mode's own
-##   priority to each widget's). An older one still up comes back when the
-##   newer one goes; each still expires on its own time.
+##   priority to each widget's). A newer pop-up replaces the one showing,
+##   which doesn't come back. The exception: a LONG_POPUPS one is only
+##   replaced by another of those, and a short one that comes meanwhile is
+##   skipped.
+## - the side widgets (perk, power armor, Nuka-Cola, other scores, the
+##   radio's song, the S.P.E.C.I.A.L. letter, the skill shot prompt) have
+##   their own places, and hide only when what's showing would run into
+##   them (SIDE_CLASHES).
 ##
-## Everything else (perk, power armor, Nuka-Cola, skill shot, other scores,
-## and OWN_PLACE: the radio's song and the S.P.E.C.I.A.L. letter) has its
-## own place on screen and is left alone. The tabs wait while the skill shot
-## prompt (TABS_WAIT_FOR) is up, since they'd run into it.
+## The score, player and ball are part of the slide and always show, except
+## under the few pop-ups that cover the whole screen.
 
-## widget name -> its tab
+## widget name -> its tab, highest priority first
 const MODE_HUDS := {
-	"vats_hud": "V.A.T.S.",
-	"radstorm_hud": "RADSTORM",
-	"creature_hunt_hud": "HUNT",
-	"deathclaw_hud": "ALPHA",
-	"quest_hud": "QUEST",
 	"great_war_hud": "GREAT WAR",
 	"hoover_dam_hud": "HOOVER DAM",
 	"mutation_jackpot": "MUTATION",
+	"deathclaw_hud": "ALPHA",
+	"quest_hud": "QUEST",
+	"vats_hud": "V.A.T.S.",
+	"creature_hunt_hud": "HUNT",
+	"radstorm_hud": "RADSTORM",
 }
-const ROTATE_SECS := 3.0
+## pop-ups to read or watch to the end: a short one can't cut them off
+const LONG_POPUPS := [
+	"quest_intro", "great_war_intro", "hoover_dam_intro",
+	"vault_multiball_started", "power_armor_suit_up", "perk_roulette",
+	"extra_ball_awarded", "shoot_again", "great_war_lit", "great_war_over",
+	"hoover_dam_lit", "hoover_dam_over",
+]
 ## come and go, but each has its own place (the radio's song at the bottom
 ## left, the S.P.E.C.I.A.L. letter under the score), so they're not pop-ups
 const OWN_PLACE := ["radio_now_playing", "special_letter"]
+## side widget -> what it hides for, besides any pop-up. (The perk's cards
+## are handled in _layout_sides: its text stays.)
+const SIDE_CLASHES := {
+	"radio_now_playing": ["great_war_hud", "hoover_dam_hud",
+		"mutation_jackpot", "deathclaw_hud", "quest_hud", "vats_hud",
+		"creature_hunt_hud", "karma_menu"],
+	"other_scores": ["vats_hud", "mutation_jackpot", "karma_menu"],
+	"nuka_cola_active": ["vats_hud"],
+	"skill_shot_prompt": ["vats_hud", "quest_hud"],
+	"special_letter": [],
+	"power_armor_status": [],
+	"perk_active": [],
+}
+## these leave the top right clear for the perk's cards
+const CLEAR_OF_CARDS := ["radstorm_hud"]
 ## the tabs would run into it (bottom middle), so they wait while it's up
 const TABS_WAIT_FOR := "skill_shot_prompt"
+## V.A.T.S. fills the screen, so there's no room for tabs on it
+const NO_TABS := "vats_hud"
 
 const TAB_ON := Color(0.2, 1, 0.3, 1)
 const TAB_OFF := Color(0.2, 1, 0.3, 0.55)
 
 @export var tab_font: Font
 
-var _seen := {}             # widget instance id -> arrival order
-var _arrivals := 0
-var _current_id := 0        # instance id of the HUD showing
-var _shown_for := 0.0       # seconds it's been showing
-var _newest_hud := -1       # arrival order of the newest HUD last frame
+var _time_left := {}        # pop-up instance id -> its expire timer last frame
+var _popup_id := 0          # instance id of the pop-up showing
 var _tab_key := ""          # the tabs as last built
 
 @onready var _tabs: HBoxContainer = $Tabs
@@ -62,75 +83,92 @@ func _ready() -> void:
 	_tabs.visible = false
 
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	var box := get_parent().get_node_or_null("_base_slide_widgets")
 	if box == null:
 		_tabs.visible = false
 		return
 	var huds: Array = []
 	var popups: Array = []
-	var live := {}
-	var tabs_wait := false
+	var sides: Array = []
+	var karma_menu := false
 	for w in box.get_children():
-		var id := w.get_instance_id()
-		live[id] = true
-		if not _seen.has(id):
-			_seen[id] = _arrivals
-			_arrivals += 1
 		var name := _widget_name(w)
 		if MODE_HUDS.has(name):
 			huds.append(w)
-		elif name == TABS_WAIT_FOR:
-			tabs_wait = true
+		elif SIDE_CLASHES.has(name):
+			sides.append(w)
+		elif name == "karma_menu":
+			karma_menu = true
 		elif _expires(w) and name not in OWN_PLACE:
 			popups.append(w)
-	for id in _seen.keys():
-		if not live.has(id):
-			_seen.erase(id)
-	var by_arrival := func(a, b): return _seen[a.get_instance_id()] < _seen[b.get_instance_id()]
-	huds.sort_custom(by_arrival)
-	popups.sort_custom(by_arrival)
-	_layout_huds(huds, delta)
-	for i in popups.size():
-		popups[i].visible = i == popups.size() - 1
-	# the tabs go over the HUDs (V.A.T.S. covers the whole screen), so this
-	# node stays after the widgets GMC adds; and while a pop-up is up, it
-	# has the middle to itself: no HUD, no tabs (the HUDs keep taking turns
-	# underneath)
+	var popup := _pick_popup(popups)
+	for w in popups:
+		w.visible = w == popup
+
+	var order := MODE_HUDS.keys()
+	huds.sort_custom(func(a, b):
+		return order.find(_widget_name(a)) < order.find(_widget_name(b)))
+	var hud: Node = huds[0] if not huds.is_empty() else null
+	for w in huds:
+		w.visible = w == hud and popup == null
+
+	var showing := []
+	if hud:
+		showing.append(_widget_name(hud))
+	if karma_menu:
+		showing.append("karma_menu")
+	var tabs_wait := _layout_sides(sides, showing, popup != null)
+
+	# the tabs go over the HUDs, so this node stays after the widgets GMC adds
 	if get_index() < box.get_index():
 		get_parent().move_child(self, -1)
-	if not popups.is_empty():
-		for w in huds:
-			w.visible = false
-		_tabs.visible = false
-	if tabs_wait:
+	_update_tabs(huds, hud)
+	if popup or tabs_wait or NO_TABS in showing:
 		_tabs.visible = false
 
 
-func _layout_huds(huds: Array, delta: float) -> void:
+## the pop-up to show: see the top of the file
+func _pick_popup(popups: Array) -> Node:
 	var current: Node = null
-	for w in huds:
-		if w.get_instance_id() == _current_id:
+	for w in popups:
+		if w.get_instance_id() == _popup_id:
 			current = w
-	var newest: int = _seen[huds[-1].get_instance_id()] if not huds.is_empty() else -1
-	if newest > _newest_hud:
-		# a HUD that has just started comes to the front
-		current = huds[-1]
-		_shown_for = 0.0
-	elif current == null:
-		# the one showing has gone: the first of the rest
-		current = huds[0] if not huds.is_empty() else null
-		_shown_for = 0.0
-	else:
-		_shown_for += delta
-		if huds.size() > 1 and _shown_for >= ROTATE_SECS:
-			current = huds[(huds.find(current) + 1) % huds.size()]
-			_shown_for = 0.0
-	_newest_hud = newest
-	_current_id = current.get_instance_id() if current else 0
-	for w in huds:
-		w.visible = w == current
-	_update_tabs(huds, current)
+	var left := {}
+	var fresh: Array = []
+	for w in popups:
+		var id: int = w.get_instance_id()
+		left[id] = _timer(w).time_left
+		# new, or played again while it was still up (GMC keeps the widget
+		# and restarts its timer)
+		if not _time_left.has(id) or left[id] > _time_left[id] + 0.02:
+			fresh.append(w)
+	_time_left = left
+	for w in fresh:
+		if current == null or _is_long(w) or not _is_long(current):
+			current = w
+	_popup_id = current.get_instance_id() if current else 0
+	return current
+
+
+func _is_long(w: Node) -> bool:
+	return _widget_name(w) in LONG_POPUPS
+
+
+## Hide the side widgets that would run into what's showing. Returns true if
+## the tabs have to wait for one that isn't.
+func _layout_sides(sides: Array, showing: Array, popup: bool) -> bool:
+	var tabs_wait := false
+	for w in sides:
+		var name := _widget_name(w)
+		w.visible = not popup and not SIDE_CLASHES[name].any(
+			func(other): return other in showing)
+		if name == TABS_WAIT_FOR and w.visible:
+			tabs_wait = true
+		if name == "perk_active":
+			w.get_node("Hud").show_cards = showing.all(
+				func(other): return other in CLEAR_OF_CARDS)
+	return tabs_wait
 
 
 func _update_tabs(huds: Array, current: Node) -> void:
@@ -171,8 +209,12 @@ func _widget_name(w: Node) -> String:
 
 ## true if base_slide will take w away on a timer (a widget_player expire)
 func _expires(w: Node) -> bool:
+	return _timer(w) != null
+
+
+func _timer(w: Node) -> Timer:
 	var timers = get_parent().get("_expirations")
 	if not timers is Dictionary:
-		return false
+		return null
 	var timer = timers.get(_widget_name(w))
-	return is_instance_valid(timer) and not timer.is_stopped()
+	return timer if is_instance_valid(timer) and not timer.is_stopped() else null

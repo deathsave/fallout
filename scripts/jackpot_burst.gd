@@ -25,16 +25,17 @@ func _ready() -> void:
 
 	var t := create_tween().set_parallel(true)
 	# white flash
-	t.tween_property(_flash, "modulate:a", 0.85, 0.06)
-	t.chain().tween_property(_flash, "modulate:a", 0.0, 0.45)
+	t.tween_property(_flash, "modulate:a", 0.85, 0.05)
+	t.tween_property(_flash, "modulate:a", 0.0, 0.25).set_delay(0.05)
 	# title slams in with a little overshoot
-	t.parallel().tween_property(_title, "modulate:a", 1.0, 0.12)
-	t.parallel().tween_property(_title, "scale", Vector2.ONE, 0.35) \
+	t.tween_property(_title, "modulate:a", 1.0, 0.08)
+	t.tween_property(_title, "scale", Vector2.ONE, 0.2) \
 		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	# amount rises in after
-	t.chain().tween_property(_amount, "modulate:a", 1.0, 0.25)
-	t.parallel().tween_property(_amount, "position:y", _amount.position.y - 80.0, 0.25) \
-		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	# the amount rises in with it: most bursts are only up for a second, so
+	# everything is readable by 0.3
+	t.tween_property(_amount, "modulate:a", 1.0, 0.15).set_delay(0.12)
+	t.tween_property(_amount, "position:y", _amount.position.y - 80.0, 0.18) \
+		.set_delay(0.12).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
 
 func _process(delta: float) -> void:
@@ -42,8 +43,8 @@ func _process(delta: float) -> void:
 	# strobe yellow/green
 	var c := YELLOW if int(_t * 10.0) % 2 == 0 else GREEN
 	_title.add_theme_color_override("font_color", c)
-	# shake, dying off over the first second
-	var shake := maxf(0.0, 1.0 - _t) * 18.0
+	# shake, dying off by 0.4 seconds
+	var shake := maxf(0.0, 1.0 - _t / 0.4) * 18.0
 	_title.position = _title_home + Vector2(randf_range(-shake, shake), randf_range(-shake, shake))
 	# then a gentle pulse
 	if _t > 0.4:

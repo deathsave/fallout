@@ -334,7 +334,7 @@ widget_player:
         vats_hit:
             slide: base_slide
             priority: 10
-            expire: 2s
+            expire: 1s
 
 sound_player:
     mode_vats_started:

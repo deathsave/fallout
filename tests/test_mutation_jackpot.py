@@ -154,7 +154,7 @@ class TestMutationJackpot(test_mutation_multiball.TestMutationMultiball):
         self.mock_event('mutation_level_shown')
         self.collect()
         self.assertEventNotCalled('mutation_level_shown')
-        self.advance_time_and_run(3)
+        self.advance_time_and_run(1)
         self.assertEventCalled('mutation_level_shown')
 
     def reach_behemoth(self):

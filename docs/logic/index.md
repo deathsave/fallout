@@ -22,6 +22,14 @@ Where Things Live
 - `modes/<mode>/config/<mode>.yaml` - each mode, with mode code in
   `modes/<mode>/code/` where YAML isn't enough.
 - `window.tscn`, `slides/`, `widgets/` - Godot scenes for the two displays.
+- `scripts/widget_layout.gd` - shows one graphic at a time in the middle of
+  display 1. The running mode highest in its `MODE_HUDS` list shows (Great
+  War, Hoover Dam, Mutation Multiball, Deathclaw Alpha, quest, V.A.T.S.,
+  Creature Hunt, Radstorm), with the others named in a row of tabs. A
+  pop-up (any widget with an `expire`) replaces it for a second. The ones in
+  `LONG_POPUPS` (intros, the vault door, extra ball, ...) stay longer, and
+  short ones can't cut them off. A new mode HUD, long pop-up or side widget
+  has to be added to its lists; `tests/test_widget_layout.py` checks.
 - `sounds/`, `default_bus_layout.tres`, `gmc.cfg` - sound and keyboard
   mappings.
 - `modes/attract/shows/attract_display_show.yaml` - the attract loop on

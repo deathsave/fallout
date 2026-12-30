@@ -17,7 +17,7 @@ Configured in base mode (`multiball_locks: v_lock` and
   LOCKED! on display 1 (`widgets/ball_locked.tscn`, drawn by
   `scripts/ball_locked.gd`, with the ball number as its `ball` token): the
   ball drops into its vault port, the bars shut and the port lights in its
-  lock light's colour. Balls 1 and 2 show for 2.5 seconds with how many are
+  lock light's colour. Balls 1 and 2 show for 1.3 seconds with how many are
   left; ball 3 shows VAULT MULTIBALL! for 1.5 seconds, and the vault door
   clip (`vault_door_open`) follows it 1.5 seconds after the multiball
   starts. The balls are released straight away.

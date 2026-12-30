@@ -242,13 +242,13 @@ widget_player:
         deathclaw_cracked:
             slide: base_slide
             priority: 10
-            expire: 1500ms
+            expire: 1s
     # a wound that doesn't kill it (the kill has its own burst, in base)
     logicblock_alpha_wound_counter_hit{remaining>0}:
         deathclaw_wounded:
             slide: base_slide
             priority: 10
-            expire: 1500ms
+            expire: 1s
 
 sound_player:
     mode_deathclaw_started:

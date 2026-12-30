@@ -24,6 +24,8 @@ func _ready() -> void:
 	var widget := get_parent()
 	# go with the widget, wherever this ends up
 	widget.tree_exiting.connect(queue_free)
+	# and hide with it, when the layout shows something else
+	widget.visibility_changed.connect(func(): visible = widget.visible)
 	_move_behind_dashboard.call_deferred()
 
 

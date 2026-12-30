@@ -20,25 +20,25 @@ LETTER_AWARD = 50000
 # (ms; the expire in its mode's widget_player). Every letter is earned as
 # one of these appears, so its own pop-up waits for them to clear.
 POPUPS = {
-    'skill_shot_made': 2500,
-    'radstorm_collected': 3000,
-    'hunt_creature_killed': 3000,
-    'alpha_killed': 3500,
-    'vats_shots_hit_complete': 3000,
-    'evac_super_collect': 3000,
-    'mutation_super_collect': 3000,
-    'perk_spin': 3000,
-    'quest_lit': 2500,
+    'skill_shot_made': 1000,
+    'radstorm_collected': 1000,
+    'hunt_creature_killed': 1000,
+    'alpha_killed': 1000,
+    'vats_shots_hit_complete': 1000,
+    'evac_super_collect': 1000,
+    'mutation_super_collect': 1000,
+    'perk_spin': 2500,
+    'quest_lit': 1000,
     'quest_intro': 3000,
-    'quest_completed': 3000,
-    'quest_failed': 2500,
-    'great_war_lit': 4000,
+    'quest_completed': 1000,
+    'quest_failed': 1000,
+    'great_war_lit': 2000,
     'mode_great_war_started': 4000,
-    'great_war_ended': 5000,
-    'hoover_dam_lit': 4000,
-    'hoover_dam_ended': 5000,
+    'great_war_ended': 2000,
+    'hoover_dam_lit': 2000,
+    'hoover_dam_ended': 2000,
 }
-LETTER_MS = 2500        # the letter's own pop-up (special.yaml)
+LETTER_MS = 1500        # the letter's own pop-up (special.yaml)
 GAP_MS = 200            # between one pop-up and the next
 
 

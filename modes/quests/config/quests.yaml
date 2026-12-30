@@ -49,7 +49,7 @@ widget_player:
         quest_lit:
             slide: base_slide
             priority: 11
-            expire: 2500ms
+            expire: 1s
     # the quest's name and rule while the post holds the ball
     quest_intro:
         quest_intro:
@@ -61,29 +61,29 @@ widget_player:
         quest_complete:
             slide: base_slide
             priority: 10
-            expire: 3s
+            expire: 1s
     quest_failed:
         quest_failed:
             slide: base_slide
             priority: 10
-            expire: 2500ms
+            expire: 1s
     # a short note from the running quest (LIKENESS 5/7, PIN BROKE, ...)
     quest_message:
         quest_message:
             slide: base_slide
             priority: 9
-            expire: 1500ms
+            expire: 1s
     # THE GREAT WAR IS LIT, and its total once it's over
     great_war_lit:
         great_war_lit:
             slide: base_slide
             priority: 12
-            expire: 4s
+            expire: 2s
     great_war_ended:
         great_war_over:
             slide: base_slide
             priority: 12
-            expire: 5s
+            expire: 2s
 
 # THE GREAT WAR (modes/great_war): once all 8 quests have been played,
 # the scoop holds the ball to start it. Not while VATS or a quest runs

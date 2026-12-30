@@ -22,7 +22,7 @@ widget_player:
         stranger_appeared:
             slide: base_slide
             priority: 13
-            expire: 2500ms
+            expire: 1s
 
 sound_player:
     stranger_appeared:

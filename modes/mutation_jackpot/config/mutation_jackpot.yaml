@@ -70,18 +70,18 @@ widget_player:
         mutation_jackpot_collected:
             slide: base_slide
             priority: 10
-            expire: 3s
+            expire: 1s
     # the new level, once the JACKPOT! burst has gone
     mutation_level_shown:
         mutation_level_up:
             slide: base_slide
             priority: 10
-            expire: 2.5s
+            expire: 1s
     mutation_super_collect:
         mutation_super_collected:
             slide: base_slide
             priority: 11
-            expire: 3s
+            expire: 1s
         mutation_super_lit:
             action: remove
             slide: mutation_multiball_clips
@@ -107,9 +107,9 @@ event_player:
     # a collect at BEHEMOTH lights the super; below it, mutates a level
     mutation_jackpot_collect{current_player.mutation_level>=3}: mutation_super_lit
     # the next level is picked here, once, from the level before the collect
-    mutation_jackpot_collect{current_player.mutation_level==0}: mutation_level_glowing, mutation_level_shown|3s
-    mutation_jackpot_collect{current_player.mutation_level==1}: mutation_level_feral, mutation_level_shown|3s
-    mutation_jackpot_collect{current_player.mutation_level==2}: mutation_level_behemoth, mutation_level_shown|3s
+    mutation_jackpot_collect{current_player.mutation_level==0}: mutation_level_glowing, mutation_level_shown|1s
+    mutation_jackpot_collect{current_player.mutation_level==1}: mutation_level_feral, mutation_level_shown|1s
+    mutation_jackpot_collect{current_player.mutation_level==2}: mutation_level_behemoth, mutation_level_shown|1s
     mutation_super_hit: mutation_super_collect
 
 shots:

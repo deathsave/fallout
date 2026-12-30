@@ -18,7 +18,7 @@ its logic in `modes/stranger/code/stranger.py`.
   like any other score.
 - He sets `stranger_value` (what he paid) and adds 1 to `strangers_met`,
   then posts `stranger_appeared` (`value`): display 1 shows the
-  `stranger_appeared` popup (his perk card, bullet holes) for 2.5 seconds,
+  `stranger_appeared` popup (his perk card, bullet holes) for a second,
   with a gunshot and a gold light show.
 - The cooldown is the machine's: it carries across balls and players.
 

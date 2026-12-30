@@ -44,7 +44,7 @@ widget_player:
         hoover_dam_message:
             slide: base_slide
             priority: 10
-            expire: 2s
+            expire: 1s
 
 light_player:
     mode_hoover_dam_started:

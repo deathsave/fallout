@@ -54,7 +54,7 @@ widget_player:
         karma_chosen:
             slide: base_slide
             priority: 14
-            expire: 1500ms
+            expire: 1s
 
 sound_player:
     karma_chosen{karma=="GOOD"}:

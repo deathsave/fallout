@@ -1,6 +1,6 @@
 """Checks display 1's widget layout (scripts/widget_layout.gd) knows every
 widget the modes put on base_slide: each one that stays up in the middle
-is a mode HUD that takes its turn. (Pop-ups are the ones with an expire;
+is a mode HUD with a place in the priority order. (Pop-ups are the ones with an expire;
 the layout finds those itself.)"""
 
 import glob
@@ -17,7 +17,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OWN_PLACE = {
     'perk_active', 'power_armor_status', 'nuka_cola_active',
     'skill_shot_prompt', 'other_scores', 'karma_menu',
-    'radio_now_playing',
+    'radio_now_playing', 'special_letter',
 }
 
 
@@ -46,16 +46,40 @@ def base_slide_widgets():
     return found
 
 
-def mode_huds():
+def layout_script():
     with open(os.path.join(ROOT, 'scripts', 'widget_layout.gd')) as f:
-        script = f.read()
-    huds = re.search(r'const MODE_HUDS := \{(.*?)\n\}', script, re.S).group(1)
-    return set(re.findall(r'"(\w+)":', huds))
+        return f.read()
+
+
+def mode_huds():
+    """The mode HUDs, highest priority first."""
+    huds = re.search(r'const MODE_HUDS := \{(.*?)\n\}', layout_script(),
+                     re.S).group(1)
+    return re.findall(r'"(\w+)":', huds)
+
+
+def long_popups():
+    names = re.search(r'const LONG_POPUPS := \[(.*?)\n\]', layout_script(),
+                      re.S).group(1)
+    return set(re.findall(r'"(\w+)"', names))
+
+
+def side_widgets():
+    sides = re.search(r'const SIDE_CLASHES := \{(.*?)\n\}', layout_script(),
+                      re.S).group(1)
+    return set(re.findall(r'"(\w+)": \[', sides))
+
+
+def ms(expire):
+    expire = str(expire)
+    if expire.endswith('ms'):
+        return float(expire[:-2])
+    return float(expire.rstrip('s')) * 1000
 
 
 class TestWidgetLayout(unittest.TestCase):
 
-    def test_every_mode_hud_takes_turns(self):
+    def test_every_mode_hud_has_a_priority(self):
         huds = mode_huds()
         for name, _, expire in base_slide_widgets():
             if expire or name in OWN_PLACE:
@@ -76,6 +100,48 @@ class TestWidgetLayout(unittest.TestCase):
         for name in huds:
             self.assertTrue(os.path.exists(
                 os.path.join(ROOT, 'widgets', name + '.tscn')), name)
+
+    def test_the_priority_order(self):
+        self.assertEqual(
+            ['great_war_hud', 'hoover_dam_hud', 'mutation_jackpot',
+             'deathclaw_hud', 'quest_hud', 'vats_hud', 'creature_hunt_hud',
+             'radstorm_hud'], mode_huds())
+
+    def test_pop_ups_are_short_unless_listed(self):
+        # balls 1-3 locked: the ball drops and the bars shut first
+        for name, _, expire in base_slide_widgets():
+            if not expire or name in OWN_PLACE or name == 'ball_locked':
+                continue
+            if name in long_popups():
+                self.assertGreater(ms(expire), 1000, name)
+            else:
+                self.assertEqual(1000, ms(expire), name)
+
+    def test_long_pop_ups_exist(self):
+        self.assertLessEqual(long_popups(), {
+            name for name, _, expire in base_slide_widgets() if expire})
+
+    def test_side_widgets_are_all_known(self):
+        self.assertEqual(OWN_PLACE - {'karma_menu'}, side_widgets())
+
+    def test_letters_wait_as_long_as_the_pop_ups_last(self):
+        """special.py's POPUPS matches the widget_player expires."""
+        from modes.special.code.special import LETTER_MS, POPUPS
+        yaml = YAML(typ='safe', pure=True)
+        longest = {}
+        for path in glob.glob(os.path.join(ROOT, 'modes', '*', 'config',
+                                           '*.yaml')):
+            with open(path) as f:
+                players = (yaml.load(f) or {}).get('widget_player') or {}
+            for event, widgets in players.items():
+                for settings in widgets.values():
+                    if settings.get('expire') and \
+                            settings.get('slide') == 'base_slide':
+                        longest[event] = max(longest.get(event, 0),
+                                             ms(settings['expire']))
+        for event, popup_ms in POPUPS.items():
+            self.assertEqual(longest[event], popup_ms, event)
+        self.assertEqual(longest['special_letter_show'], LETTER_MS)
 
     def test_base_slide_has_the_layout(self):
         with open(os.path.join(ROOT, 'slides', 'base_slide.tscn')) as f:

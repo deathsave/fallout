@@ -247,7 +247,7 @@ widget_player:
         creature_hunt_hit:
             slide: base_slide
             priority: 10
-            expire: 1500ms
+            expire: 1s
 
 sound_player:
     mode_creature_hunt_started:

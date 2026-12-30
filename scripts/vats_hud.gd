@@ -28,7 +28,7 @@ const BOXES := [
 ]
 ## where each part's tag sits (left-side tags are right-aligned to this x)
 const TAGS := [
-	Vector2(640, 800), Vector2(640, 560), Vector2(640, 440), Vector2(1290, 300),
+	Vector2(640, 800), Vector2(640, 560), Vector2(640, 440), Vector2(1290, 262),
 	Vector2(1420, 560), Vector2(1290, 360), Vector2(1290, 800)]
 
 @onready var _target_var: Label = $TargetVar

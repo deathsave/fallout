@@ -412,7 +412,7 @@ widget_player:
         fusion_core_charge:
             slide: base_slide
             priority: 11
-            expire: 2s
+            expire: 1s
     # first engage: the suit-up clip over everything, then the popup
     power_armor_suit_up:
         power_armor_suit_up:
@@ -423,12 +423,12 @@ widget_player:
         power_armor_engaged:
             slide: base_slide
             priority: 12
-            expire: 3s
+            expire: 1s
     power_armor_suited:
         power_armor_engaged:
             slide: base_slide
             priority: 12
-            expire: 3s
+            expire: 1s
     # top right, under the perk: armor time / 2X waiting / the boosted mode
     # added once base_slide exists: this mode starts on ball_started ahead
     # of base (higher priority), so on its own start event base_slide isn't
