@@ -624,6 +624,14 @@ player_vars:
     vending_message:
         initial_value: ""
         value_type: str
+    # the Rad Roach Motel (modes/roaches, modes/roach_motel): feats toward
+    # opening it, whether it's open, games played
+    roach_feats:
+        initial_value: 0
+    roach_motel_open:
+        initial_value: 0
+    roach_motel_games:
+        initial_value: 0
     # Vault Multiball's evacuation (modes/vault_evacuation), shown on display 2
     vault_jackpot:
         initial_value: 0
@@ -961,6 +969,8 @@ modes:
     - power_armor
     - vending
     - vending_store
+    - roaches
+    - roach_motel
     - loops
     - bonus
     - high_score

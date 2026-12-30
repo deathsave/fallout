@@ -1,0 +1,51 @@
+#config_version=6
+##! mode: roaches
+#
+# Opens the RAD ROACH MOTEL, the video mode (modes/roach_motel). Runs every
+# ball. Any two of these open it (code/roaches.py):
+#
+#   V.A.T.S. completed, a quest won, a creature killed in Creature Hunt
+#
+# The scoop crosshair then flashes green and the scoop holds the ball to
+# start it. The hold is off, and the crosshair dark, while something else
+# needs the ball or runs on a clock (BLOCKERS in the code), in a multiball,
+# and while a wizard mode is lit (those go first). An open motel stays open
+# from ball to ball. This mode's priority is above vending's, so with both
+# ready the motel gets the ball and the store the next one.
+
+mode:
+    start_events: ball_started
+    priority: 112
+    code: roaches.Roaches
+
+ball_holds:
+    roach_motel_hold:
+        hold_devices: bd_scoop
+        balls_to_hold: 1
+        enable_events: roach_motel_hold_on
+        disable_events: roach_motel_hold_off, ball_will_end
+        release_all_events: mode_roach_motel_stopped, ball_will_end
+
+show_player:
+    roach_motel_hold_on:
+        quest_flash:
+            loops: -1
+            show_tokens:
+                crosshair: cross5
+                color: 60FF20
+    roach_motel_hold_off:
+        quest_flash:
+            action: stop
+
+widget_player:
+    roach_motel_lit:
+        roach_motel_lit:
+            slide: base_slide
+            priority: 11
+            expire: 1s
+
+sound_player:
+    roach_motel_lit:
+        objective:
+            action: play
+            bus: sfx

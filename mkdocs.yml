@@ -37,6 +37,7 @@ nav:
           - Mutation Multiball: logic/modes/mutation-multiball.md
           - Vault Multiball: logic/modes/vault-multiball.md
           - Vending Machine: logic/modes/vending.md
+          - Rad Roach Motel: logic/modes/roach-motel.md
           - Loops: logic/modes/loops.md
           - Bonus: logic/modes/bonus.md
   - Build:

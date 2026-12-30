@@ -32,6 +32,7 @@ POPUPS = {
     'quest_intro': 3000,
     'quest_completed': 1000,
     'quest_failed': 1000,
+    'roach_motel_lit': 1000,
     'great_war_lit': 2000,
     'mode_great_war_started': 4000,
     'great_war_ended': 2000,

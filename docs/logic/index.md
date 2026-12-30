@@ -80,6 +80,8 @@ Modes
 | [loops](modes/loops.md) | 100 | every ball |
 | [vending](modes/vending.md) | 110 | every ball |
 | vending_store | 300 | while a ball is held in the scoop |
+| [roaches](modes/roach-motel.md) | 112 | every ball; opens the Rad Roach Motel |
+| [roach_motel](modes/roach-motel.md) | 300 | the video mode, while a ball is held in the scoop |
 | [vats](modes/vats.md) | 200 | when the V-A-T-S drop targets are all down |
 | [creature_hunt](modes/creature-hunt.md) | 160 | after 30 center spinner spins |
 | [mutation_jackpot](modes/mutation-multiball.md) | 150 | during mutation multiball |

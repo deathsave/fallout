@@ -1,0 +1,85 @@
+#config_version=6
+##! mode: roach_motel
+#
+# RAD ROACH MOTEL - the video mode. The scoop holds the ball (modes/roaches)
+# and the flippers play a game on display 1: rad roaches scuttle in from
+# both sides after the sandwich in the middle.
+#
+#   left / right flipper   stomp the left / right boot
+#   rad roach              2,000 x the streak (up to 5X)
+#   golden roach           faster: 20,000 and 10 caps
+#   the motel's cat        do NOT stomp: it holds on to the boot 1.5 seconds
+#   a stomp on nothing     the streak starts over
+#   3 bites                the sandwich is gone and the game is over
+#   BIG MAMA               at the end: left, right, left ... 12 stomps in
+#                          5 seconds for 100,000
+#   SPOTLESS               no bites and Big Mama down: another 100,000
+#
+# About 30 seconds. Each game after the first is a bit faster. The rules are
+# in code/roach_motel.py, the picture in scripts/roach_motel.gd (it follows
+# this mode's roach_motel_* events).
+
+mode:
+    start_events: ball_hold_roach_motel_hold_held_ball
+    stop_events: ball_will_end, service_mode_entered
+    priority: 300
+    code: roach_motel.RoachMotel
+
+slide_player:
+    mode_roach_motel_started:
+        roach_motel: {}
+
+sound_player:
+    mode_roach_motel_started:
+        vault_door:
+            action: play
+            bus: sfx
+    roach_motel_stomp{result=="miss"}:
+        roach_stomp:
+            action: play
+            bus: sfx
+    roach_motel_stomp{result=="squash"}:
+        roach_squish:
+            action: play
+            bus: sfx
+    roach_motel_stomp{result=="cat"}:
+        roach_hiss:
+            action: play
+            bus: sfx
+    roach_motel_golden:
+        caps:
+            action: play
+            bus: sfx
+    roach_motel_bite:
+        roach_crunch:
+            action: play
+            bus: sfx
+    roach_motel_mama{stage=="start"}:
+        rush_mode:
+            action: play
+            bus: sfx
+    roach_motel_mama{stage=="hit"}:
+        roach_stomp:
+            action: play
+            bus: sfx
+    roach_motel_mama{stage=="won"}:
+        roach_squish:
+            action: play
+            bus: sfx
+    roach_motel_over{spotless==1}:
+        voicy_objective_completed:
+            action: play
+            bus: voice
+
+# the playfield joins in
+show_player:
+    roach_motel_stomp{result=="squash"}:
+        hit_ripple:
+            loops: 0
+            show_tokens:
+                color: 60FF20
+    roach_motel_mama{stage=="won"}:
+        hit_gunfire:
+            loops: 0
+            show_tokens:
+                color: 60FF20

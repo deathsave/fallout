@@ -90,6 +90,25 @@ An item you can't use right now (a second stimpak, a holotape while a quest
 is lit) is refused and costs nothing. Nuka-Cola and the stimpak last until
 the ball ends. The store is closed during V.A.T.S., quests and multiballs.
 
+### Rad Roach Motel
+
+Do any two of these and the **Rad Roach Motel** opens: finish **V.A.T.S.**, win
+a **quest**, kill a **creature**. The scoop crosshair flashes green. Shoot the
+**scoop** and your ball is held while you defend your sandwich:
+
+- **Left / right flipper** - stomp the left / right boot
+- **Rad roaches** pay 2,000, up to 5X while you keep hitting. Don't stomp the
+  bare floor, or the streak starts over.
+- **Golden roaches** are faster and pay 20,000 and 10 caps.
+- **Not the cat.** It hangs on to your boot and won't let go for a while.
+- **Three bites** and the sandwich is gone.
+
+Last comes **Big Mama**: stomp left, right, left, right, 12 times in 5 seconds,
+for 100,000. Lose no bites at all and beat her for another 100,000.
+
+The motel stays open until you visit, even on your next ball. It waits during
+other modes, and gets the ball before the vending machine.
+
 ### Extra Balls
 
 Earn an extra ball by:
