@@ -52,10 +52,22 @@ It runs a demo of every screen until it gets a message.
 | Red and blue swapped | `p.rgb_order = true` |
 | Wrong way up | `ROTATION` 1, 2 or 3 |
 
+How quests end
+--------------
+
+Each quest has its own three-second joke for a win (green ring) and a failure
+(red ring), in `endings.h`. The display remembers which quest was running; if it
+restarted since, it shows a plain tick or cross.
+
+![Every ending](quest-display-endings.png)
+
+It also reacts during play: a comic-book POW! for each crosshair, a green `+10`
+when a quest adds time, and the last five seconds land with a thump.
+
 Attract show
 ------------
 
-Between games the display goes round these scenes, 48 seconds in all. They're
+Between games the display goes round these scenes, 54 seconds in all. They're
 in the sketch (`SCENES` in `screens.h` has the order and lengths), so changing
 them means loading it again.
 
@@ -69,6 +81,7 @@ them means loading it again.
 | 8 QUESTS, then each one's icon and title | 17.6 |
 | Hit 3 crosshairs, shoot the left ramp | 6.2 |
 | A mini nuke falls and goes off | 5 |
+| Eyes in the dark, then the light goes on | 5.6 |
 | PRESS START | 3.6 |
 
 Messages
@@ -86,7 +99,7 @@ sense. To try them, open the IDE's Serial Monitor with line endings set to
 | `INTRO hack` | The quest's title, while the post holds the ball |
 | `RUN sneak 40` | The quest running with 40 seconds left; 0 for no clock |
 | `TIME 39` | Moves the running quest's clock |
-| `WIN`, `FAIL` | The result, for at least 2.5 seconds before a `NEXT` or `LIT` |
+| `WIN`, `FAIL` | How the running quest ended, for at least 3 seconds before a `NEXT` or `LIT` |
 | `OFF` | Black |
 | `DEMO` | The demo again |
 | `PING` | Nothing: just answers `OK` |

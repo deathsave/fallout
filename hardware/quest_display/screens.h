@@ -37,7 +37,7 @@ const QuestInfo QUESTS[] = {
 const int QUEST_COUNT = sizeof(QUESTS) / sizeof(QUESTS[0]);
 
 const int C = 120;                // the middle of the display
-const uint32_t RESULT_MS = 2500;  // COMPLETE / FAILED stays up this long
+const uint32_t RESULT_MS = 3000;  // how a quest ended stays up this long
 
 // ---- drawing helpers ----------------------------------------------------
 
@@ -117,13 +117,18 @@ inline void iconHack(Canvas& c, uint32_t t) {  // a RobCo terminal
   c.fillRect(142, 130, 26, 7, INK_SHADE);
 }
 
-inline void iconLockpick(Canvas& c, uint32_t) {  // a padlock
+inline void iconLockpick(Canvas& c, uint32_t t) {  // a padlock
+  // someone's working on it: the keyhole turns a little, then springs back
+  uint32_t into = t % 2400;
+  float turn = into < 900 ? .6f * into / 900 : into < 1000 ? .6f * (1000 - into) / 100 : 0;
   c.fillArc(C, 88, 30, 46, 180.0f, 360.0f, INK_SHADE);
   c.fillRect(74, 87, 17, 26, INK_SHADE);
   c.fillRect(150, 87, 17, 26, INK_SHADE);
   c.fillRoundRect(58, 106, 124, 88, 14, INK_MAIN);
   c.fillCircle(C, 140, 15, INK_BLACK);
-  c.fillTriangle(C, 136, 107, 176, 133, 176, INK_BLACK);
+  float cs = cosf(turn), sn = sinf(turn);
+  c.fillTriangle(C, 140, C - 13 * cs - 36 * sn, 140 - 13 * sn + 36 * cs,
+                 C + 13 * cs - 36 * sn, 140 + 13 * sn + 36 * cs, INK_BLACK);
 }
 
 inline void iconSneak(Canvas& c, uint32_t t) {  // the [HIDDEN] eye
@@ -146,7 +151,8 @@ inline void iconSneak(Canvas& c, uint32_t t) {  // the [HIDDEN] eye
   }
 }
 
-inline void iconFatMan(Canvas& c, uint32_t) {  // a mini nuke, nose down
+inline void iconFatMan(Canvas& c, uint32_t t) {  // a mini nuke, nose down
+  float spin = t / 25.0f;  // its trefoil goes round
   c.fillTriangle(C, 108, 72, 44, 84, 94, INK_SHADE);
   c.fillTriangle(C, 108, 168, 44, 156, 94, INK_SHADE);
   c.fillRect(78, 40, 84, 14, INK_SHADE);
@@ -154,7 +160,7 @@ inline void iconFatMan(Canvas& c, uint32_t) {  // a mini nuke, nose down
   c.fillEllipse(C, 138, 44, 58, INK_MAIN);
   c.fillCircle(C, 136, 27, INK_BLACK);  // the trefoil
   for (int i = 0; i < 3; i++) {
-    float a = 60 + i * 120;
+    float a = fmodf(60 + i * 120 + spin, 360);
     c.fillArc(C, 136, 9, 24, a, a + 60, INK_AMBER);
   }
   c.fillCircle(C, 136, 5, INK_AMBER);
@@ -179,11 +185,14 @@ inline void iconCaravan(Canvas& c, uint32_t t) {  // a covered wagon
   }
 }
 
-inline void iconWaterChip(Canvas& c, uint32_t) {  // a chip with a drop on it
+inline void iconWaterChip(Canvas& c, uint32_t t) {  // a chip with a drop on it
+  int pulse = t / 180 % 8;  // a signal goes round its legs
   for (int i = 0; i < 4; i++) {
     int p = 78 + i * 24;
     c.fillRect(p, 42, 12, 156, INK_SHADE);
     c.fillRect(42, p, 156, 12, INK_SHADE);
+    if (pulse == i) c.fillRect(p, 42, 12, 78, INK_WHITE);
+    if (pulse == 4 + i) c.fillRect(C, p, 78, 12, INK_WHITE);
   }
   c.fillRoundRect(60, 60, 120, 120, 10, INK_MAIN);
   c.fillRoundRect(68, 68, 104, 104, 6, INK_DARK);
@@ -209,14 +218,15 @@ inline void iconGhouls(Canvas& c, uint32_t t) {  // a glowing feral ghoul
   thickLine(c, 146, 62, 138, 78, 5, INK_SHADE);
 }
 
-inline void iconSettlement(Canvas& c, uint32_t) {  // a house on a shield
+inline void iconSettlement(Canvas& c, uint32_t t) {  // a house on a shield
   c.fillRect(54, 46, 132, 72, INK_MAIN);
   c.fillTriangle(54, 117, 186, 117, C, 202, INK_MAIN);
   c.fillRect(64, 56, 112, 61, INK_DARK);
   c.fillTriangle(64, 116, 176, 116, C, 188, INK_DARK);
   c.fillTriangle(C, 66, 76, 106, 164, 106, INK_WHITE);
   c.fillRect(88, 105, 64, 42, INK_WHITE);
-  c.fillRect(110, 120, 20, 27, INK_DARK);
+  c.fillRect(110, 120, 20, 27, t % 4000 < 700 ? INK_AMBER : INK_DARK);  // someone looks out
+  if (t % 4000 < 700) c.fillCircle(C, 132, 6, INK_DARK);
 }
 
 inline void icon(Canvas& c, int quest, uint32_t t) {
@@ -242,6 +252,9 @@ struct State {
   int hits = 0, needed = 3;       // NEXT
   int seconds = 0, longest = 0;   // RUN; longest 0 is a quest with no clock
   uint32_t since = 0;             // when the screen came up
+  uint32_t hitAt = 0;             // NEXT: the last crosshair hit, 0 for none
+  int added = 0;                  // RUN: seconds just won
+  uint32_t addedAt = 0, tickAt = 0;
 };
 
 // ---- the attract show: scenes one after another, round and round --------
@@ -379,27 +392,8 @@ inline void sceneHow(Canvas& c, uint32_t t, uint32_t) {
   }
 }
 
-// A mini nuke falls, and the cloud goes up.
-inline void sceneNuke(Canvas& c, uint32_t t, uint32_t length) {
-  const uint32_t FALL_MS = 1100, FLASH_MS = 180;
-  usePalette(c, 0xFF6000);
-  if (t < FALL_MS) {
-    float fall = t / (float)FALL_MS;
-    int y = -40 + 220 * fall * fall;
-    c.fillRect(0, 196, 240, 44, INK_DARK);
-    c.fillTriangle(C, y - 12, C - 22, y - 44, C - 12, y - 14, INK_SHADE);
-    c.fillTriangle(C, y - 12, C + 22, y - 44, C + 12, y - 14, INK_SHADE);
-    c.fillRect(C - 20, y - 46, 40, 7, INK_SHADE);
-    c.fillEllipse(C, y, 19, 26, INK_MAIN);
-    c.fillCircle(C, y, 8, INK_AMBER);
-    return;
-  }
-  t -= FALL_MS;
-  if (t < FLASH_MS) {
-    c.fillCircle(C, C, 120, INK_WHITE);
-    return;
-  }
-  float grow = (t - FLASH_MS) / (float)(length - FALL_MS - FLASH_MS);
+// The mushroom cloud, grow from 0 to 1.
+inline void cloud(Canvas& c, uint32_t t, float grow) {
   float up = 1 - (1 - grow) * (1 - grow);  // fast, then slowing
   setColor(c, INK_FADE, dim(0xFF3000, .30f * (1 - grow) + .08f));  // the sky
   setColor(c, INK_FADE + 1, 0x902000);
@@ -424,6 +418,62 @@ inline void sceneNuke(Canvas& c, uint32_t t, uint32_t length) {
   c.fillRect(0, 206, 240, 34, INK_BLACK);
 }
 
+// A mini nuke falls, and the cloud goes up.
+inline void sceneNuke(Canvas& c, uint32_t t, uint32_t length) {
+  const uint32_t FALL_MS = 1100, FLASH_MS = 180;
+  usePalette(c, 0xFF6000);
+  if (t < FALL_MS) {
+    float fall = t / (float)FALL_MS;
+    int y = -40 + 220 * fall * fall;
+    c.fillRect(0, 196, 240, 44, INK_DARK);
+    c.fillTriangle(C, y - 12, C - 22, y - 44, C - 12, y - 14, INK_SHADE);
+    c.fillTriangle(C, y - 12, C + 22, y - 44, C + 12, y - 14, INK_SHADE);
+    c.fillRect(C - 20, y - 46, 40, 7, INK_SHADE);
+    c.fillEllipse(C, y, 19, 26, INK_MAIN);
+    c.fillCircle(C, y, 8, INK_AMBER);
+    return;
+  }
+  t -= FALL_MS;
+  if (t < FLASH_MS) {
+    c.fillCircle(C, C, 120, INK_WHITE);
+    return;
+  }
+  cloud(c, t, (t - FLASH_MS) / (float)(length - FALL_MS - FLASH_MS));
+}
+
+// Eyes in the dark. Then somebody finds the light switch.
+inline void scenePeek(Canvas& c, uint32_t t, uint32_t) {
+  const uint32_t LIGHT_MS = 2900;
+  usePalette(c, QUESTS[6].color);
+  if (t < LIGHT_MS) {
+    if (t < 400 || (t > 1500 && t < 1620) || (t > 2350 && t < 2450)) return;  // blinks
+    int look = t < 1000 ? -14 : t < 1900 ? 14 : 0;
+    for (int side = -1; side <= 1; side += 2) {
+      c.fillEllipse(C + side * 28 + look / 2, 112, 16, 20, INK_RED);
+      c.fillCircle(C + side * 28 + look, 112, 7, INK_BLACK);
+    }
+    return;
+  }
+  t -= LIGHT_MS;
+  if (t < 90) {
+    c.fillCircle(C, C, 120, INK_WHITE);
+    return;
+  }
+  setColor(c, INK_FADE, 0x402060);
+  c.fillCircle(C, C, 120, INK_FADE);
+  for (int i = 0; i < 16; i++) {  // confetti
+    int y = (t / 9 + i * 47) % 240;
+    const int INKS[] = {INK_AMBER, INK_GREEN, INK_WHITE, INK_RED};
+    c.fillRect(10 + i * 14 + 6 * sinf(t / 200.0f + i), y, 7, 7, INKS[i % 4]);
+  }
+  iconGhouls(c, t);
+  c.fillTriangle(C, 4, 88, 56, 152, 56, INK_AMBER);  // a party hat
+  thickLine(c, 104, 36, 134, 28, 5, INK_RED);
+  thickLine(c, 94, 52, 144, 42, 5, INK_RED);
+  c.fillCircle(C, 8, 8, INK_WHITE);
+  text(c, "SURPRISE!", 210, &fonts::FreeSansBold9pt7b, INK_WHITE, 1.1f);
+}
+
 struct Scene {
   void (*draw)(Canvas&, uint32_t t, uint32_t length);
   uint32_t length;  // ms
@@ -431,7 +481,7 @@ struct Scene {
 
 const Scene SCENES[] = {
     {sceneVault, 6500}, {sceneStart, 3600}, {sceneRadar, 5500}, {sceneQuests, 17600},
-    {sceneHow, 6200},   {sceneNuke, 5000},  {sceneStart, 3600},
+    {sceneHow, 6200},   {sceneNuke, 5000},  {scenePeek, 5600},  {sceneStart, 3600},
 };
 
 inline uint32_t attractLength() {
@@ -458,8 +508,10 @@ inline void drawAttract(Canvas& c, uint32_t t) {
   }
 }
 
+#include "endings.h"
+
 // Not lit yet: the next quest, dim, and a ring with a part per crosshair.
-inline void drawNext(Canvas& c, const State& s, uint32_t t) {
+inline void drawNext(Canvas& c, const State& s, uint32_t t, uint32_t now) {
   usePalette(c, QUESTS[s.quest].color, .5f);
   setColor(c, INK_GREY, 0x404040);
   setColor(c, INK_AMBER, QUESTS[s.quest].color);  // the ring stays bright
@@ -467,6 +519,25 @@ inline void drawNext(Canvas& c, const State& s, uint32_t t) {
   for (int i = 0; i < s.needed; i++) {
     float part = 1.0f / s.needed;
     ring(c, i * part + .012f, (i + 1) * part - .012f, i < s.hits ? INK_AMBER : INK_GREY);
+  }
+  uint32_t since = now - s.hitAt;
+  if (s.hitAt && since < 650) {  // a comic-book hit
+    const char* const WORDS[] = {"POW!", "BAM!", "ZAP!", "BOOM!", "WHAM!", "KRAK!"};
+    float size = since < 120 ? .5f + .6f * since / 120 : 1;
+    setColor(c, INK_WHITE, 0xFFFFFF);
+    for (int layer = 0; layer < 2; layer++) {
+      float r = (layer ? 78 : 92) * size;
+      int ink = layer ? INK_WHITE : INK_AMBER;
+      c.fillCircle(C, C, r * .68f, ink);
+      for (int i = 0; i < 12; i++) {
+        float a = i * .5236f + .2f;
+        c.fillTriangle(C + r * cosf(a), C + r * sinf(a), C + r * .66f * cosf(a - .27f),
+                       C + r * .66f * sinf(a - .27f), C + r * .66f * cosf(a + .27f),
+                       C + r * .66f * sinf(a + .27f), ink);
+      }
+    }
+    const char* word = WORDS[(s.hits + s.quest + 5) % 6];
+    text(c, word, C, &fonts::FreeSansBold18pt7b, INK_BLACK, strlen(word) > 4 ? size * .8f : size);
   }
 }
 
@@ -500,7 +571,7 @@ inline void drawIntro(Canvas& c, const State& s, uint32_t t) {
 }
 
 // Running: the seconds left, in a ring that empties. Red for the last 5.
-inline void drawRun(Canvas& c, const State& s, uint32_t t) {
+inline void drawRun(Canvas& c, const State& s, uint32_t t, uint32_t now) {
   usePalette(c, QUESTS[s.quest].color);
   if (s.longest == 0) {
     float spin = t % 2000 / 2000.0f;
@@ -514,13 +585,27 @@ inline void drawRun(Canvas& c, const State& s, uint32_t t) {
   ring(c, 0, (float)s.seconds / s.longest, hurry ? INK_RED : INK_MAIN);
   char number[12];
   snprintf(number, sizeof(number), "%d", s.seconds);
-  if (!hurry || t / 250 % 2 == 0) {
-    text(c, number, C, &fonts::FreeSansBold24pt7b, hurry ? INK_RED : INK_WHITE,
-         s.seconds > 99 ? 1.8f : 2.6f);
+  float size = s.seconds > 99 ? 1.8f : 2.6f;
+  if (hurry && s.tickAt) {  // the last seconds land with a thump
+    uint32_t tick = now - s.tickAt;
+    if (tick < 260) size += 1.3f * (260 - tick) / 260;
+  }
+  bool bonus = s.addedAt && now - s.addedAt < 1100;
+  if (bonus) size *= .8f;
+  text(c, number, bonus ? 142 : C, &fonts::FreeSansBold24pt7b, hurry ? INK_RED : INK_WHITE, size);
+  if (bonus) {
+    snprintf(number, sizeof(number), "+%d", s.added);
+    text(c, number, 66 - (int)(now - s.addedAt) / 90, &fonts::FreeSansBold18pt7b, INK_GREEN);
   }
 }
 
-inline void drawResult(Canvas& c, bool won, uint32_t t) {
+// How it ended (endings.h). Without a quest to go by, just a tick or a cross.
+inline void drawResult(Canvas& c, bool won, int quest, uint32_t t) {
+  if (quest >= 0) {
+    usePalette(c, QUESTS[quest].color);
+    (won ? ENDINGS[quest].win : ENDINGS[quest].fail)(c, t);
+    return;
+  }
   usePalette(c, won ? 0x00FF40 : 0xFF2000);
   ring(c, 0, won ? fminf(t / 400.0f, 1) : 1, INK_MAIN);
   if (won) {
@@ -566,6 +651,11 @@ class Screens {
       int seconds;
       if (count != 2 || !number(words[1], 0, 999, seconds)) return false;
       if (demo || state.screen != Screen::Run) return false;
+      state.tickAt = now;
+      if (seconds > state.seconds + 1) {
+        state.added = seconds - state.seconds;
+        state.addedAt = now;
+      }
       state.seconds = seconds;
       // a quest can add time: the ring is full at the most it has had
       if (seconds > state.longest) state.longest = seconds;
@@ -576,8 +666,10 @@ class Screens {
       next.screen = Screen::Attract;
     } else if (!strcmp(name, "WIN") && count == 1) {
       next.screen = Screen::Win;
+      next.quest = ending();
     } else if (!strcmp(name, "FAIL") && count == 1) {
       next.screen = Screen::Fail;
+      next.quest = ending();
     } else if (!strcmp(name, "NEXT") && count == 4) {
       next.screen = Screen::Next;
       if (!quest(words[1], next.quest) || !number(words[2], 0, 7, next.hits) ||
@@ -610,6 +702,7 @@ class Screens {
     if (next.screen == state.screen && next.quest == state.quest &&
         (next.screen == Screen::Next || next.screen == Screen::Lit || next.screen == Screen::Attract)) {
       next.since = state.since;
+      next.hitAt = next.hits > state.hits ? now : state.hitAt;
     }
     state = next;
     return true;
@@ -627,12 +720,12 @@ class Screens {
     switch (state.screen) {
       case Screen::Off: usePalette(c, 0); break;
       case Screen::Attract: drawAttract(c, t); break;
-      case Screen::Next: drawNext(c, state, t); break;
+      case Screen::Next: drawNext(c, state, t, now); break;
       case Screen::Lit: drawLit(c, state, t); break;
       case Screen::Intro: drawIntro(c, state, t); break;
-      case Screen::Run: drawRun(c, state, t); break;
-      case Screen::Win: drawResult(c, true, t); break;
-      case Screen::Fail: drawResult(c, false, t); break;
+      case Screen::Run: drawRun(c, state, t, now); break;
+      case Screen::Win: drawResult(c, true, state.quest, t); break;
+      case Screen::Fail: drawResult(c, false, state.quest, t); break;
     }
   }
 
@@ -644,6 +737,12 @@ class Screens {
   bool demo = true;
   int demoStep = -1;
   uint32_t demoStart = 0;
+
+  // the quest a WIN or FAIL is about: the one running, or -1 if there isn't
+  // one (the display restarted since)
+  int ending() const {
+    return !demo && (state.screen == Screen::Run || state.screen == Screen::Intro) ? state.quest : -1;
+  }
 
   bool showingResult(uint32_t now) const {
     return (state.screen == Screen::Win || state.screen == Screen::Fail) &&
@@ -670,7 +769,7 @@ class Screens {
 
   // The attract show, then each quest from its first crosshair to its result.
   void runDemo(uint32_t now) {
-    const uint32_t ATTRACT_MS = attractLength(), QUEST_MS = 18500;
+    const uint32_t ATTRACT_MS = attractLength(), QUEST_MS = 22000;
     if (demoStep < 0) {
       demoStart = now;
       demoStep = 0;
@@ -689,6 +788,7 @@ class Screens {
     if (t < 4000) {
       s.screen = Screen::Next;
       s.hits = t / 1000;
+      if (s.hits) s.hitAt = now - t % 1000;
       s.since = now - t;
     } else if (t < 9000) {
       s.screen = Screen::Lit;
@@ -701,9 +801,10 @@ class Screens {
       s.since = now - (t - 12000);
       s.longest = 20;
       s.seconds = 8 - (t - 12000) / 1000;
+      s.tickAt = now - t % 1000;
     } else {
-      s.screen = s.quest % 2 ? Screen::Fail : Screen::Win;
-      s.since = now - (t - 16000);
+      s.screen = t < 19000 ? Screen::Win : Screen::Fail;
+      s.since = now - (t - 16000) % 3000;
     }
     state = s;
   }
