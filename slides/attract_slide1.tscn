@@ -18,6 +18,7 @@
 [ext_resource type="Texture2D" path="res://animations/stand_by/frame_015.jpg" id="16"]
 [ext_resource type="Texture2D" path="res://animations/stand_by/frame_016.jpg" id="17"]
 [ext_resource type="Texture2D" path="res://animations/stand_by/frame_017.jpg" id="18"]
+[ext_resource type="Script" path="res://scripts/attract_peek.gd" id="peek"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_stand_by"]
 animations = [{"frames": [{"duration": 1.0, "texture": ExtResource("2")}, {"duration": 1.0, "texture": ExtResource("3")}, {"duration": 1.0, "texture": ExtResource("4")}, {"duration": 1.0, "texture": ExtResource("5")}, {"duration": 1.0, "texture": ExtResource("6")}, {"duration": 1.0, "texture": ExtResource("7")}, {"duration": 1.0, "texture": ExtResource("8")}, {"duration": 1.0, "texture": ExtResource("9")}, {"duration": 1.0, "texture": ExtResource("10")}, {"duration": 1.0, "texture": ExtResource("11")}, {"duration": 1.0, "texture": ExtResource("12")}, {"duration": 1.0, "texture": ExtResource("13")}, {"duration": 1.0, "texture": ExtResource("14")}, {"duration": 1.0, "texture": ExtResource("15")}, {"duration": 1.0, "texture": ExtResource("16")}, {"duration": 1.0, "texture": ExtResource("17")}, {"duration": 1.0, "texture": ExtResource("18")}], "loop": true, "name": &"default", "speed": 12.5}]
@@ -43,3 +44,11 @@ position = Vector2(960.0, 540.0)
 scale = Vector2(3, 3)
 sprite_frames = SubResource("SpriteFrames_stand_by")
 autoplay = "default"
+
+[node name="Peek" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+clip_contents = true
+script = ExtResource("peek")

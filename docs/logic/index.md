@@ -36,7 +36,10 @@ Where Things Live
   mappings.
 - `modes/attract/shows/attract_display_show.yaml` - the attract loop on
   display 1, including the Fallout 1 and 2 logo and "Get Ready" slides
-  (`slides/fo*_slide.tscn`, images in `images/attract/`).
+  (`slides/fo*_slide.tscn`, images in `images/attract/`). Three scenes are
+  drawn in code: the Wasteland Derby (a random winner each time), Wasteland
+  Weather and Vault Dance Night (`scripts/attract_*.gd`, which share
+  `attract_scene.gd`). A creature also wanders into PLEASE STAND BY.
 - `modes/attract/shows/attract_tips_show.yaml` - the attract loop on
   display 2: a title card (`slides/attract_tips_title.tscn`), then each
   gameplay tip (`slides/attract_tip.tscn`) for 8 seconds. The right

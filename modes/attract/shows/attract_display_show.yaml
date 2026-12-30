@@ -9,7 +9,8 @@
 # attract_slide1 and attract_slide3 stays up forever.
 #
 # The fo1_/fo2_ slides show the Fallout 1 and 2 logos and "Get Ready"
-# loading screens from images/attract/.
+# loading screens from images/attract/. attract_derby, attract_weather and
+# attract_dance are drawn by scripts/attract_*.gd, timed to the lengths here.
 #
 # Each loop starts with the last game's final scores, for 10 seconds; a
 # game ending starts attract, so that's also the first thing after a game.
@@ -39,9 +40,15 @@
           action: remove
     - time: "+4"
       slides:
-        dspc_animation_slide:
+        attract_derby:           # 12 seconds: the race is timed to it
           action: play
         fo1_get_ready_slide:
+          action: remove
+    - time: "+12"
+      slides:
+        dspc_animation_slide:
+          action: play
+        attract_derby:
           action: remove
     - time: "+7"
       slides:
@@ -51,9 +58,15 @@
           action: remove
     - time: "+5"
       slides:
-        fo2_logo_slide:
+        attract_weather:         # 10 seconds
           action: play
         attract_slide2:
+          action: remove
+    - time: "+10"
+      slides:
+        fo2_logo_slide:
+          action: play
+        attract_weather:
           action: remove
     - time: "+4"
       slides:
@@ -69,9 +82,15 @@
           action: remove
     - time: "+5"
       slides:
-        attract_slide3:
+        attract_dance:           # 9 seconds
           action: play
         show_high_scores:
+          action: remove
+    - time: "+9"
+      slides:
+        attract_slide3:
+          action: play
+        attract_dance:
           action: remove
     - time: "+5"
       lights:
