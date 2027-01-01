@@ -22,7 +22,7 @@ class TestRadstorm(BallHelpers):
     def start_storm(self):
         self.start_game_and_plunge()
         self.advance_time_and_run(15)     # ball start save over
-        self.ramp(5)
+        self.ramp(4)
         self.assertModeRunning('radstorm')
 
     def colors_over(self, light, seconds=1.0):
@@ -32,9 +32,9 @@ class TestRadstorm(BallHelpers):
             seen.add(str(self.machine.lights[light].get_color()))
         return seen
 
-    def test_five_left_ramps_start_a_storm(self):
+    def test_four_left_ramps_start_a_storm(self):
         self.start_game_and_plunge()
-        for n in range(1, 5):
+        for n in range(1, 4):
             self.ramp()
             self.assertEqual(n, self.player().radstorm_ramps)
         self.assertModeNotRunning('radstorm')
@@ -46,7 +46,7 @@ class TestRadstorm(BallHelpers):
     def test_center_and_right_ramps_dont_count(self):
         self.start_game_and_plunge()
         self.advance_time_and_run(15)
-        self.ramp(5, 's_center_ramp')
+        self.ramp(4, 's_center_ramp')
         self.ramp(2, 's_right_ramp')
         self.assertEqual(0, self.player().radstorm_ramps)
         self.assertModeNotRunning('radstorm')
@@ -63,7 +63,7 @@ class TestRadstorm(BallHelpers):
         self.advance_time_and_run(15)
         for n, switch in enumerate(self.RAMPS, 1):
             with self.subTest(ramp=switch):
-                self.ramp(5)
+                self.ramp(4)
                 self.assertModeRunning('radstorm')
                 self.advance_time_and_run(10)
                 value = self.player().radstorm_value
@@ -117,7 +117,7 @@ class TestRadstorm(BallHelpers):
             self.post_event('logicblock_rad_level_counter_complete')
             self.advance_time_and_run(.1)
         self.assertEqual('rads8', self.rads())
-        self.ramp(5)
+        self.ramp(4)
         self.assertModeRunning('radstorm')
         self.advance_time_and_run(11)     # two doses: rads10
         self.assertModeRunning('mutation_jackpot')
@@ -139,21 +139,21 @@ class TestRadstorm(BallHelpers):
         self.start_game_and_plunge()
         self.machine.modes.vats.start()
         self.advance_time_and_run(.1)
-        self.ramp(5)
+        self.ramp(4)
         self.assertEqual(0, self.player().radstorm_ramps)
         self.assertModeNotRunning('radstorm')
 
     def test_ramp_progress_carries_to_the_next_ball(self):
         self.start_game_and_plunge()
         self.advance_time_and_run(15)
-        self.ramp(3)
+        self.ramp(2)
         self.drain_ball()
         self.advance_time_and_run(5)
         self.assertEqual(2, self.player().ball)
         self.release_switch_and_run('s_shooter_lane', 1)
         self.post_event('skill_shot_over')
         self.advance_time_and_run(1)
-        self.assertEqual(3, self.player().radstorm_ramps)
+        self.assertEqual(2, self.player().radstorm_ramps)
         self.ramp(2)
         self.assertModeRunning('radstorm')
 

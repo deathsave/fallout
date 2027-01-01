@@ -1,8 +1,10 @@
 V.A.T.S.
 ========
 
-`modes/vats/config/vats.yaml` (priority 200) starts when all four V-A-T-S drop
-targets have been knocked down twice (`vats_bank_counter` in base).
+`modes/vats/config/vats.yaml` (priority 200) starts when
+`vats_bank_counter` in base completes. That takes `vats_drops_needed` full
+drops of the V-A-T-S targets: 1 for a player's first V.A.T.S. of the game, then
+2 (`vats_played`), or 1 while Percepti-Bobble runs.
 
 - One of seven crosshair shots is lit at random (`random_event_player`, never
   the same one twice in a row). Only the lit shot counts, and its crosshair

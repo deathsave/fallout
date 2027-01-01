@@ -508,7 +508,8 @@ drop_target_banks:
         drop_targets: v, a, t, s
         reset_coils: c_vats
         # back up for each ball and when the VATS mode ends, and a second
-        # after the first of the two drops VATS needs (vats_bank_counter)
+        # after the first of the two drops VATS needs after the first VATS of
+        # the game (vats_bank_counter)
         reset_events:
             machine_reset_phase_3: 0
             ball_starting: 0
@@ -518,7 +519,14 @@ drop_target_banks:
         drop_targets: 3b1, 3b2, 3b3
         reset_coils: c_3bank
         reset_on_complete: 500ms
-        reset_events: machine_reset_phase_3, ball_starting
+        # also in a Deathclaw Alpha fight (modes/deathclaw), where two
+        # targets are enough: each try starts with the whole bank up
+        reset_events:
+            machine_reset_phase_3: 0
+            ball_starting: 0
+            alpha_armor_cracked: 500ms
+            alpha_armor_regrown: 0
+            alpha_wounded: 0
 
 counters:
     mb_counter:
@@ -799,10 +807,12 @@ player_vars:
     # shots each mode takes to start: these, unless Percepti-Bobble is
     # running (modes/perks lowers them). Read by the counters in base.yaml
     # and by display 2.
-    vats_drops_needed:
-        initial_value: 2
+    vats_drops_needed:          # 2 once VATS has been played this game
+        initial_value: 1
+    vats_played:                # 1 once VATS has started this game
+        initial_value: 0
     radstorm_ramps_needed:
-        initial_value: 5
+        initial_value: 4
     rad_spins_needed:
         initial_value: 10
     hunt_spins_needed:

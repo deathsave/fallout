@@ -1,5 +1,7 @@
 """Tests the Deathclaw Alpha boss fight on the 3-bank (modes/deathclaw)."""
 
+from unittest.mock import MagicMock
+
 from tests.test_vault_multiball import BallHelpers
 
 RAMP_SHOTS = ('alpha_left_ramp', 'alpha_center_ramp', 'alpha_right_ramp')
@@ -53,7 +55,7 @@ class TestDeathclaw(BallHelpers):
         self.assertEqual(3, self.player().alpha_hp_max)
         self.assertEqual(250000, self.player().alpha_wound_value)
         self.assertEqual(1000000, self.player().alpha_bounty)
-        self.assertEqual('DROP ITS ARMOR', self.player().alpha_msg)
+        self.assertEqual('DROP 2 TARGETS', self.player().alpha_msg)
         self.assertEqual([], self.lit_ramps())
 
     def test_drops_toward_the_alpha_carry_over_to_the_next_ball(self):
@@ -85,9 +87,62 @@ class TestDeathclaw(BallHelpers):
         self.drop_bank()
         self.assertEventCalled('alpha_armor_cracked')
         self.assertEqual(1, self.player().alpha_cracked)
-        self.assertEqual(10, self.player().alpha_window)
+        self.assertEqual(15, self.player().alpha_window)
         self.assertEqual('HIT A RAMP!', self.player().alpha_msg)
         self.assertEqual(list(RAMP_SHOTS), self.lit_ramps())
+
+    def drop_two(self, *targets):
+        for n in targets:
+            self.hit_switch_and_run('s_3b{}'.format(n), .2)
+
+    def reset_bank(self):
+        """The bank's coil fires: its targets come back up."""
+        for n in (1, 2, 3):
+            self.release_switch_and_run('s_3b{}'.format(n), .01)
+        self.advance_time_and_run(1)
+
+    def test_any_two_targets_crack_the_armor(self):
+        self.start_fight()
+        self.advance_time_and_run(1)
+        bank = self.machine.drop_target_banks['3bank']
+        coil = self.machine.coils.c_3bank
+        for pair in ((1, 2), (1, 3), (2, 3)):
+            with self.subTest(pair=pair):
+                self.assertEqual(0, bank.down)
+                self.drop_two(pair[0])
+                self.assertEqual(0, self.player().alpha_cracked)
+                coil.pulse = MagicMock(return_value=0)
+                self.drop_two(pair[1])
+                self.assertEqual(1, self.player().alpha_cracked)
+                self.advance_time_and_run(.4)
+                coil.pulse.assert_called_once()     # the bank pops back up
+                self.reset_bank()
+                self.assertEqual(1, self.player().alpha_cracked)
+                self.post_event('alpha_armor_regrown')
+                self.advance_time_and_run(1)
+                self.assertEqual(0, self.player().alpha_cracked)
+
+    def test_targets_hit_in_the_window_dont_count_toward_the_next_crack(self):
+        self.start_fight()
+        self.advance_time_and_run(1)
+        self.drop_two(1, 2)
+        self.advance_time_and_run(.5)
+        self.reset_bank()
+        self.drop_two(3)                    # a stray hit while it's cracked
+        self.ramp()
+        self.assertEqual(2, self.player().alpha_hp)
+        self.reset_bank()
+        self.drop_two(1)
+        self.assertEqual(0, self.player().alpha_cracked)
+        self.drop_two(2)
+        self.assertEqual(1, self.player().alpha_cracked)
+
+    def test_two_targets_outside_the_fight_do_nothing(self):
+        self.start_game_and_plunge()
+        self.drop_two(1, 2)
+        self.advance_time_and_run(2)
+        self.assertEqual(0, self.player().alpha_drops)
+        self.assertEqual(2, self.machine.drop_target_banks['3bank'].down)
 
     def test_unlit_ramps_do_nothing(self):
         self.start_fight()
@@ -103,7 +158,7 @@ class TestDeathclaw(BallHelpers):
         self.assertGreaterEqual(self.player().score - before, 250000)
         self.assertLess(self.player().score - before, 300000)
         self.assertEqual(0, self.player().alpha_cracked)
-        self.assertEqual('DROP ITS ARMOR', self.player().alpha_msg)
+        self.assertEqual('DROP 2 TARGETS', self.player().alpha_msg)
         self.assertEqual([], self.lit_ramps())
 
     def test_each_ramp_wounds(self):
@@ -116,7 +171,7 @@ class TestDeathclaw(BallHelpers):
     def test_missing_the_window_grows_the_armor_back(self):
         self.start_fight()
         self.drop_bank()
-        self.advance_time_and_run(10.5)
+        self.advance_time_and_run(15.5)
         self.assertEqual(0, self.player().alpha_cracked)
         self.assertEqual([], self.lit_ramps())
         self.ramp()
@@ -127,7 +182,7 @@ class TestDeathclaw(BallHelpers):
 
     def test_the_window_shrinks_as_it_weakens(self):
         self.start_fight()
-        for window in (10, 8, 6):
+        for window in (15, 12, 10):
             self.drop_bank()
             self.assertEqual(window, self.player().alpha_window)
             self.ramp()

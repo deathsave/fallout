@@ -30,16 +30,16 @@ class TestBonus(BallHelpers):
         score = self.player().score
         self.end_ball()
         self.assertEqual([('loops', 30000), ('quests', 100000),
-                          ('creatures', 75000), ('caps', 10000),
-                          ('total', 215000)], self.entries)
-        self.assertEqual(score + 215000, self.player().score)
+                          ('creatures', 75000), ('caps', 2500),
+                          ('total', 207500)], self.entries)
+        self.assertEqual(score + 207500, self.player().score)
         self.assertEqual(2, self.player().ball)
 
     def test_entries_worth_nothing_are_skipped(self):
         self.start_game_and_plunge()
         self.player().caps_collected = 5
         self.end_ball()
-        self.assertEqual([('caps', 5000), ('total', 5000)], self.entries)
+        self.assertEqual([('caps', 1250), ('total', 1250)], self.entries)
 
     def test_bonus_keeps_loops_and_caps(self):
         self.start_game_and_plunge()
@@ -87,10 +87,10 @@ class TestBonus(BallHelpers):
         self.advance_time_and_run(15)
         self.drain_ball()
         self.advance_time_and_run(15)
-        self.assertEqual([('loops', 30000), ('caps', 10000),
-                          ('subtotal', 40000), ('multiplier', 3),
-                          ('total', 120000)], self.entries)
-        self.assertEqual(score + 120000, self.player().score)
+        self.assertEqual([('loops', 30000), ('caps', 2500),
+                          ('subtotal', 32500), ('multiplier', 3),
+                          ('total', 97500)], self.entries)
+        self.assertEqual(score + 97500, self.player().score)
 
     def test_multiplier_starts_over_every_ball(self):
         self.start_game_and_plunge()

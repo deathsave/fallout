@@ -121,7 +121,7 @@ vertical_alignment = 1
 script = ExtResource("4")
 count_var = "radstorm_ramps"
 goal_var = "radstorm_ramps_needed"
-default_goal = 5
+default_goal = 4
 template = "%s/%s"
 
 [node name="QuestNext" type="Label" parent="."]
@@ -173,7 +173,7 @@ vertical_alignment = 1
 script = ExtResource("4")
 count_var = "vats_drops"
 goal_var = "vats_drops_needed"
-default_goal = 2
+default_goal = 1
 template = "VATS DROPS %s / %s"
 
 [node name="DimV" type="Label" parent="."]

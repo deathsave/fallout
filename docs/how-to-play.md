@@ -216,8 +216,8 @@ alongside them, and cuts what it takes to start:
 
 | To start | Normally | With Percepti-Bobble |
 | --- | --- | --- |
-| V.A.T.S. | 2 full drops | 1 |
-| Radstorm | 5 left ramps | 3 |
+| V.A.T.S., after your first | 2 full drops | 1 |
+| Radstorm | 4 left ramps | 3 |
 | Creature Hunt | 30 center spins | 15 |
 | A quest | 3 white crosshairs | 2 |
 | A rad level | 10 right spins | 5 |
@@ -225,7 +225,7 @@ alongside them, and cuts what it takes to start:
 Radstorm
 --------
 
-Every **5 left ramps** brings in a **Radstorm**, worth **250,000** and falling
+Every **4 left ramps** brings in a **Radstorm**, worth **250,000** and falling
 to 50,000 over 25 seconds. Shoot **any ramp** to collect it before it blows
 over.
 
@@ -256,8 +256,9 @@ round until the multiball ends.
 V.A.T.S.
 --------
 
-Knock down all four **V-A-T-S drop targets** twice to enter V.A.T.S. (they
-reset after the first time, and your progress carries over between balls).
+Knock down all four **V-A-T-S drop targets** to enter V.A.T.S. After your first
+one of the game it takes **two** full drops (they reset after the first, and
+your progress carries over between balls).
 
 - One of the seven **crosshair shots** lights amber, at random, then **hops**
   to the next shot along every few seconds. You have **30 seconds** to hit it.
@@ -308,12 +309,12 @@ Every **3 full drops** of the **3-bank** drop targets brings out the
 
 The 3-bank is its **armor**, and you have **60 seconds** to bring it down:
 
-1. Knock down **all three** drop targets. Its armor **cracks** and the
-   **three ramps flash red**.
+1. Knock down **any two** of the three drop targets. Its armor **cracks**,
+   the bank pops back up and the **three ramps flash red**.
 2. Hit **any ramp** while they're flashing to **wound** it.
-3. Too slow and the armor **grows back**: drop the bank again.
+3. Too slow and the armor **grows back**: drop two targets again.
 
-The ramps stay lit for **10 seconds** at first, then **8**, then **6**: the
+The ramps stay lit for **15 seconds** at first, then **12**, then **10**: the
 weaker it gets, the faster you have to be. Each wound adds **10 seconds** to
 the clock. Take its last HP to **kill** it; run out of time and it retreats,
 and the next one starts back at full health.
@@ -440,7 +441,7 @@ At the end of every ball the bonus counts up on the main monitor:
 - **Quests completed** - 50,000 per quest won
 - **Creatures killed** - 75,000 per kill
 - **Karma** - 25,000 per good deed done while GOOD or kill made while EVIL
-- **Caps collected** - 1,000 per cap you're holding
+- **Caps collected** - 250 per cap you're holding
 
 Loops, quests, kills and karma are running totals, so they keep counting in the
 bonus on every ball. A tilted ball gets no bonus.

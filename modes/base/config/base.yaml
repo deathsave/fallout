@@ -310,7 +310,7 @@ variable_player:
         caps_collected: 5
         skill_shots_made: 1
     # ramps toward the next Radstorm, shown on display 2 (status_monitor);
-    # the fifth hit posts first, so it shows 5 and then drops back to 0
+    # the last hit posts first, so it shows 4 and then drops back to 0
     logicblock_radstorm_ramp_counter_hit:
         radstorm_ramps:
             action: set
@@ -347,6 +347,16 @@ variable_player:
         vats_drops:
             action: set
             int: 0
+    # the first VATS of the game took one drop; the rest take two (unless
+    # Percepti-Bobble is running, which puts it back when it ends)
+    mode_vats_started:
+        vats_played:
+            action: set
+            int: 1
+    mode_vats_started{current_player.perk_bobble==0}:
+        vats_drops_needed:
+            action: set
+            int: 2
     # V-A-T-S letters shown on display 2 (status_monitor) as targets drop
     drop_target_v_down:
         vats_letter_v:
@@ -808,7 +818,7 @@ counters:
         reset_on_complete: true
         disable_on_complete: false
 
-    # Radstorm (modes/radstorm): every 5 left ramps starts a storm (the
+    # Radstorm (modes/radstorm): every 4 left ramps starts a storm (the
     # center and right ramps don't count). Kept per player from ball to
     # ball; left ramps don't count during a storm, VATS or a multiball (the
     # multiballs use the ramps for their jackpots), nor while a quest is
@@ -817,20 +827,22 @@ counters:
         count_events: left_ramp_hit{not mode.great_war.active and not mode.hoover_dam.active and not mode.radstorm.active and not mode.vats.active and not mode.mutation_jackpot.active and not mode.vault_evacuation.active and current_player.quest_lit==0 and current_player.quest_running==0}
         starting_count: 0
         count_interval: 1
-        # 5, or 3 while Percepti-Bobble runs (modes/perks)
+        # 4, or 3 while Percepti-Bobble runs (modes/perks)
         count_complete_value: current_player.radstorm_ramps_needed
         persist_state: true
         reset_on_complete: true
         disable_on_complete: false
 
-    # VATS takes two full drops of the V-A-T-S bank. The first drop resets
-    # the bank (common.yaml); the second starts VATS (modes/vats). Progress
-    # is kept per player from ball to ball.
+    # The first VATS (modes/vats) of a player's game takes one full drop of
+    # the V-A-T-S bank. After that it takes two: the first drop resets the
+    # bank (common.yaml), the second starts VATS. Progress is kept per player
+    # from ball to ball.
     vats_bank_counter:
         count_events: drop_target_bank_vats_down{not mode.great_war.active and not mode.hoover_dam.active}
         starting_count: 0
         count_interval: 1
-        # 2, or 1 while Percepti-Bobble runs (modes/perks)
+        # 1, then 2 once VATS has been played; 1 while Percepti-Bobble runs
+        # (modes/perks)
         count_complete_value: current_player.vats_drops_needed
         persist_state: true
         reset_on_complete: true

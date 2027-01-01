@@ -16,10 +16,16 @@ class TestVats(BallHelpers):
             self.drop(letter)
 
     def drop_all(self):
-        """Start VATS: drop the bank, wait for it to reset, drop it again."""
+        """Start VATS: drop the bank, and again after it resets if needed."""
         self.drop_bank()
-        self.advance_time_and_run(1.5)
-        self.drop_bank()
+        if not self.machine.modes.vats.active:
+            self.advance_time_and_run(1.5)
+            self.drop_bank()
+
+    def past_first_vats(self):
+        """As if VATS was played already: the next one takes two drops."""
+        self.machine.game.player.vats_played = 1
+        self.machine.game.player.vats_drops_needed = 2
 
     def score(self):
         return self.machine.game.player.score
@@ -96,6 +102,7 @@ class TestVats(BallHelpers):
 
     def test_vats_inserts_white_up_green_down(self):
         self.start_game_and_plunge()
+        self.past_first_vats()
         for l in 'vats':
             self.assertLightColor(l, 'white')
             self.assertEqual('', self.letter(l) or '')
@@ -133,6 +140,7 @@ class TestVats(BallHelpers):
 
     def test_first_full_drop_flashes_the_inserts(self):
         self.start_game_and_plunge()
+        self.past_first_vats()
         for l in 'vat':
             self.drop(l)
         self.hit_switch_and_run('s_s', .1)
@@ -142,8 +150,34 @@ class TestVats(BallHelpers):
         self.assertNotIn('green', seen)
         self.assertTrue(self.bank().complete)
 
+    def test_the_first_vats_takes_one_drop_and_the_next_takes_two(self):
+        self.start_game_and_plunge()
+        self.assertEqual(1, self.machine.game.player.vats_drops_needed)
+        self.drop_bank()
+        self.assertModeRunning('vats')
+        self.assertEqual(2, self.machine.game.player.vats_drops_needed)
+        self.advance_time_and_run(32)     # time out, bank resets
+        self.assertModeNotRunning('vats')
+        self.drop_bank()
+        self.assertModeNotRunning('vats')
+        self.advance_time_and_run(1.5)
+        self.drop_bank()
+        self.assertModeRunning('vats')
+
+    def test_later_balls_still_take_two_drops(self):
+        self.start_game_and_plunge()
+        self.advance_time_and_run(15)     # ball start save over
+        self.drop_bank()
+        self.advance_time_and_run(32)
+        self.assertModeNotRunning('vats')
+        self.drain_ball()
+        self.advance_time_and_run(8)
+        self.assertEqual(2, self.machine.game.player.ball)
+        self.assertEqual(2, self.machine.game.player.vats_drops_needed)
+
     def test_two_full_drops_start_vats(self):
         self.start_game_and_plunge()
+        self.past_first_vats()
         self.drop_bank()
         self.assertModeNotRunning('vats')
         self.advance_time_and_run(1.5)
@@ -161,6 +195,7 @@ class TestVats(BallHelpers):
 
     def test_drop_progress_carries_to_the_next_ball(self):
         self.start_game_and_plunge()
+        self.past_first_vats()
         self.advance_time_and_run(15)     # ball start save over
         self.assertEqual(0, self.machine.game.player.vats_drops)
         self.drop_bank()

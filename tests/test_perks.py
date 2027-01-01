@@ -176,9 +176,13 @@ class TestPerks(BallHelpers):
 
     def test_percepti_bobble_one_drop_starts_vats(self):
         self.start_game_and_plunge()
+        self.player().vats_played = 1      # the first one takes one anyway
+        self.player().vats_drops_needed = 2
         self.perk('percepti_bobble')
         self.drop_vats_bank()
         self.assertModeRunning('vats')
+        # starting VATS doesn't undo the perk
+        self.assertEqual(1, self.player().vats_drops_needed)
 
     def test_percepti_bobble_five_spins_a_rad(self):
         self.start_game_and_plunge()
@@ -191,7 +195,7 @@ class TestPerks(BallHelpers):
     def test_percepti_bobble_counts_progress_already_made(self):
         self.start_game_and_plunge()
         self.advance_time_and_run(15)
-        self.ramp(4)
+        self.ramp(2)
         self.assertModeNotRunning('radstorm')
         self.perk('percepti_bobble')
         self.ramp()
@@ -234,6 +238,7 @@ class TestPerks(BallHelpers):
         self.advance_time_and_run(5)
         self.assertEqual(2, self.player().ball)
         self.assertEqual(0, self.player().perk_bobble)
-        self.assertEqual(2, self.player().vats_drops_needed)
-        self.assertEqual(5, self.player().radstorm_ramps_needed)
+        # no VATS yet this game, so the first still takes one drop
+        self.assertEqual(1, self.player().vats_drops_needed)
+        self.assertEqual(4, self.player().radstorm_ramps_needed)
         self.assertEqual(10, self.player().rad_spins_needed)

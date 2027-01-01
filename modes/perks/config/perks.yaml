@@ -127,12 +127,13 @@ variable_player:
         perk_bobble:
             action: set
             int: 0
+        # 1 for the first VATS of the game, then 2
         vats_drops_needed:
             action: set
-            int: 2
+            int: 1 + current_player.vats_played
         radstorm_ramps_needed:
             action: set
-            int: 5
+            int: 4
         rad_spins_needed:
             action: set
             int: 10

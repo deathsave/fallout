@@ -1,7 +1,7 @@
 #config_version=6
 ##! mode: radstorm
 #
-# Radstorm - a hurry-up. Every 5 left ramps (only the left ramp counts;
+# Radstorm - a hurry-up. Every 4 left ramps (only the left ramp counts;
 # counted per player across balls by radstorm_ramp_counter in base) starts
 # a storm.
 #

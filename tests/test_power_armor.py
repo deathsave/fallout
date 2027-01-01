@@ -58,8 +58,8 @@ class TestPowerArmor(BallHelpers):
         self.right_ramp()
         self.assertEqual('armor', self.core())
         self.assertModeNotRunning('radstorm')   # right ramps don't count
-        # 5 left ramps start a Radstorm, which takes the 2X
-        for _ in range(5):
+        # 4 left ramps start a Radstorm, which takes the 2X
+        for _ in range(4):
             self.hit_and_release_switch('s_left_ramp')
             self.advance_time_and_run(.5)
         self.assertModeRunning('radstorm')

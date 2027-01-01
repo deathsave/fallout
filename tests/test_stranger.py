@@ -73,7 +73,7 @@ class TestStranger(BallHelpers):
     def test_triples_a_big_shot(self):
         self.start_game_and_plunge()
         self.advance_time_and_run(15)
-        for _ in range(5):                  # 5 left ramps start a Radstorm
+        for _ in range(4):                  # 4 left ramps start a Radstorm
             self.ramp('s_left_ramp', roll=UNLUCKY)
         self.assertModeRunning('radstorm')
         before = self.player().score
