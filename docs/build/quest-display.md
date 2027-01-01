@@ -79,7 +79,7 @@ them means loading it again.
 | PRESS START | 3.6 |
 | A radar sweep | 5.5 |
 | 8 QUESTS, then each one's icon and title | 17.6 |
-| Hit 3 crosshairs, shoot the left ramp | 6.2 |
+| Hit 3 crosshairs, shoot the left ramp or scoop | 6.2 |
 | A mini nuke falls and goes off | 5 |
 | Eyes in the dark, then the light goes on | 5.6 |
 | PRESS START | 3.6 |
@@ -95,7 +95,8 @@ sense. To try them, open the IDE's Serial Monitor with line endings set to
 |---|---|
 | `ATTRACT` | The attract show, from its start |
 | `NEXT hack 1 3` | The next quest, dim, with 1 of 3 crosshairs hit |
-| `LIT hack` | The quest is lit: its icon, then SHOOT |
+| `LIT hack SCOOP` | The quest is lit: its icon, then SHOOT LEFT RAMP OR SCOOP |
+| `LIT hack` | The same while the scoop is taken: its icon, then SHOOT and arrows up the ramp |
 | `INTRO hack` | The quest's title, while the post holds the ball |
 | `RUN sneak 40` | The quest running with 40 seconds left; 0 for no clock |
 | `TIME 39` | Moves the running quest's clock |
@@ -123,7 +124,7 @@ so the cabinet needs no other setup. To run it on another computer:
 |---|---|
 | No game | `ATTRACT` |
 | White crosshairs being put out | `NEXT` |
-| Quest lit, also while another mode blocks it | `LIT` |
+| Quest lit, also while another mode blocks it | `LIT`, with `SCOOP` unless a wizard mode or the Roach Motel is waiting there |
 | Ball held for the intro | `INTRO` |
 | Quest running | `RUN`, then `TIME` each second |
 | Settlement Defense, which has no clock | `RUN settlement 0` |

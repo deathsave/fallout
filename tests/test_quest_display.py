@@ -54,6 +54,10 @@ class TestQuestDisplay(QuestHelpers):
         self.hit('cross6')
         self.assertEqual(['NEXT hack 1 3', 'NEXT hack 2 3'], self.sent())
         self.hit('cross7')
+        self.assertEqual(['LIT hack SCOOP'], self.sent())
+        # the Roach Motel takes the scoop over
+        self.player().roach_motel_open = 1
+        self.advance_time_and_run(.1)
         self.assertEqual(['LIT hack'], self.sent())
 
     def test_a_quest_won(self):

@@ -104,7 +104,7 @@
       target: display2
       tokens:
         tip_title: "QUESTS"
-        tip_text: "Hit 3 white crosshairs, then shoot the left ramp to start a quest. 8 quests, always in the same order."
+        tip_text: "Hit 3 white crosshairs, then shoot the left ramp or the scoop to start a quest. 8 quests, always in the same order."
     attract_tips_title:
       action: remove
       target: display2

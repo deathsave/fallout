@@ -250,6 +250,7 @@ struct State {
   Screen screen = Screen::Off;
   int quest = 0;
   int hits = 0, needed = 3;       // NEXT
+  bool scoop = false;             // LIT: the scoop starts it too
   int seconds = 0, longest = 0;   // RUN; longest 0 is a quest with no clock
   uint32_t since = 0;             // when the screen came up
   uint32_t hitAt = 0;             // NEXT: the last crosshair hit, 0 for none
@@ -361,7 +362,15 @@ inline void sceneQuests(Canvas& c, uint32_t t, uint32_t length) {
   else title(c, q);
 }
 
-// How to start one: put three crosshairs out, then the left ramp.
+// What starts a lit quest.
+inline void shootEither(Canvas& c) {
+  text(c, "SHOOT", 56, &fonts::FreeSansBold18pt7b, INK_WHITE);
+  text(c, "LEFT RAMP", 100, &fonts::FreeSansBold18pt7b, INK_MAIN, .95f);
+  text(c, "OR", 138, &fonts::FreeSansBold12pt7b, INK_WHITE);
+  text(c, "SCOOP", 178, &fonts::FreeSansBold18pt7b, INK_MAIN, 1.1f);
+}
+
+// How to start one: put three crosshairs out, then the left ramp or scoop.
 inline void sceneHow(Canvas& c, uint32_t t, uint32_t) {
   const uint32_t HITS_MS = 3400;
   usePalette(c, 0x00FF40);
@@ -383,13 +392,7 @@ inline void sceneHow(Canvas& c, uint32_t t, uint32_t) {
     return;
   }
   ring(c, 0, 1, t / 200 % 2 ? INK_MAIN : INK_DARK);
-  text(c, "SHOOT", 70, &fonts::FreeSansBold18pt7b, INK_WHITE);
-  text(c, "LEFT RAMP", 108, &fonts::FreeSansBold18pt7b, INK_MAIN, .85f);
-  for (int i = 0; i < 2; i++) {
-    int y = 142 + i * 24 - t / 60 % 8;
-    thickLine(c, 92, y + 20, C, y, 10, INK_MAIN);
-    thickLine(c, C, y, 148, y + 20, 10, INK_MAIN);
-  }
+  shootEither(c);
 }
 
 // The mushroom cloud, grow from 0 to 1.
@@ -541,12 +544,17 @@ inline void drawNext(Canvas& c, const State& s, uint32_t t, uint32_t now) {
   }
 }
 
-// Lit: the icon at full color in a flashing ring, and what to shoot.
+// Lit: the icon at full color in a flashing ring, and what to shoot: the
+// scoop too, unless something else is waiting there.
 inline void drawLit(Canvas& c, const State& s, uint32_t t) {
   usePalette(c, QUESTS[s.quest].color);
   ring(c, 0, 1, t / 200 % 2 ? INK_MAIN : INK_DARK);
-  if (t % 2600 < 1700) {
+  if (s.scoop ? t % 3400 < 1700 : t % 2600 < 1700) {
     icon(c, s.quest, t);
+    return;
+  }
+  if (s.scoop) {
+    shootEither(c);
     return;
   }
   text(c, "SHOOT", 84, &fonts::FreeSansBold24pt7b, INK_WHITE);
@@ -674,9 +682,11 @@ class Screens {
       next.screen = Screen::Next;
       if (!quest(words[1], next.quest) || !number(words[2], 0, 7, next.hits) ||
           !number(words[3], 1, 7, next.needed)) return false;
-    } else if (!strcmp(name, "LIT") && count == 2) {
+    } else if (!strcmp(name, "LIT") && (count == 2 || count == 3)) {
       next.screen = Screen::Lit;
       if (!quest(words[1], next.quest)) return false;
+      if (count == 3 && strcmp(words[2], "SCOOP")) return false;
+      next.scoop = count == 3;
     } else if (!strcmp(name, "INTRO") && count == 2) {
       next.screen = Screen::Intro;
       if (!quest(words[1], next.quest)) return false;
@@ -792,6 +802,7 @@ class Screens {
       s.since = now - t;
     } else if (t < 9000) {
       s.screen = Screen::Lit;
+      s.scoop = true;
       s.since = now - (t - 4000);
     } else if (t < 12000) {
       s.screen = Screen::Intro;

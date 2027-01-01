@@ -25,8 +25,9 @@
 # After the Deathclaw it's Deathclaws from then on. Run out of the 40
 # seconds (or drain) and the creature gets away: the hits already scored
 # stay, there's no bounty, and the same creature comes back next time.
-# A multiball ends the hunt the same way (the multiballs use the
-# crosshairs for their jackpots).
+# The first 10 seconds of a hunt save the ball, once (half the hunts on the
+# cabinet ended with a drain). A multiball ends the hunt the same way (the
+# multiballs use the crosshairs for their jackpots).
 
 mode:
     start_events: logicblock_hunt_spin_counter_complete
@@ -37,6 +38,21 @@ mode:
         mode_great_war_started, mode_hoover_dam_started
     priority: 160
     code: creature_hunt.CreatureHunt
+
+# no enable_events: on as the hunt starts, off when it ends. This mode's
+# priority is above base's and vending's, so it's used before a stim pack.
+ball_saves:
+    hunt_ball_save:
+        active_time: 10s
+        grace_period: 2s
+        balls_to_save: 1
+        auto_launch: true
+
+light_player:
+    ball_save_hunt_ball_save_enabled:
+        shoot_again: lime
+    ball_save_hunt_ball_save_disabled:
+        shoot_again: stop
 
 timers:
     # seconds before the creature gets away; each hit adds 5, up to 40

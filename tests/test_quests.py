@@ -1,4 +1,5 @@
-"""Tests the quests: white crosshairs light one, the left ramp starts it."""
+"""Tests the quests: white crosshairs light one, and the left ramp or the scoop
+starts it."""
 
 from unittest.mock import patch
 
@@ -94,9 +95,10 @@ class TestQuestRotation(QuestHelpers):
         self.hit('cross7')
         self.assertEqual(1, self.player().quest_lit)
         self.assertTrue(self.is_lit('quest_ready'))
-        # the left ramp crosshair flashes in the hack's green; the rest
-        # are dark and don't count
+        # the left ramp and scoop crosshairs flash in the hack's green; the
+        # rest are dark and don't count
         self.assertTrue(self.is_lit('cross2'))
+        self.assertTrue(self.is_lit('cross5'))
         self.assertFalse(self.is_lit('cross1'))
         self.hit('cross1')
         self.assertEqual(3, self.player().quest_hits)
@@ -113,6 +115,115 @@ class TestQuestRotation(QuestHelpers):
         self.assertEqual('disabled', post.hw_driver.state)
         self.assertModeRunning('quest_hack')
         self.assertEqual('TERMINAL HACK', self.player().quest_name)
+
+    def scoop(self):
+        """A ball goes into the scoop, and stays until it's kicked out."""
+        self.machine.default_platform.add_ball_to_device(
+            self.machine.ball_devices.bd_scoop)
+        self.advance_time_and_run(1)
+
+    def scoop_balls(self):
+        return self.machine.ball_devices.bd_scoop.balls
+
+    def test_the_scoop_holds_the_ball_then_starts_the_quest(self):
+        self.start_play()
+        self.light_quest()
+        self.advance_time_and_run(2)
+        self.mock_event('quest_post_up')
+        self.scoop()
+        self.assertEqual(1, self.player().quest_running)
+        self.assertModeNotRunning('quest_hack')
+        self.assertEventNotCalled('quest_post_up')
+        self.assertEqual(1, self.scoop_balls())
+        self.advance_time_and_run(3.5)
+        self.assertModeRunning('quest_hack')
+        self.assertEqual(0, self.scoop_balls())
+
+    def test_the_scoop_that_lights_the_quest_doesnt_start_it(self):
+        self.start_play()
+        self.hit('cross6')
+        self.hit('cross7')
+        self.scoop()
+        self.assertEqual(1, self.player().quest_lit)
+        self.advance_time_and_run(3)
+        self.assertEqual(1, self.player().quest_lit)
+        self.assertEqual(0, self.scoop_balls())
+        self.scoop()                        # the next one does
+        self.assertEqual(1, self.player().quest_running)
+
+    def test_the_scoop_doesnt_start_a_quest_while_blocked(self):
+        self.start_play()
+        self.light_quest()
+        self.advance_time_and_run(2)
+        self.machine.modes.radstorm.start()
+        self.advance_time_and_run(.1)
+        self.scoop()
+        self.advance_time_and_run(3)
+        self.assertEqual(1, self.player().quest_lit)
+        self.assertEqual(0, self.scoop_balls())
+
+    def test_a_lit_quest_goes_before_the_vending_machine(self):
+        self.start_play()
+        self.player().caps_collected = 200
+        self.light_quest()
+        self.advance_time_and_run(2)
+        self.scoop()
+        self.assertEqual(1, self.player().quest_running)
+        self.assertModeNotRunning('vending_store')
+
+    def test_the_roach_motel_goes_before_a_lit_quest(self):
+        self.start_play()
+        self.light_quest()
+        self.advance_time_and_run(2)
+        self.assertEqual(1, self.player().quest_scoop)
+        self.player().roach_motel_open = 1
+        self.machine.modes.roaches._refresh()
+        self.advance_time_and_run(.2)
+        self.assertEqual(0, self.player().quest_scoop)
+        self.assertEqual('SHOOT THE LEFT RAMP', self.player().quest_shoot)
+        self.scoop()
+        self.assertModeRunning('roach_motel')
+        self.assertEqual(1, self.player().quest_lit)
+
+    def test_the_scoop_is_left_to_a_lit_wizard_mode(self):
+        self.start_play()
+        self.player().great_war_lit = 1
+        self.machine.modes.quests._refresh()
+        self.light_quest()
+        self.assertEqual(0, self.player().quest_scoop)
+        self.assertEqual(0, self.player().quest_running)
+
+    def test_draining_in_a_scoop_intro_lets_the_ball_go(self):
+        self.start_play()
+        self.light_quest()
+        self.advance_time_and_run(2)
+        self.scoop()
+        self.machine.game.end_ball()
+        self.advance_time_and_run(3)
+        self.assertEqual(0, self.scoop_balls())
+
+    def test_a_lit_quest_reminds_the_player(self):
+        self.start_play()
+        self.light_quest()
+        self.mock_event('quest_reminder')
+        self.advance_time_and_run(17)
+        self.assertEventNotCalled('quest_reminder')
+        self.advance_time_and_run(4)
+        self.assertEqual(1, self._events['quest_reminder'])
+        self.advance_time_and_run(40)
+        self.assertEqual(2, self._events['quest_reminder'])
+        self.hit('cross2')                  # started: no more
+        self.assertFalse(self.machine.modes.quests.delay.check('quest_remind'))
+
+    def test_the_reminder_waits_for_other_modes(self):
+        self.start_play()
+        self.light_quest()
+        self.mock_event('quest_reminder')
+        self.machine.modes.radstorm.start()
+        self.advance_time_and_run(22)
+        self.assertEventNotCalled('quest_reminder')
+        self.advance_time_and_run(10)       # the storm has blown over
+        self.assertEventCalled('quest_reminder')
 
     def test_the_quests_come_round_in_order(self):
         self.start_play()

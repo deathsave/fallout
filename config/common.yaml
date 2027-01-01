@@ -861,6 +861,13 @@ player_vars:
         initial_value: 0
     quest_running:
         initial_value: 0
+    # 1 while the scoop can start a lit quest too (0: a wizard mode or the
+    # Roach Motel is waiting there), and the line saying what to shoot
+    quest_scoop:
+        initial_value: 1
+    quest_shoot:
+        initial_value: "SHOOT LEFT RAMP OR SCOOP"
+        value_type: str
     quest_next:
         initial_value: 0
     # the next quest's name and rule (status monitor, the intro)

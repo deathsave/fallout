@@ -146,7 +146,7 @@ class QuestDisplay(CustomCode):
         add('mode_quests_stopped', self._idle)
         # not player_quest_lit: that also changes just before quest_intro
         for event in ('player_quest_hits', 'player_quest_crosshairs_needed',
-                      'player_quest_next', 'quest_lit'):
+                      'player_quest_next', 'quest_lit', 'player_quest_scoop'):
             add(event, self._refresh)
         add('quest_intro', self._intro)
         add('quest_started', self._run)
@@ -229,7 +229,8 @@ class QuestDisplay(CustomCode):
             number, hits = number + 1, 0
         key = QUESTS[number % len(QUESTS)][0]
         if player['quest_lit']:
-            self._show('LIT ' + key)
+            self._show('LIT ' + key
+                       + (' SCOOP' if player['quest_scoop'] else ''))
             return
         needed = min(max(player['quest_crosshairs_needed'], 1), 7)
         self._show('NEXT {} {} {}'.format(key, min(hits, needed), needed))

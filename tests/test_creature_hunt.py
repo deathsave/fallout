@@ -231,8 +231,33 @@ class TestCreatureHunt(BallHelpers):
         self.spin(10)
         self.assertModeRunning('creature_hunt')
 
+    def test_the_first_ten_seconds_save_the_ball_once(self):
+        self.start_hunt()
+        self.advance_time_and_run(5)
+        self.drain_ball()
+        self.advance_time_and_run(3)
+        self.assertEqual(1, self.player().ball)
+        self.assertModeRunning('creature_hunt')
+        self.assertFalse(self.machine.ball_saves.hunt_ball_save.enabled)
+
+    def test_the_hunt_save_is_used_before_a_stim_pack(self):
+        self.start_hunt()
+        self.machine.ball_saves.stim_pack.enable()
+        self.drain_ball()
+        self.advance_time_and_run(3)
+        self.assertEqual(1, self.player().ball)
+        self.assertTrue(self.machine.ball_saves.stim_pack.enabled)
+
+    def test_the_hunt_save_ends_with_the_hunt(self):
+        self.start_hunt()
+        self.assertTrue(self.machine.ball_saves.hunt_ball_save.enabled)
+        self.post_event('hunt_escaped')
+        self.advance_time_and_run(.5)
+        self.assertFalse(self.machine.ball_saves.hunt_ball_save.enabled)
+
     def test_hunt_ends_with_the_ball(self):
         self.start_hunt()
+        self.advance_time_and_run(13)     # its ball save is over
         self.drain_ball()
         self.advance_time_and_run(10)   # the caps from the spins lengthen the bonus
         self.assertModeNotRunning('creature_hunt')

@@ -6,12 +6,14 @@
 # Every game starts with all seven crosshairs lit white. A white
 # crosshair hit goes out. Put out 3 (2 with Percepti-Bobble), or buy a
 # holotape at the vending machine, and the next quest is lit: the
-# quest_ready insert flashes and the left ramp crosshair flashes in that
-# quest's colour. The left ramp starts it: the
-# inlane post comes up and holds the ball while display 1 shows the
-# quest's name and rule (3 seconds), then the post drops and the quest
-# starts. When it ends, win or lose, the crosshairs all go white again
-# and the next quest in the rotation is up:
+# quest_ready insert flashes and the left ramp and scoop crosshairs flash
+# in that quest's colour. Either one starts it: the inlane post comes up
+# (or the scoop holds on) to keep the ball while display 1 shows the
+# quest's name and rule (3 seconds), then lets it go and the quest starts.
+# A wizard mode or the Roach Motel waiting at the scoop goes first; the
+# vending machine goes after. A callout reminds the player of a lit quest
+# after 20 seconds, then every 40. When it ends, win or lose, the crosshairs
+# all go white again and the next quest in the rotation is up:
 #
 #   TERMINAL HACK       find the password crosshair from its likeness
 #   LOCKPICK            hit the crosshair the pin sweeps across
@@ -26,8 +28,8 @@
 # code/quests.py, the shared quest engine in code/quest_base.py.)
 #
 # While VATS, Creature Hunt, Radstorm, the skill shot or a multiball has
-# the crosshairs, the white ones go dark and don't count, and the left
-# ramp won't start a lit quest (the insert keeps flashing). Crosshair
+# the crosshairs, the white ones go dark and don't count, and
+# nothing starts a lit quest (the insert keeps flashing). Crosshair
 # progress, the lit quest and the rotation carry over from ball to ball;
 # a quest the ball ends counts as played. A multiball starting ends a
 # running quest. The left ramp that starts a quest, and left ramps while
@@ -90,6 +92,15 @@ widget_player:
 # (they use the scoop), nor in a multiball. The vending machine's hold is
 # off while the war is lit (vending.yaml), so this one gets the ball.
 ball_holds:
+    # a lit quest, started at the scoop (code/quests.py). Above vending's
+    # hold (priority 110), below the Roach Motel's (112)
+    quest_scoop_hold:
+        hold_devices: bd_scoop
+        balls_to_hold: 1
+        priority: 1
+        enable_events: quest_scoop_on
+        disable_events: quest_scoop_off, ball_will_end
+        release_all_events: quest_scoop_release, ball_will_end
     great_war_hold:
         hold_devices: bd_scoop
         balls_to_hold: 1

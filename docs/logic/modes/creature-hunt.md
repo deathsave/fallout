@@ -20,6 +20,8 @@ VATS or a multiball. `hunt_spins` shows the progress on display 2.
   `creatures_killed` and moves `hunt_level` one step up the ladder.
 - When `hunt_timer` runs out the mode posts `hunt_escaped`: no bounty, and
   `hunt_level` stays put, so the same creature comes back next time.
+- `hunt_ball_save` saves one drain in the first 10 seconds, before a stim pack
+  would be used. It goes off with the hunt.
 - A multiball starting, or the ball ending, stops the hunt the same way.
 - With power armor's 2X waiting, the hunt is the mode it doubles (`HUNT`).
 

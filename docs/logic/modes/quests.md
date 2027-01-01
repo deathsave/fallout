@@ -26,9 +26,9 @@ Rotation
 
 ```mermaid
 flowchart LR
-    W[7 white crosshairs] -->|3 put out| L[quest lit:<br>quest_ready insert +<br>left ramp crosshair flash]
-    L -->|left ramp| I[post up, intro 3s]
-    I -->|post down| Q[quest_start_key]
+    W[7 white crosshairs] -->|3 put out| L[quest lit:<br>quest_ready insert +<br>left ramp + scoop crosshairs flash]
+    L -->|left ramp: post up<br>scoop: ball held| I[intro 3s]
+    I -->|ball let go| Q[quest_start_key]
     Q -->|quest_ended| N[next quest,<br>all white again]
     N --> W
 ```
@@ -39,13 +39,23 @@ flowchart LR
 - The left ramp, with a quest lit, sets `quest_running`, posts
   `quest_post_up` and `quest_intro`, and 3 seconds later
   `quest_post_down` and `quest_start_<key>`.
+- The scoop does the same: `quest_scoop_hold` keeps the ball there until
+  `quest_scoop_release`. `quest_scoop_on` / `quest_scoop_off` switch the hold.
+  `quest_scoop` is 0 while the Great War, Hoover Dam or the Roach Motel waits at
+  the scoop, which then has nothing to do with quests. The hold's priority puts
+  it after the Roach Motel's and before the vending machine's.
+- A ball that hit the scoop in the last `SCOOP_GAP` (2 seconds) is still in it, so
+  the one that lights the quest can't start it too.
+- `quest_reminder` posts 20 seconds after a quest lights (or the ball starts with
+  one lit), then every 40, for the callout. It waits while something blocks the
+  quest or the ball is held.
 - `quest_ended` (from the quest, however it ended) clears the mask, moves
   `quest_next` on and relights the crosshairs. If a ball ends with
   `quest_running` still 1, the next ball does the same.
 - While `skill_shot`, `vats`, `creature_hunt`, `radstorm`,
   `mutation_jackpot` or `vault_evacuation` runs, crosshair hits are
   ignored and the white crosshairs are off. A lit quest keeps its insert
-  flashing but the left ramp doesn't start it.
+  flashing but nothing starts it.
 - `radstorm_ramp_counter` doesn't count left ramps while `quest_lit` or
   `quest_running`; `hunt_spin_counter` doesn't count while
   `quest_running`.

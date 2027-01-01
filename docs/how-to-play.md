@@ -292,6 +292,7 @@ wasteland. Your spins carry over from ball to ball.
 - The creature lights one **crosshair shot** per HP, picked at random (never
   the center ramp). Its crosshairs **pulse red** and stay lit where they are.
   You have **40 seconds** to kill it.
+- A ball that drains in the **first 10 seconds** of the hunt is **saved**, once.
 - Each lit shot you hit **wounds** it, scores its hit value, adds **5
   seconds** to the clock and goes out.
 - Hit every lit shot to **kill** it for the **bounty**, in points and caps.
@@ -352,10 +353,11 @@ Quests
 
 Every game starts with all seven **crosshairs lit white**. Hit a white
 crosshair and it goes out. Put out **3** of them and the next **quest** is
-lit: the quest insert flashes and the **left ramp** crosshair flashes in that
-quest's colour. Shoot the **left ramp** to start it. A post holds the ball in
-the inlane while the main monitor shows the quest's name and rule, then
-lets it go and the quest begins.
+lit: the quest insert flashes and the **left ramp** and **scoop** crosshairs flash in
+that quest's colour. Shoot **either one** to start it. The ball is held while
+the main monitor shows the quest's name and rule, then it's let go and the quest
+begins. If the Roach Motel or a wizard mode is waiting at the scoop, that goes
+first: use the left ramp. The vending machine waits until after the quest.
 
 Win or lose, the crosshairs all go white again afterwards and the next quest
 comes round. The quests always come in this order:
@@ -376,8 +378,8 @@ Good to know:
 - Your crosshair progress, a lit quest and your place in the rotation carry
   over from ball to ball. A quest your ball ends on counts as played.
 - While V.A.T.S., Creature Hunt, Radstorm, the skill shot or a multiball is
-  using the crosshairs, the white ones go dark and don't count, and the left
-  ramp won't start a lit quest.
+  using the crosshairs, the white ones go dark and don't count, and a lit quest
+  won't start.
 - A multiball starting ends the quest.
 - The left ramp that starts a quest, and left ramps while one is lit or
   running, don't count toward Radstorm. Center spins don't count toward

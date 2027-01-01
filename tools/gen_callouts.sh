@@ -15,6 +15,7 @@ trap 'rm -rf "$tmp"' EXIT
 
 lines='karma|Choose your karma.
 quest_lit|Quest ready. Shoot the left ramp.
+quest_scoop|Quest ready. Shoot the left ramp, or the scoop.
 motel|The Roach Motel is open. Shoot the scoop.
 vending|Vending machine open. Shoot the scoop.
 great_war|The Great War is ready. Shoot the scoop.

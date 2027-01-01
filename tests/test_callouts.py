@@ -50,12 +50,19 @@ class TestCallouts(BallHelpers):
     def test_what_to_shoot(self):
         self.start_game_and_plunge()
         for event, callout in (
-                ('quest_lit', 'quest_lit'),
+                ('quest_lit', 'quest_scoop'),
+                ('quest_reminder', 'quest_scoop'),
                 ('alpha_armor_cracked', 'cracked'),
                 ('evac_ramps_rescued_complete', 'seal'),
                 ('mutation_super_lit', 'super_scoop'),
                 ('extra_ball_awarded', 'extra_ball')):
             self.assertIn(callout, self.after(event), event)
+
+    def test_a_quest_leaves_out_a_scoop_that_is_taken(self):
+        self.start_game_and_plunge()
+        self.machine.game.player.quest_scoop = 0
+        self.assertEqual(['quest_lit'], self.after('quest_lit'))
+        self.assertEqual(['quest_lit'], self.after('quest_reminder'))
 
     def test_vending_only_as_it_opens(self):
         self.start_game_and_plunge()

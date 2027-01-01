@@ -22,11 +22,27 @@ sound_player:
             bus: voice
             max_queue_time: 3s
     # lit at the left ramp or the scoop
-    quest_lit:
+    quest_lit{current_player.quest_scoop==1}:
+        callout_quest_scoop:
+            action: play
+            bus: voice
+            max_queue_time: 4s
+    quest_lit{current_player.quest_scoop==0}:
         callout_quest_lit:
             action: play
             bus: voice
             max_queue_time: 4s
+    # still lit, and nobody's started it (modes/quests)
+    quest_reminder{current_player.quest_scoop==1}:
+        callout_quest_scoop:
+            action: play
+            bus: voice
+            max_queue_time: 2s
+    quest_reminder{current_player.quest_scoop==0}:
+        callout_quest_lit:
+            action: play
+            bus: voice
+            max_queue_time: 2s
     roach_motel_hold_on:
         callout_motel:
             action: play
