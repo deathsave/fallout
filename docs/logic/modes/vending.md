@@ -32,10 +32,10 @@ ball is held. Its code is in `modes/vending_store/code/vending_store.py`.
   the item's description.
 - Both flippers held for half a second: close with no purchase.
 - When the store closes, the ball is released from the scoop.
-- GOOD karma pays `GOOD_PERCENT_OFF` (20%) less. The store still opens at 100
+- With a GOOD companion everything costs `GOOD_PERCENT_OFF` (20%) less. The store still opens at 100
   caps.
-- EVIL karma gets one more entry, `ROB`, once per ball (`vending_robbed`, set
-  back to 0 by `mode_vending_started`). With a chance of `ROB_CHANCE` (50%) it
+- With an EVIL one there's one more entry, `ROB`, once per ball (`vending_robbed`, set
+  back to 0 by `mode_vending_started`). With a chance of `ROB_CHANCE` (50%, or `CAIT_ROB_CHANCE`, 75%, with Cait) it
   posts `vending_robbed` (`item`) for a random item from `LOOT` that the player
   can use now; otherwise `vending_rob_failed` and `ROB_FINE` (50) caps come off.
   The result shows for `ROB_RESULT_MS` (2 seconds), then the store closes. A

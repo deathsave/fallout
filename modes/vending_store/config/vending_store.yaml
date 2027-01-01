@@ -8,7 +8,8 @@
 #     close the store; with too few caps the store stays open
 #   - both flippers held half a second: close the store with no purchase
 # When it closes the ball is released (vending_hold in modes/vending).
-# GOOD karma pays 20% less. EVIL karma can rob the machine, once a ball:
+# A GOOD companion gets 20% off. With an EVIL one the player can rob the
+# machine, once a ball:
 # half the time it gives a free item, the other half a 50 cap fine.
 # Items and prices are in code/vending_store.py.
 

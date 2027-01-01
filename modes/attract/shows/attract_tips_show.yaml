@@ -78,7 +78,7 @@
       target: display2
       tokens:
         tip_title: "BOTTLE CAPS"
-        tip_text: "Lit cap inserts pay 5 caps. Stand-up targets relight them. Get 100 caps, then shoot the scoop to shop. GOOD karma pays 20% less; EVIL can rob the machine."
+        tip_text: "Lit cap inserts pay 5 caps. Stand-up targets relight them. Get 100 caps, then shoot the scoop to shop. GOOD companions get 20% off; EVIL ones help you rob it."
     attract_tips_title:
       action: remove
       target: display2

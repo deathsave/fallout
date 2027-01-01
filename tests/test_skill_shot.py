@@ -19,14 +19,10 @@ class TestSkillShot(BallHelpers):
         return self.machine.game.player
 
     def start_game(self):
-        """Start a game with the ball waiting in the shooter lane, karma
-        chosen (the ball's first flipper press, modes/karma)."""
+        """Start a game with the ball waiting in the shooter lane."""
         self.hit_and_release_switch('s_start')
         self.advance_time_and_run(4)
         self.assertModeRunning('skill_shot')
-        self.hit_and_release_switch('s_left_flipper')
-        self.advance_time_and_run(.4)       # past the wait for both flippers
-        self.assertEqual(0, self.player().karma_choosing)
 
     def plunge(self):
         self.release_switch_and_run('s_shooter_lane', 1)

@@ -90,7 +90,7 @@ class TestCallouts(BallHelpers):
             self.assertEqual(['ten_seconds'], self.after(event, ticks=10))
             self.assertEqual([], self.after(event, ticks=9))
 
-    def test_karma_lines(self):
+    def test_companion_lines(self):
         self.start_game_and_plunge()
         player = self.machine.game.player
         for event, line in (
@@ -99,7 +99,7 @@ class TestCallouts(BallHelpers):
                 ('vats_shots_hit_complete', 'vats'),
                 ('alpha_killed', 'alpha')):
             for karma, said in (('GOOD', ['good_' + line]),
-                                ('EVIL', ['evil_' + line]), ('NEUTRAL', [])):
+                                ('EVIL', ['evil_' + line]), ('', [])):
                 with self.subTest(event=event, karma=karma):
                     player.karma = karma
                     self.assertEqual(said, [
@@ -108,7 +108,7 @@ class TestCallouts(BallHelpers):
         self.assertEqual(['evil_robbed'], self.after('vending_robbed'))
         self.assertEqual(['evil_busted'], self.after('vending_rob_failed'))
 
-    def test_karma_line_on_later_balls(self):
+    def test_companion_line_on_later_balls(self):
         self.start_game_and_plunge()
         self.machine.game.player.karma = 'EVIL'
         self.advance_time_and_run(16)       # past the ball start save
@@ -119,9 +119,10 @@ class TestCallouts(BallHelpers):
         self.assertIn('evil_ball', self.said(next_ball))
         self.assertEqual(2, self.machine.game.player.ball)
 
-    def test_karma_menu(self):
+    def test_companion_menu(self):
+        self.machine.modes.companions.choosing = True
         self.hit_and_release_switch('s_start')
         self.advance_time_and_run(4)
-        self.assertIn('karma', self.after('slide_base_slide_created'))
+        self.assertIn('companion', self.after('slide_base_slide_created'))
         self.assertEqual(['good_chosen'], self.said(
-            lambda: self.hit_and_release_switch('s_left_flipper')))
+            lambda: self.release_switch_and_run('s_shooter_lane', .1)))

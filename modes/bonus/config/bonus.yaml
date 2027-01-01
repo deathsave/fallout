@@ -10,8 +10,8 @@
 #   - loops:            10,000 per loop (loops)
 #   - quests completed: 50,000 per quest won (quests_completed)
 #   - creatures killed: 75,000 per kill (creatures_killed)
-#   - karma:            25,000 per deed done on the chosen side (karma_deeds,
-#                       modes/karma)
+#   - karma:            25,000 per deed done on the companion's side
+#                       (karma_deeds, modes/companions)
 #   - caps:              250 per cap on hand (caps_collected)
 #
 # The intro (before the first entry) shows the Dogmeat multiplier
@@ -33,7 +33,7 @@ mode_settings:
           player_score_entry: creatures_killed
           score: 75000
         - entry: karma
-          text: KARMA
+          text: COMPANION DEEDS
           player_score_entry: karma_deeds
           score: 25000
         - entry: caps

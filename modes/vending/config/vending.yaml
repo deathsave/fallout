@@ -18,8 +18,9 @@
 #                    (bought_stimpak below; the stim inserts light)
 #   HOLOTAPE    150  lights the next quest (modes/quests)
 #   EXTRA BALL  300  an extra ball, once per game (eb_store in base)
-# Nuka-Cola and the stimpak last until the ball ends. GOOD karma pays 20%
-# less; EVIL can rob the machine once a ball (modes/vending_store).
+# Nuka-Cola and the stimpak last until the ball ends. A GOOD
+# companion gets 20% off; with an EVIL one the machine can be robbed once a
+# ball (modes/vending_store).
 
 mode:
     start_events: ball_started

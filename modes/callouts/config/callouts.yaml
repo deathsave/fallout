@@ -4,7 +4,7 @@
 # Spoken callouts: what to shoot, just as it becomes worth shooting, and
 # ten second warnings. Clips are sounds/voice/callout_*.mp3, made by
 # tools/gen_callouts.sh; replace a file to change a voice. The good_ and
-# evil_ lines are for that karma only, each in its own voice.
+# evil_ lines go with a companion of that side, each in its own voice.
 #
 # The voice channel says one thing at a time. A callout that comes while
 # it's busy waits up to max_queue_time, then is dropped, so nobody is told
@@ -17,8 +17,8 @@ mode:
 
 sound_player:
     # start of the ball
-    slide_base_slide_created{current_player.karma_choosing==1}:
-        callout_karma:
+    slide_base_slide_created{current_player.companion_choosing==1}:
+        callout_companion:
             action: play
             bus: voice
             max_queue_time: 3s
@@ -127,14 +127,14 @@ sound_player:
             action: play
             bus: voice
             max_queue_time: 4s
-    # karma: a kind word for GOOD, a raider's for EVIL, NEUTRAL gets none.
+    # with a GOOD companion a kind word, with an EVIL one a raider's.
     # After the mode's own line, if it has one
-    karma_chosen{karma=="GOOD"}:
+    companion_chosen{karma=="GOOD"}:
         callout_good_chosen:
             action: play
             bus: voice
             max_queue_time: 3s
-    karma_chosen{karma=="EVIL"}:
+    companion_chosen{karma=="EVIL"}:
         callout_evil_chosen:
             action: play
             bus: voice

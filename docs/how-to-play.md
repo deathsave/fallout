@@ -11,7 +11,7 @@ The Displays
 ------------
 
 - **Main monitor** - your score, ball and player.
-- **Second monitor** - your status: karma, caps collected, loops, creature kills,
+- **Second monitor** - your status: companion, caps collected, loops, creature kills,
   spins to the next creature hunt, and the V-A-T-S letters you've knocked
   down. V.A.T.S. and mutation multiball take this screen
   over while they run. Awards flash up along the top as you earn them.
@@ -40,27 +40,45 @@ for 50,000 to 200,000 (the harder the shot, the more it's worth) and 5 caps.
 A shot that lands just after the countdown hits 0 still counts. Hitting one of
 those six before the left spinner spoils it.
 
-Karma
------
+Companions
+----------
 
-On your first ball, while it waits in the shooter lane, the main monitor asks
-you to **choose your karma**. Your flippers decide it for your whole game:
+On your first ball, while it waits in the shooter lane, **choose your
+companion**. The **flippers** go through them and **plunging** takes the one
+showing. They stay with you for your whole game. Plunge straight away and you
+get Dogmeat.
 
-- **Left flipper: GOOD.** Quests and Vault Evacuation score **+50%**, and every
-  quest you win pays **10 extra caps**. Everything at the vending machine is
-  **20% off**.
-- **Right flipper: EVIL.** V.A.T.S., Creature Hunts and the Deathclaw Alpha
-  score **+50%**, and every kill pays **10 extra caps**: finishing V.A.T.S.,
-  killing a creature or killing an Alpha. You can also **rob** the vending
-  machine.
-- **Both flippers together: NEUTRAL.** Nothing extra, just your skill.
+Each has a perk of their own:
 
-Plunge without pressing and you're NEUTRAL too. The radio host cheers a GOOD
-player on, and a raider heckles an EVIL one.
-Later balls skip the menu. Your side shows at the top left of the second monitor.
+| Companion | Side | Perk |
+| --- | --- | --- |
+| **Dogmeat** | GOOD | Your end-of-ball bonus multiplier starts every ball at **2X** |
+| **Codsworth** | GOOD | You start with a full med meter: a **stim pack** ready on ball 1 |
+| **Piper Wright** | GOOD | **2** white crosshairs light a quest instead of 3 |
+| **Preston Garvey** | GOOD | **50,000** for every quest you play, win or lose |
+| **Nick Valentine** | GOOD | Every quest with a clock gets **10 more seconds** |
+| **Curie** | GOOD | The med meter fills **twice as fast** |
+| **Deacon** | GOOD | Skill shots pay **double** |
+| **Paladin Danse** | GOOD | A free **fusion core** with every ball, unless it would finish the set |
+| **Cait** | EVIL | Robbing the vending machine works **3 times in 4** |
+| **John Hancock** | EVIL | A rad level every **7** right spinner spins instead of 10 |
+| **MacCready** | EVIL | V.A.T.S. always takes just **one** bank drop |
+| **Strong** | EVIL | Every Creature Hunt hit pays **double** |
+| **X6-88** | EVIL | A creature every **20** center spins instead of 30 |
 
-Every good deed done while GOOD, and every kill made while EVIL, also pays
-**25,000** in the end-of-ball bonus, for the rest of the game.
+And each is **GOOD** or **EVIL**, which counts too:
+
+- **GOOD:** quests and Vault Evacuation score **+50%**, every quest you win pays
+  **10 extra caps**, and everything at the vending machine is **20% off**. A
+  radio host cheers you on.
+- **EVIL:** V.A.T.S., Creature Hunts and the Deathclaw Alpha score **+50%**, and
+  every kill pays **10 extra caps**: finishing V.A.T.S., killing a creature or
+  killing an Alpha. You can **rob** the vending machine. A raider heckles you.
+
+Every quest won with a GOOD companion, and every kill with an EVIL one, also
+pays **25,000** in the end-of-ball bonus, for the rest of the game.
+
+Your companion shows at the top left of the second monitor.
 
 Bottle Caps
 -----------
@@ -89,9 +107,9 @@ open for business. Shoot the scoop and the ball is held while the store opens:
 | **Holotape** | 150 | Lights the next quest |
 | **Extra Ball** | 300 | One more ball (once per game) |
 
-With **GOOD** karma you pay 20% less: 80, 80, 120 and 240 caps.
+With a **GOOD** companion you pay 20% less: 80, 80, 120 and 240 caps.
 
-With **EVIL** karma the list ends with **Rob the Machine**. Half the time you
+With an **EVIL** companion the list ends with **Rob the Machine**. Half the time you
 get away with a free Nuka-Cola, stimpak or holotape. The other half the alarm
 goes off and you're fined **50 caps**. You can try it once per ball.
 
@@ -461,10 +479,11 @@ At the end of every ball the bonus counts up on the main monitor:
 - **Loops** - 10,000 per loop
 - **Quests completed** - 50,000 per quest won
 - **Creatures killed** - 75,000 per kill
-- **Karma** - 25,000 per good deed done while GOOD or kill made while EVIL
+- **Companion deeds** - 25,000 per quest won with a GOOD companion or kill
+  made with an EVIL one
 - **Caps collected** - 250 per cap you're holding
 
-Loops, quests, kills and karma are running totals, so they keep counting in the
+Loops, quests, kills and deeds are running totals, so they keep counting in the
 bonus on every ball. A tilted ball gets no bonus.
 
 **Dogmeat** multiplies the whole bonus. Every **3 hits** on the **left

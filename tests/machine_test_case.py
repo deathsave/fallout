@@ -25,10 +25,15 @@ class FalloutMachineTestCase(MpfMachineTestCase):
     # tests hit: off unless a test wants them
     COMBOS = False
 
+    # companions (modes/companions) boost scores and make modes easier to
+    # start: nobody joins unless a test wants one
+    COMPANIONS = False
+
     def setUp(self):
         MpfTestCase.setUp(self)
         self.machine.modes['stranger'].chance = self.STRANGER_CHANCE
         self.machine.modes['combos'].scoring = self.COMBOS
+        self.machine.modes['companions'].choosing = self.COMPANIONS
 
     def get_config_file(self):
         return 'config.yaml'

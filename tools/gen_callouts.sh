@@ -17,7 +17,7 @@ EVIL_PITCH=${EVIL_PITCH:-.86}     # below 1 is deeper, and slower
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
-lines='karma|Choose your karma.
+lines='companion|Choose your companion.
 quest_lit|Quest ready. Shoot the left ramp.
 quest_scoop|Quest ready. Shoot the left ramp, or the scoop.
 motel|The Roach Motel is open. Shoot the scoop.
@@ -40,8 +40,8 @@ ten_seconds|Ten seconds.'
 # GOOD's are a radio host's, EVIL's a raider's (in double quotes: they have
 # apostrophes)
 lines="$lines
-good_chosen|Good karma. The wasteland needs a hero.
-evil_chosen|Evil, huh? Now we're talking.
+good_chosen|Good company. The wasteland needs a hero.
+evil_chosen|Bad company, huh? Now we're talking.
 good_ball|Dust yourself off. People are counting on you.
 evil_ball|Get up, scum. We're not done yet.
 good_quest|Keep fighting the good fight!

@@ -16,14 +16,15 @@ ITEMS = [
     ('extra_ball', 'EXTRA BALL', 300, 'ONE MORE BALL - ONE PER GAME'),
 ]
 
-# GOOD karma pays less for everything
+# with a GOOD companion everything costs less
 GOOD_PERCENT_OFF = 20
 
-# EVIL karma can rob the machine, once a ball: the last entry in the list.
+# with an EVIL one the player can rob the machine, once a ball: the last entry in the list.
 # It comes off ROB_CHANCE of the time and gives one of LOOT (never the extra
 # ball); if not, the alarm goes off and the player is fined.
 ROB = ('rob', 'ROB THE MACHINE', 0, 'A FREE ITEM, OR A 50 CAP FINE')
 ROB_CHANCE = .5
+CAIT_ROB_CHANCE = .75       # with Cait along (modes/companions)
 ROB_FINE = 50
 LOOT = ('nuka_cola', 'stimpak', 'holotape')
 # how it went stays up this long, then the store closes
@@ -40,7 +41,7 @@ class VendingStore(Mode):
     store open with the reason in its place. Holding both flippers closes
     it with no purchase (combo switch in vending_store.yaml).
 
-    Karma changes the deal: GOOD gets GOOD_PERCENT_OFF, EVIL gets an extra
+    The companion's side changes the deal: GOOD gets GOOD_PERCENT_OFF, EVIL gets an extra
     entry, ROB (see _rob).
     """
 
@@ -103,7 +104,9 @@ class VendingStore(Mode):
         item_id, name, price, desc = self.items[self.selection]
         player.vending_item_name = name
         if item_id == 'rob':
-            player.vending_item_price = '50/50 CHANCE'
+            player.vending_item_price = (
+                '3 IN 4 CHANCE' if player.companion == 'cait'
+                else '50/50 CHANCE')
         elif self._price(price) < price:
             player.vending_item_price = '{} CAPS ({}% OFF)'.format(
                 self._price(price), GOOD_PERCENT_OFF)
@@ -144,7 +147,8 @@ class VendingStore(Mode):
         player = self.player
         player.vending_robbed = 1
         self._robbing = True
-        if random.random() < ROB_CHANCE:
+        if random.random() < (CAIT_ROB_CHANCE if player.companion == 'cait'
+                              else ROB_CHANCE):
             self._loot = random.choice(self._loot_choices())
             player.vending_item_name = next(
                 name for item, name, *_ in ITEMS if item == self._loot)

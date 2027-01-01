@@ -52,8 +52,8 @@ const OWN_PLACE := ["radio_now_playing", "special_letter"]
 const SIDE_CLASHES := {
 	"radio_now_playing": ["great_war_hud", "hoover_dam_hud",
 		"mutation_jackpot", "deathclaw_hud", "quest_hud", "vats_hud",
-		"creature_hunt_hud", "karma_menu"],
-	"other_scores": ["vats_hud", "mutation_jackpot", "karma_menu"],
+		"creature_hunt_hud", "companion_menu"],
+	"other_scores": ["vats_hud", "mutation_jackpot", "companion_menu"],
 	"nuka_cola_active": ["vats_hud"],
 	"skill_shot_prompt": ["vats_hud", "quest_hud"],
 	"special_letter": [],
@@ -92,15 +92,15 @@ func _process(_delta: float) -> void:
 	var huds: Array = []
 	var popups: Array = []
 	var sides: Array = []
-	var karma_menu := false
+	var companion_menu := false
 	for w in box.get_children():
 		var name := _widget_name(w)
 		if MODE_HUDS.has(name):
 			huds.append(w)
 		elif SIDE_CLASHES.has(name):
 			sides.append(w)
-		elif name == "karma_menu":
-			karma_menu = true
+		elif name == "companion_menu":
+			companion_menu = true
 		elif _expires(w) and name not in OWN_PLACE:
 			popups.append(w)
 	var popup := _pick_popup(popups)
@@ -117,8 +117,8 @@ func _process(_delta: float) -> void:
 	var showing := []
 	if hud:
 		showing.append(_widget_name(hud))
-	if karma_menu:
-		showing.append("karma_menu")
+	if companion_menu:
+		showing.append("companion_menu")
 	var tabs_wait := _layout_sides(sides, showing, popup != null)
 
 	# the tabs go over the HUDs, so this node stays after the widgets GMC adds

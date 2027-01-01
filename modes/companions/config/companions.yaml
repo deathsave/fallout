@@ -1,24 +1,26 @@
 #config_version=6
-##! mode: karma
+##! mode: companions
 #
-# KARMA - GOOD, EVIL or NEUTRAL, chosen once, before each player's first
-# ball (code/karma.py). While that ball waits in the shooter lane, display 1
-# shows the menu: the left flipper chooses GOOD, the right one EVIL, both
-# together NEUTRAL. Plunging without a press is NEUTRAL too. Later balls
-# skip the menu. Start isn't used, so on ball 1 it still adds players.
+# COMPANIONS - each player picks one of 13 from Fallout 4 before their first
+# ball (the list and their perks are in code/companions.py). While that ball
+# waits in the shooter lane, display 1 shows the menu: the flippers go
+# through them and plunging takes the one showing. Later balls skip the
+# menu. Start isn't used, so on ball 1 it still adds players.
 #
-# For the rest of the player's game:
-#   GOOD     quests and Vault Evacuation score +50%; each quest won +10 caps
+# Each is GOOD or EVIL (the player variable karma), and for the rest of the
+# player's game, on top of the companion's own perk:
+#   GOOD     quests and Vault Evacuation score +50%; each quest won +10
+#            caps; the vending machine is 20% off
 #   EVIL     V.A.T.S., Creature Hunt and the Deathclaw Alpha score +50%;
-#            each kill (V.A.T.S. completed, a creature, an Alpha) +10 caps
-#   NEUTRAL  nothing extra
-# Each of those deeds done on the chosen side counts in karma_deeds, which
-# the end-of-ball bonus pays 25,000 apiece (modes/bonus).
+#            each kill (V.A.T.S. completed, a creature, an Alpha) +10 caps;
+#            the vending machine can be robbed
+# Each of those deeds done on the companion's side counts in karma_deeds,
+# which the end-of-ball bonus pays 25,000 apiece (modes/bonus).
 
 mode:
     start_events: ball_started
     priority: 125
-    code: karma.Karma
+    code: companions.Companions
 
 variable_player:
     # +50% on the side's modes: half of whatever they score, again
@@ -42,26 +44,34 @@ variable_player:
         caps_collected: 10
         karma_deeds: 1
 
-# display 1: the menu, over the skill shot prompt, until it's chosen
+# display 1: the menu, over the skill shot prompt, until the plunge
 widget_player:
-    slide_base_slide_created{current_player.karma_choosing==1}:
-        karma_menu:
+    slide_base_slide_created{current_player.companion_choosing==1}:
+        companion_menu:
             slide: base_slide
             priority: 14
-    karma_chosen:
-        karma_menu:
+    companion_chosen:
+        companion_menu:
             action: remove
-        karma_chosen:
+        companion_chosen:
             slide: base_slide
             priority: 14
             expire: 1s
 
 sound_player:
-    karma_chosen{karma=="GOOD"}:
+    companion_browsed:
+        clicks:
+            action: play
+            bus: sfx
+    companion_chosen{karma=="GOOD" and companion!="dogmeat"}:
         objective:
             action: play
             bus: sfx
-    karma_chosen{karma=="EVIL"}:
+    companion_chosen{companion=="dogmeat"}:
+        bark:
+            action: play
+            bus: sfx
+    companion_chosen{karma=="EVIL"}:
         claw_injured:
             action: play
             bus: voice

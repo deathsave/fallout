@@ -762,24 +762,43 @@ player_vars:
         initial_value: 0
     strangers_met:
         initial_value: 0
-    # karma (modes/karma): the player's side for the game (GOOD / EVIL /
-    # NEUTRAL), the side picked in the menu, 1 once it's decided (on their
-    # first ball), 1 while the menu is open, and deeds done on the chosen
+    # companions (modes/companions): the one with the player this game and
+    # their side (GOOD / EVIL, empty until there is one), 1 once it's decided
+    # (on their first ball), 1 while the menu is open, and deeds done on that
     # side this game (paid in the bonus)
-    karma:
-        initial_value: NEUTRAL
-        value_type: str
-    karma_pick:
+    companion:
         initial_value: ""
         value_type: str
-    karma_decided:
+    companion_name:
+        initial_value: "NONE"
+        value_type: str
+    karma:
+        initial_value: ""
+        value_type: str
+    companion_decided:
         initial_value: 0
-    karma_choosing:
+    companion_choosing:
         initial_value: 0
     karma_deeds:
         initial_value: 0
-    # NEUTRAL's 10% off the final score, taken as the game ends (karma.py)
-    neutral_penalty:
+    # the one the menu is showing
+    companion_pick:
+        initial_value: ""
+        value_type: str
+    companion_pick_name:
+        initial_value: ""
+        value_type: str
+    companion_pick_side:
+        initial_value: ""
+        value_type: str
+    companion_pick_perk:
+        initial_value: ""
+        value_type: str
+    companion_pick_position:
+        initial_value: ""
+        value_type: str
+    # seconds more on every quest's clock (Nick Valentine)
+    quest_extra_time:
         initial_value: 0
     # perk roulette (modes/perks): the running perk, what it does, seconds
     # left, and how many perks this game
@@ -989,7 +1008,7 @@ modes:
     - creature_hunt
     - deathclaw
     - stranger
-    - karma
+    - companions
     - quests
     - quest_hack
     - quest_lockpick

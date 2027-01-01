@@ -28,7 +28,8 @@ class Quest(CrosshairMode):
     def mode_start(self, **kwargs):
         del kwargs
         self.finished = False
-        self.time_left = self.TIME or 0
+        self.time_left = (self.TIME + self.player['quest_extra_time']
+                          if self.TIME else 0)
         self.watch_crosshairs()
         self.player['quest_name'] = self.TITLE
         self.player['quest_image'] = self.KEY

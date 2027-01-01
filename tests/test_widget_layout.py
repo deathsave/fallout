@@ -16,7 +16,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # (not the middle), so the layout leaves them alone
 OWN_PLACE = {
     'perk_active', 'power_armor_status', 'nuka_cola_active',
-    'skill_shot_prompt', 'other_scores', 'karma_menu',
+    'skill_shot_prompt', 'other_scores', 'companion_menu',
     'radio_now_playing', 'special_letter',
 }
 
@@ -147,7 +147,7 @@ class TestWidgetLayout(unittest.TestCase):
                       'parent="SecondMonitor"]', window)
 
     def test_side_widgets_are_all_known(self):
-        self.assertEqual(OWN_PLACE - {'karma_menu'}, side_widgets())
+        self.assertEqual(OWN_PLACE - {'companion_menu'}, side_widgets())
 
     def test_letters_wait_as_long_as_the_pop_ups_last(self):
         """special.py's POPUPS matches the widget_player expires."""

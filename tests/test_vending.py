@@ -265,7 +265,7 @@ class TestVendingItems(BallHelpers):
         self.assertEqual(700, self.player().caps_collected)
         self.assertEqual(1, self.player().extra_balls)
 
-    def test_good_karma_pays_less(self):
+    def test_a_good_companion_pays_less(self):
         self.start()
         self.player().karma = 'GOOD'
         for item, paid in (('NUKA-COLA', 80), ('STIMPAK', 80),
@@ -300,7 +300,7 @@ class TestVendingItems(BallHelpers):
 
     def test_only_evil_can_rob_the_machine(self):
         self.start()
-        for karma in ('GOOD', 'NEUTRAL'):
+        for karma in ('GOOD', ''):
             self.open_as(karma)
             self.assertEqual('EXTRA BALL', self.player().vending_item_name)
             self.assertEqual('4 / 4', self.player().vending_item_position)
