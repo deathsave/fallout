@@ -117,6 +117,10 @@ An item you can't use right now (a second stimpak, a holotape while a quest
 is lit) is refused and costs nothing. Nuka-Cola and the stimpak last until
 the ball ends. The store is closed during V.A.T.S., quests and multiballs.
 
+Whenever the ball is in the scoop, for the store or anything else, the
+playfield lights **flash white three times** just before it's kicked out. Get
+your flippers ready.
+
 ### Rad Roach Motel
 
 Do any two of these and the **Rad Roach Motel** opens: finish **V.A.T.S.**, win

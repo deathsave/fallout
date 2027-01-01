@@ -1110,7 +1110,37 @@ sequences:
             - med_spin_hit
             - med_spin_hit
             - med_spin_hit
+# The scoop flashes the playfield three times before every kick, so the
+# player can see the ball coming: bd_scoop asks before each eject, and this
+# holds it until the flashes are done. If base stops first the kick goes
+# ahead, so a ball can't get stuck.
+queue_relay_player:
+    balldevice_bd_scoop_ball_eject_attempt:
+        post: scoop_flash
+        wait_for: scoop_flash_done
+
 shows:
+    scoop_eject_flash:
+        - duration: 150ms
+          lights: &scoop_flash_on
+              inserts: white
+              vend: white
+              slings: white
+        - duration: 100ms
+          lights: &scoop_flash_off
+              inserts: off
+              vend: off
+              slings: off
+        - duration: 150ms
+          lights: *scoop_flash_on
+        - duration: 100ms
+          lights: *scoop_flash_off
+        - duration: 150ms
+          lights: *scoop_flash_on
+        - duration: 100ms
+          lights: *scoop_flash_off
+        - duration: 20ms
+          events: scoop_flash_done
     # second pass toward VATS: a V-A-T-S insert blinks white while its
     # target is up (show_tokens light: v/a/t/s)
     vats_ready_blink:
@@ -1463,6 +1493,11 @@ event_player:
     cap_relight{device.shots.cap_left.enabled and device.shots.cap_center.enabled and device.shots.cap_right.enabled and device.shots.capin_left.enabled and not device.shots.capin_right.enabled}: cap_relight_capin_right
 
 show_player:
+    # above every other show
+    scoop_flash:
+        scoop_eject_flash:
+            loops: 0
+            priority: 2000
     # Mode finishers, here since those modes stop on these events. The
     # shows are shared (shows/, made by tools/gen_hit_shows.py).
     skill_shots_lit_hit{shot=="skill_left_ramp"}:

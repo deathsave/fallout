@@ -62,6 +62,18 @@ green while its target is down. With all four down the
 `drop_target_bank_vats_down` event counts toward [V.A.T.S.](vats.md):
 one full drop starts the first of the game, and two start each one after that.
 
+Scoop Flash
+-----------
+
+Before every scoop kick during a game, all the inserts and slingshot lights
+flash white three times (the `scoop_eject_flash` show, about 0.8 seconds), so
+the player can see the ball coming. A `queue_relay_player` holds the scoop's
+`balldevice_bd_scoop_ball_eject_attempt` until the show posts
+`scoop_flash_done`. When a mode is holding the ball (the store, an intro), the
+flashes come once it lets go. If base stops mid-flash the ball is kicked anyway.
+
+Tests: `tests/test_scoop_flash.py`.
+
 Display 2
 ---------
 
