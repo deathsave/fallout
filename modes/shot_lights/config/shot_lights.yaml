@@ -1,0 +1,17 @@
+#config_version=6
+##! mode: shot_lights
+#
+# A shot with more than one thing to collect (code/shot_lights.py). Each
+# shot has one crosshair insert, and the modes' lights cover each other, so
+# only the highest one shows. When two or more things count on the same
+# shot, its crosshair flashes their colours in turn: cyan, red, cyan, red
+# for a combo and a Creature Hunt target on one ramp. With one thing (or
+# nothing) to collect, this leaves the crosshair to the mode's own light.
+#
+# No lights are set here: the code sets them at the priority of whatever
+# lit the shot, so this mode's own priority doesn't matter.
+
+mode:
+    start_events: ball_started
+    priority: 100
+    code: shot_lights.ShotLights

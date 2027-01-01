@@ -196,6 +196,16 @@ going:
 
 The same ramp twice starts you over. There are no combos in a multiball.
 
+The ramps that carry on the combo **flash cyan**, faster as the time runs out.
+
+Lights That Change Colour
+-------------------------
+
+When one shot has **two or more** things to collect, its crosshair **flashes
+each colour in turn**. One shot collects them all: a ramp flashing cyan and red
+is a combo and a creature in one go. If two of the colours would look alike, one
+of them shows purple.
+
 Perks
 -----
 

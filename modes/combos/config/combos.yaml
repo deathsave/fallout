@@ -6,6 +6,9 @@
 # the third 3X for 75,000, and the fourth and every one after it 4X for
 # 100,000. Off while more than one ball is in play.
 #
+# While a chain is open, the ramps that would add to it flash cyan (faster
+# for the last second and a half).
+#
 # The same ramp twice ends the chain (the second hit starts a new one).
 # The right ramp's own streak (modes/base) pays for that.
 

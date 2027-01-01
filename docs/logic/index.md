@@ -79,6 +79,7 @@ Modes
 | [base](modes/base.md) | 100 | every ball |
 | [loops](modes/loops.md) | 100 | every ball |
 | [combos](modes/combos.md) | 105 | every ball |
+| [shot_lights](modes/shot-lights.md) | 100 | every ball |
 | [callouts](modes/callouts.md) | 90 | every ball; what to shoot, out loud |
 | [vending](modes/vending.md) | 110 | every ball |
 | vending_store | 300 | while a ball is held in the scoop |

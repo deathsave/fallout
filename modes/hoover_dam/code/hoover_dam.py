@@ -55,7 +55,7 @@ class HooverDam(CrosshairMode):
     def _light(self):
         self.clear_lights()
         for index in range(min(self.next, len(CROSSHAIRS))):
-            self.set_light(CROSSHAIRS[index], BLUE)
+            self.set_light(CROSSHAIRS[index], BLUE, collect=False)
         if self.next < len(LETTERS):
             letter, name, _ = LETTERS[self.next]
             self.set_light(CROSSHAIRS[self.next], GOLD, 'fast', priority=2)

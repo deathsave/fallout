@@ -14,6 +14,11 @@ shot one after another.
 - It scores with source `combos`, so Bloody Mess, power armor and the
   Mysterious Stranger count it like any other score.
 
+While a chain is open, the ramps that would add to it flash cyan, faster for the
+last `HURRY` (1.5) seconds. They go out with the window and as a multiball
+starts. A ramp with something else to collect flashes both colours in turn
+([shot lights](shot-lights.md)).
+
 Each combo sets `combo_size` and `combo_value`, adds 1 to `combos_made` and
 posts `combo_awarded` (`size`, `value`) for the pop-up (`widgets/combo.tscn`),
 the sound and the light show.

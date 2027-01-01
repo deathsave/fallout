@@ -37,7 +37,8 @@ class CaravanRun(Quest):
     def _light(self):
         self.clear_lights()
         for i, cross in enumerate(self.route[self.leg:]):
-            self.set_light(cross, self.COLOR, 'fast' if i == 0 else 'solid')
+            self.set_light(cross, self.COLOR, 'fast' if i == 0 else 'solid',
+                           collect=i == 0)
         self.show('LEG {}/{}'.format(self.leg + 1, LEGS),
                   'NEXT: ' + SHOT_NAMES[self.route[self.leg]])
 

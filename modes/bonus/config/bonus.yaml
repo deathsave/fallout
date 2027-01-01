@@ -59,3 +59,47 @@ slide_player:
     bonus_entry:
         bonus_slide:
             action: update
+
+# The count-up: a run of ticks and a bell for each line, higher for each one
+# down the list (so they climb whichever lines are skipped), a low hit for
+# the subtotal, Dogmeat's bark with his multiplier, and a fanfare for the
+# total. The bonus_* clips are made by tools/gen_bonus_sounds.py.
+sound_player:
+    bonus_entry{entry=="loops"}:
+        bonus_count_1:
+            action: play
+            bus: sfx
+    bonus_entry{entry=="quests"}:
+        bonus_count_2:
+            action: play
+            bus: sfx
+    bonus_entry{entry=="creatures"}:
+        bonus_count_3:
+            action: play
+            bus: sfx
+    bonus_entry{entry=="karma"}:
+        bonus_count_4:
+            action: play
+            bus: sfx
+    bonus_entry{entry=="caps"}:
+        bonus_count_5:
+            action: play
+            bus: sfx
+        caps:
+            action: play
+            bus: sfx
+    bonus_entry{entry=="subtotal"}:
+        bonus_subtotal:
+            action: play
+            bus: sfx
+    bonus_entry{entry=="multiplier"}:
+        bark:
+            action: play
+            bus: sfx
+        bonus_multiplier:
+            action: play
+            bus: sfx
+    bonus_entry{entry=="total"}:
+        bonus_total:
+            action: play
+            bus: sfx

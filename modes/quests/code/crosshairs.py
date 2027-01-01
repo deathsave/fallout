@@ -44,12 +44,16 @@ class CrosshairMode(Mode):
     Subclasses call watch_crosshairs() in mode_start and get
     crosshair_hit(cross) once per hit. set_light() / clear_light() run a
     quest_<style> show on a crosshair; every light this mode set goes out
-    when it stops.
+    when it stops. modes/shot_lights reads collectable_lights() to flash a
+    shot's colours in turn when other modes want it too.
     """
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self._lights = {}       # light -> (show, colour, style, collect)
 
     def watch_crosshairs(self):
         self._last_hit = {}
-        self._lights = {}
         for cross, event in HIT_EVENTS.items():
             self.add_mode_event_handler(event, self._crosshair_event,
                                         cross=cross)
@@ -66,16 +70,26 @@ class CrosshairMode(Mode):
     def crosshair_hit(self, cross):
         """Called once per crosshair hit."""
 
-    def set_light(self, light, color, style='solid', priority=1):
-        """Light a crosshair (or any light) in a colour and style."""
+    def set_light(self, light, color, style='solid', priority=1,
+                  collect=True):
+        """Light a crosshair (or any light) in a colour and style.
+
+        collect=False for a light that's only there to look at: hitting it
+        does nothing (yet).
+        """
         current = self._lights.get(light)
-        if current and current[1:] == (color, style):
+        if current and current[1:] == (color, style, collect):
             return
         self.clear_light(light)
         show = self.machine.shows['quest_' + style].play(
             priority=self.priority + priority, loops=-1,
             show_tokens={'crosshair': light, 'color': color})
-        self._lights[light] = (show, color, style)
+        self._lights[light] = (show, color, style, collect)
+
+    def collectable_lights(self):
+        """The (crosshair, colour) of every lit crosshair worth hitting."""
+        return [(light, color) for light, (_, color, _, collect)
+                in self._lights.items() if collect and light in CROSSHAIRS]
 
     def clear_light(self, light):
         current = self._lights.pop(light, None)

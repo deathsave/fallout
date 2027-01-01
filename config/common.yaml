@@ -997,6 +997,7 @@ modes:
     - roach_motel
     - loops
     - combos
+    - shot_lights
     - callouts
     - bonus
     - high_score

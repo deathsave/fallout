@@ -24,6 +24,15 @@ The bonus doesn't reset any of them: loops, quests completed and creatures
 killed are running totals for the game, and caps are the caps on hand, so
 they're counted again on every ball.
 
+Sounds
+------
+
+`sound_player` in `bonus.yaml` plays one clip per `bonus_entry`:
+`bonus_count_1` to `_5` for the lines, a run of ticks and a bell that's higher
+for each line down the list, with the caps jingling on theirs; then
+`bonus_subtotal`, Dogmeat's `bark` with `bonus_multiplier`, and the
+`bonus_total` fanfare. `tools/gen_bonus_sounds.py` makes the `bonus_*` clips.
+
 Display
 -------
 

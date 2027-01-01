@@ -1,5 +1,10 @@
 """Tests the end-of-ball bonus (loops, quests, kills and caps)."""
 
+import os
+from unittest.mock import patch
+
+from mpf.config_players.sound_player import SoundPlayer
+
 from tests.test_vault_multiball import BallHelpers
 
 
@@ -55,6 +60,37 @@ class TestBonus(BallHelpers):
         self.machine.game.tilted = True
         self.end_ball()
         self.assertEqual([], self.entries)
+
+    def test_every_line_has_a_sound_and_the_clips_exist(self):
+        sounds = self.machine.modes.bonus.config['sound_player']
+        root = self.get_machine_path()
+        clips = {os.path.splitext(f)[0]
+                 for f in os.listdir(os.path.join(root, 'sounds', 'sfx'))}
+        lines = [e['entry'] for e in self.machine.modes.bonus.bonus_entries]
+        for line in lines + ['subtotal', 'multiplier', 'total']:
+            played = [s for event, s in sounds.items()
+                      if '"{}"'.format(line) in str(event)]
+            self.assertEqual(1, len(played), line)
+            self.assertTrue(set(played[0]) <= clips, line)
+
+    def test_the_sounds_climb_through_the_bonus(self):
+        self.start_game_and_plunge()
+        self.stand(3)                       # 2X
+        self.player().loops = 1
+        self.player().creatures_killed = 1  # no quests: that one's skipped
+        self.player().caps_collected = 4
+        self.advance_time_and_run(15)
+        played = []
+        with patch.object(SoundPlayer, 'play', autospec=True,
+                          side_effect=lambda self, settings, *args, **kwargs:
+                          played.extend(settings)):
+            self.drain_ball()
+            self.advance_time_and_run(15)
+        self.assertEqual(
+            ['bonus_count_1', 'bonus_count_3', 'bonus_count_5', 'caps',
+             'bonus_subtotal', 'bark', 'bonus_multiplier', 'bonus_total'],
+            [s for s in played if s.startswith('bonus_')
+             or s in ('caps', 'bark')])
 
     # Dogmeat multiplier: the left stand-up
 

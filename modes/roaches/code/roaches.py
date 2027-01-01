@@ -19,12 +19,15 @@ class Roaches(Mode):
 
     The second feat sets roach_motel_open and, once the feat's pop-up has
     cleared, posts roach_motel_lit. roach_motel_hold_on / _off switch the
-    hold and the scoop's crosshair (roaches.yaml).
+    hold and the scoop's crosshair (roaches.yaml); ready is whether
+    they're on.
     """
+
+    ready = False
 
     def mode_start(self, **kwargs):
         del kwargs
-        self._holding = False
+        self.ready = False
         self._multiballs = set()
         for event in FEATS:
             self.add_mode_event_handler(event, self._feat)
@@ -80,7 +83,7 @@ class Roaches(Mode):
             and not self._multiballs
             and not any(self.machine.modes[mode].active
                         for mode in BLOCKERS))
-        if ready != self._holding:
-            self._holding = ready
+        if ready != self.ready:
+            self.ready = ready
             self.machine.events.post(
                 'roach_motel_hold_on' if ready else 'roach_motel_hold_off')
