@@ -341,6 +341,7 @@ sound_player:
         voicy_quest_start:
             action: play
             bus: voice
+            max_queue_time: 2s
     vats_shots_hit:
         objective:
             action: play

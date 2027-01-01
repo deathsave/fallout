@@ -21,9 +21,14 @@ class FalloutMachineTestCase(MpfMachineTestCase):
     # can't throw other tests' scores
     STRANGER_CHANCE = 0.0
 
+    # ramp combos (modes/combos) pay for ramps close together, which many
+    # tests hit: off unless a test wants them
+    COMBOS = False
+
     def setUp(self):
         MpfTestCase.setUp(self)
         self.machine.modes['stranger'].chance = self.STRANGER_CHANCE
+        self.machine.modes['combos'].scoring = self.COMBOS
 
     def get_config_file(self):
         return 'config.yaml'

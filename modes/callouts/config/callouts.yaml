@@ -1,0 +1,133 @@
+#config_version=6
+##! mode: callouts
+#
+# Spoken callouts: what to shoot, just as it becomes worth shooting, and
+# ten second warnings. Clips are sounds/voice/callout_*.mp3, made by
+# tools/gen_callouts.sh; replace a file to change a voice.
+#
+# The voice channel says one thing at a time. A callout that comes while
+# it's busy waits up to max_queue_time, then is dropped, so nobody is told
+# to shoot something that's already over. This mode's priority is below
+# every other's, so a mode's own voice line on the same event goes first.
+
+mode:
+    start_events: ball_started
+    priority: 90
+
+sound_player:
+    # start of the ball
+    slide_base_slide_created{current_player.karma_choosing==1}:
+        callout_karma:
+            action: play
+            bus: voice
+            max_queue_time: 3s
+    # lit at the left ramp or the scoop
+    quest_lit:
+        callout_quest_lit:
+            action: play
+            bus: voice
+            max_queue_time: 4s
+    roach_motel_hold_on:
+        callout_motel:
+            action: play
+            bus: voice
+            max_queue_time: 4s
+    player_caps_collected{value>=100 and prev_value<100 and not mode.vats.active and current_player.quest_running==0 and current_player.great_war_lit==0 and current_player.dam_lit==0 and game.balls_in_play==1}:
+        callout_vending:
+            action: play
+            bus: voice
+            max_queue_time: 4s
+    great_war_lit:
+        callout_great_war:
+            action: play
+            bus: voice
+            max_queue_time: 5s
+    hoover_dam_lit{current_player.great_war_lit==0}:
+        callout_hoover_dam:
+            action: play
+            bus: voice
+            max_queue_time: 5s
+    # modes
+    mode_creature_hunt_started:
+        callout_hunt:
+            action: play
+            bus: voice
+            max_queue_time: 3s
+    mode_deathclaw_started:
+        callout_alpha:
+            action: play
+            bus: voice
+            max_queue_time: 3s
+    alpha_armor_cracked:
+        callout_cracked:
+            action: play
+            bus: voice
+            max_queue_time: 2s
+    # multiballs
+    multiball_lock_v_lock_locked_ball{total_balls_locked==1}:
+        callout_ball_1:
+            action: play
+            bus: voice
+            max_queue_time: 2s
+    multiball_lock_v_lock_locked_ball{total_balls_locked==2}:
+        callout_ball_2:
+            action: play
+            bus: voice
+            max_queue_time: 2s
+    mode_vault_evacuation_started:
+        callout_vault:
+            action: play
+            bus: voice
+            max_queue_time: 4s
+    evac_ramps_rescued_complete:
+        callout_seal:
+            action: play
+            bus: voice
+            max_queue_time: 3s
+    mode_mutation_jackpot_started:
+        callout_mutation:
+            action: play
+            bus: voice
+            max_queue_time: 4s
+    player_mutation_jackpot{value>0 and prev_value==0}:
+        callout_jackpot:
+            action: play
+            bus: voice
+            max_queue_time: 2s
+    mutation_super_lit:
+        callout_super_scoop:
+            action: play
+            bus: voice
+            max_queue_time: 3s
+    # ready to use
+    med_meter_full:
+        callout_stimpak:
+            action: play
+            bus: voice
+            max_queue_time: 4s
+    extra_ball_awarded:
+        callout_extra_ball:
+            action: play
+            bus: voice
+            max_queue_time: 4s
+    # ten seconds left. (Settlement Defense's clock is its shortest fuse.)
+    timer_vats_timer_tick{ticks==10}:
+        callout_ten_seconds:
+            action: play
+            bus: voice
+            max_queue_time: 1s
+    timer_hunt_timer_tick{ticks==10}:
+        callout_ten_seconds:
+            action: play
+            bus: voice
+            max_queue_time: 1s
+    timer_alpha_timer_tick{ticks==10}:
+        callout_ten_seconds:
+            action: play
+            bus: voice
+            max_queue_time: 1s
+    player_quest_time{value==10 and prev_value==11 and not mode.quest_settlement.active}:
+        callout_ten_seconds:
+            action: play
+            bus: voice
+            max_queue_time: 1s

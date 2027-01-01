@@ -70,6 +70,7 @@ sound_player:
         voicy_objective_completed:
             action: play
             bus: voice
+            max_queue_time: 2s
 
 # the playfield joins in
 show_player:

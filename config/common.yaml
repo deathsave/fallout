@@ -608,6 +608,20 @@ player_vars:
     # shown on display 2's status monitor (status_monitor slide)
     caps_collected:
         initial_value: 0
+    # every cap collected this game, spent or not (the MOST CAPS record)
+    caps_earned:
+        initial_value: 0
+    # the best visit to the Rad Roach Motel this game (its record)
+    roach_motel_best:
+        initial_value: 0
+    # ramp combos (modes/combos): the last one's size (2-4) and what it
+    # paid, and how many this game
+    combo_size:
+        initial_value: 0
+    combo_value:
+        initial_value: 0
+    combos_made:
+        initial_value: 0
     # left/right spinner loops this game (modes/loops), scored by the bonus
     loops:
         initial_value: 0
@@ -972,6 +986,8 @@ modes:
     - roaches
     - roach_motel
     - loops
+    - combos
+    - callouts
     - bonus
     - high_score
     - attract

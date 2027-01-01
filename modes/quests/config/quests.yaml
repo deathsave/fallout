@@ -118,6 +118,7 @@ sound_player:
         voicy_please_assume_the_position_-_fisto:
             action: play
             bus: voice
+            max_queue_time: 2s
     quest_crosshair_hit:
         clicks:
             action: play
@@ -130,6 +131,7 @@ sound_player:
         voicy_quest_start:
             action: play
             bus: voice
+            max_queue_time: 2s
     quest_started:
         quest_start:
             action: play
@@ -138,10 +140,12 @@ sound_player:
         voicy_objective_completed:
             action: play
             bus: voice
+            max_queue_time: 2s
     quest_failed{award==0}:
         voicy_somehow_i_expected_more:
             action: play
             bus: voice
+            max_queue_time: 2s
     # the quests' own moments
     quest_hack_wrong:
         clicks:

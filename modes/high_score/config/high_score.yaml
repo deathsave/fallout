@@ -1,7 +1,12 @@
 #config_version=6
 ##! mode: high_score
+#
+# The high score table, and a record holder for each of four other things
+# (the categories after score, each named after its player variable).
+# code/record_holders.py is MPF's own mode, made safe to add categories to.
 
 mode:
+  code: record_holders.RecordHolders
   priority: 500
   start_events: game_ending, start_high_score
   use_wait_queue: true
@@ -23,6 +28,14 @@ high_score:
         - HIGH SCORE 6
         - HIGH SCORE 7
         - HIGH SCORE 8
+    - caps_earned:
+        - MOST CAPS
+    - creatures_killed:
+        - MOST CREATURES
+    - quests_completed:
+        - MOST QUESTS
+    - roach_motel_best:
+        - BEST ROACH MOTEL
   # set the defaults
   defaults:
     score:
@@ -35,6 +48,14 @@ high_score:
       - SDANESI: 200000
       - SRITCHIE: 100000
       - 5PENNY: 50000
+    caps_earned:
+      - THREEDOG: 100
+    creatures_killed:
+      - DOGMEAT: 2
+    quests_completed:
+      - VAULTBOY: 2
+    roach_motel_best:
+      - BIGMAMA: 50000
 # MPF 0.80: the built-in high_score / high_score_award GMC slides are used.
 
 # Callouts as each player is asked for their initials: its own one for a
@@ -44,7 +65,9 @@ sound_player:
     long_dick:
       action: play
       bus: voice
+      max_queue_time: 2s
   high_score_enter_initials{award!="GRAND CHAMPION"}:
     high_roller:
       action: play
       bus: voice
+      max_queue_time: 2s

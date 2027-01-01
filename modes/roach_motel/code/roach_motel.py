@@ -224,6 +224,8 @@ class RoachMotel(Mode):
         spotless = self.bites == BITES
         if spotless:
             self._score(SPOTLESS)
+        self.player['roach_motel_best'] = max(
+            self.player['roach_motel_best'], self.total)
         self._post('over', total=self.total, squashed=self.squashed,
                    caps=self.caps, spotless=int(spotless))
         self.delay.add(OVER_MS, self.stop, name='over')

@@ -82,9 +82,15 @@
           action: remove
     - time: "+5"
       slides:
-        attract_dance:           # 9 seconds
+        show_records:
           action: play
         show_high_scores:
+          action: remove
+    - time: "+5"
+      slides:
+        attract_dance:           # 9 seconds
+          action: play
+        show_records:
           action: remove
     - time: "+9"
       slides:

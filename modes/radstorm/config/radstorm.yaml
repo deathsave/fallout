@@ -116,6 +116,7 @@ sound_player:
         voicy_radiation_suit_of_course_cause_of_all_the_fallout:
             action: play
             bus: voice
+            max_queue_time: 2s
     radstorm_rad_dose:
         geiger:
             action: play

@@ -182,6 +182,20 @@ Shoot the right ramp again **within 5 seconds** to start a streak: 10,000 for
 the second ramp in a row, 20,000 for the third and so on, up to **100,000** a
 ramp.
 
+Combos
+------
+
+Shoot a **ramp**, then a **different ramp** within **5 seconds**, and keep
+going:
+
+| Ramps in a row | Combo | Pays |
+| --- | --- | --- |
+| 2 | 2X | 50,000 |
+| 3 | 3X | 75,000 |
+| 4 and every one after | 4X | 100,000 |
+
+The same ramp twice starts you over. There are no combos in a multiball.
+
 Perks
 -----
 
@@ -451,6 +465,18 @@ flippers move along the letters and Start picks one (END when you're done).
 You get **2 minutes**, counting down at the top right of the main monitor; it
 turns red for the last 10 seconds. Run out of time and the score isn't saved.
 
+### Record Holders
+
+You don't need a high score to get your name up. There's one record holder
+for each of these, from a single game:
+
+- **Most Caps** - every cap you collect, even the ones you spend
+- **Most Creatures** - kills in Creature Hunt
+- **Most Quests** - quests won
+- **Best Roach Motel** - your best visit
+
+Beat a record to take it; a tie isn't enough.
+
 Scoring
 -------
 
@@ -473,6 +499,7 @@ Scoring
 | Vault Evacuation jackpot | 50,000, plus 25,000 each round, on each ramp |
 | Seal the vault | twice the jackpots rescued that round |
 | Right ramp streak | 10,000-100,000 a ramp |
+| Combos | 50,000 / 75,000 / 100,000 a ramp |
 | Mutation super jackpot | 3 times the jackpot just collected |
 | Quests | see [Quests](#quests) |
 | The Great War | 100,000 / 500,000 / 2,000,000 + 250,000 per quest won, times the round |

@@ -258,6 +258,7 @@ sound_player:
         claw_injured:
             action: play
             bus: voice
+            max_queue_time: 2s
     alpha_armor_cracked:
         vault_door:
             action: play
@@ -270,6 +271,7 @@ sound_player:
         claw_injured:
             action: play
             bus: voice
+            max_queue_time: 2s
 
 show_player:
     # the armor cracking: a ripple out from the bank

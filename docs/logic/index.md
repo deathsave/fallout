@@ -78,6 +78,8 @@ Modes
 | --- | --- | --- |
 | [base](modes/base.md) | 100 | every ball |
 | [loops](modes/loops.md) | 100 | every ball |
+| [combos](modes/combos.md) | 105 | every ball |
+| [callouts](modes/callouts.md) | 90 | every ball; what to shoot, out loud |
 | [vending](modes/vending.md) | 110 | every ball |
 | vending_store | 300 | while a ball is held in the scoop |
 | [roaches](modes/roach-motel.md) | 112 | every ball; opens the Rad Roach Motel |
@@ -86,5 +88,5 @@ Modes
 | [creature_hunt](modes/creature-hunt.md) | 160 | after 30 center spinner spins |
 | [mutation_jackpot](modes/mutation-multiball.md) | 150 | during mutation multiball |
 | [bonus](modes/bonus.md) | 500 | at the end of every ball |
-| high_score | 500 | at game end |
+| [high_score](modes/high-scores.md) | 500 | at game end |
 | attract | 10 | between games (built into MPF) |

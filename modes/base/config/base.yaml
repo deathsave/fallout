@@ -394,6 +394,9 @@ variable_player:
         score: current_player.right_ramp_streak_value
     logicblock_caps_counter_complete:
         caps_collected: 1
+    # caps earned, which spending doesn't take away (MOST CAPS record)
+    player_caps_collected{change>0}:
+        caps_earned: change
     # a lit cap shot is worth 5 caps (the shot is disabled once collected)
     cap_left_hit:
         caps_collected: 5
@@ -672,6 +675,7 @@ sound_player:
         voicy_objective_completed:
             action: play
             bus: voice
+            max_queue_time: 2s
         rad_hit:
             action: play
             bus: sfx
@@ -683,6 +687,7 @@ sound_player:
         voicy_now_move_it_soldier:
             action: play
             bus: voice
+            max_queue_time: 2s
     # skill shot made (skill_shot stops on it)
     skill_shot_made:
         skill_hit:
@@ -698,6 +703,7 @@ sound_player:
         voicy_objective_completed:
             action: play
             bus: voice
+            max_queue_time: 2s
         vats:
             action: play
             bus: sfx
@@ -711,10 +717,12 @@ sound_player:
         voicy_objective_completed:
             action: play
             bus: voice
+            max_queue_time: 2s
     hunt_creature_killed{current_player.hunt_creature=="DEATHCLAW"}:
         claw_death:
             action: play
             bus: voice
+            max_queue_time: 2s
     # Deathclaw Alpha (modes/deathclaw stops on these events)
     alpha_killed:
         blaster:
@@ -723,6 +731,7 @@ sound_player:
         claw_death:
             action: play
             bus: voice
+            max_queue_time: 2s
     v_hit:
         vats:
             action: play

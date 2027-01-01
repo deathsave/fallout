@@ -88,16 +88,17 @@ class TestAttractSlides(FalloutMachineTestCase):
     def test_slides_restart_when_show_loops(self):
         show = self.machine.shows['attract_display_show']
         show.play(priority=300, loops=-1)
-        self.advance_time_and_run(86)            # a little over one loop
+        self.advance_time_and_run(91)            # a little over one loop
         first = list(self.on_screen)
-        self.advance_time_and_run(84)
+        self.advance_time_and_run(89)
         expected = ['show_final_scores', 'attract_slide1', 'fo1_logo_slide',
                     'fo1_get_ready_slide', 'attract_derby',
                     'dspc_animation_slide', 'attract_slide2',
                     'attract_weather', 'fo2_logo_slide', 'fo2_get_ready_slide',
-                    'show_high_scores', 'attract_dance', 'attract_slide3']
-        self.assertEqual(expected, first[:13])
-        self.assertEqual(expected * 2, self.on_screen[:26])
+                    'show_high_scores', 'show_records', 'attract_dance',
+                    'attract_slide3']
+        self.assertEqual(expected, first[:14])
+        self.assertEqual(expected * 2, self.on_screen[:28])
 
 
 class TestAttractTips(FalloutMachineTestCase):
@@ -113,7 +114,8 @@ class TestAttractTips(FalloutMachineTestCase):
     TIPS = ['RADIATION', 'V.A.T.S.', 'THE VAULT', 'STIM PACKS',
             'BOTTLE CAPS', 'LOOPS', 'QUESTS', 'CREATURE HUNT', 'RADSTORM',
             'PERKS', 'POWER ARMOR', 'SKILL SHOT', 'DOGMEAT', 'RAMP STREAK',
-            'THE GREAT WAR', 'EXTRA BALL', 'S.P.E.C.I.A.L.', 'HOOVER DAM']
+            'THE GREAT WAR', 'EXTRA BALL', 'S.P.E.C.I.A.L.', 'HOOVER DAM',
+            'COMBOS']
     # the title card (5s), then 8 seconds a tip
     LOOP = 5 + 8 * len(TIPS)
 
@@ -153,7 +155,8 @@ class TestAttractTips(FalloutMachineTestCase):
         self.advance_time_and_run(self.LOOP - 4)
         self.assertEqual(self.TIPS, self.tips)
         self.assertEqual(['attract_tips_title']
-                         + ['attract_tip', 'attract_tip_b'] * (len(self.TIPS) // 2),
+                         + [('attract_tip', 'attract_tip_b')[n % 2]
+                            for n in range(len(self.TIPS))],
                          self.on_screen)
 
     def test_loop_starts_over_with_the_title(self):

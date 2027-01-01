@@ -80,3 +80,4 @@ sound_player:
         voicy_now_move_it_soldier:
             action: play
             bus: voice
+            max_queue_time: 2s

@@ -33,3 +33,4 @@ sound_player:
         voicy_somehow_i_expected_more:
             action: play
             bus: voice
+            max_queue_time: 2s

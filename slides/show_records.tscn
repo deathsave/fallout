@@ -1,0 +1,283 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_slide.gd" id="1"]
+[ext_resource type="FontFile" path="res://fonts/Wideg.ttf" id="2"]
+[ext_resource type="Script" path="res://addons/mpf-gmc/classes/mpf_variable.gd" id="3"]
+
+[node name="show_records" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 1)
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 360.0
+offset_top = 30.0
+offset_right = 1560.0
+offset_bottom = 170.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 96
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 4
+text = "RECORD HOLDERS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label1" type="Label" parent="."]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 300.0
+offset_right = 790.0
+offset_bottom = 370.0
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 42
+theme_override_fonts/font = ExtResource("2")
+text = ""
+horizontal_alignment = 2
+vertical_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+script = ExtResource("3")
+variable_type = 2
+variable_name = "caps_earned1_label"
+
+[node name="Name1" type="Label" parent="."]
+layout_mode = 0
+offset_left = 830.0
+offset_top = 300.0
+offset_right = 1330.0
+offset_bottom = 370.0
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 44
+theme_override_fonts/font = ExtResource("2")
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+script = ExtResource("3")
+variable_type = 2
+variable_name = "caps_earned1_name"
+
+[node name="Value1" type="Label" parent="."]
+layout_mode = 0
+offset_left = 1370.0
+offset_top = 300.0
+offset_right = 1880.0
+offset_bottom = 370.0
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 52
+theme_override_fonts/font = ExtResource("2")
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+script = ExtResource("3")
+variable_type = 2
+variable_name = "caps_earned1_value"
+comma_separate = true
+min_digits = 1
+
+[node name="Label2" type="Label" parent="."]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 470.0
+offset_right = 790.0
+offset_bottom = 540.0
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 42
+theme_override_fonts/font = ExtResource("2")
+text = ""
+horizontal_alignment = 2
+vertical_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+script = ExtResource("3")
+variable_type = 2
+variable_name = "creatures_killed1_label"
+
+[node name="Name2" type="Label" parent="."]
+layout_mode = 0
+offset_left = 830.0
+offset_top = 470.0
+offset_right = 1330.0
+offset_bottom = 540.0
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 44
+theme_override_fonts/font = ExtResource("2")
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+script = ExtResource("3")
+variable_type = 2
+variable_name = "creatures_killed1_name"
+
+[node name="Value2" type="Label" parent="."]
+layout_mode = 0
+offset_left = 1370.0
+offset_top = 470.0
+offset_right = 1880.0
+offset_bottom = 540.0
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 52
+theme_override_fonts/font = ExtResource("2")
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+script = ExtResource("3")
+variable_type = 2
+variable_name = "creatures_killed1_value"
+comma_separate = true
+min_digits = 1
+
+[node name="Label3" type="Label" parent="."]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 640.0
+offset_right = 790.0
+offset_bottom = 710.0
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 42
+theme_override_fonts/font = ExtResource("2")
+text = ""
+horizontal_alignment = 2
+vertical_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+script = ExtResource("3")
+variable_type = 2
+variable_name = "quests_completed1_label"
+
+[node name="Name3" type="Label" parent="."]
+layout_mode = 0
+offset_left = 830.0
+offset_top = 640.0
+offset_right = 1330.0
+offset_bottom = 710.0
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 44
+theme_override_fonts/font = ExtResource("2")
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+script = ExtResource("3")
+variable_type = 2
+variable_name = "quests_completed1_name"
+
+[node name="Value3" type="Label" parent="."]
+layout_mode = 0
+offset_left = 1370.0
+offset_top = 640.0
+offset_right = 1880.0
+offset_bottom = 710.0
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 52
+theme_override_fonts/font = ExtResource("2")
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+script = ExtResource("3")
+variable_type = 2
+variable_name = "quests_completed1_value"
+comma_separate = true
+min_digits = 1
+
+[node name="Label4" type="Label" parent="."]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 810.0
+offset_right = 790.0
+offset_bottom = 880.0
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 42
+theme_override_fonts/font = ExtResource("2")
+text = ""
+horizontal_alignment = 2
+vertical_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+script = ExtResource("3")
+variable_type = 2
+variable_name = "roach_motel_best1_label"
+
+[node name="Name4" type="Label" parent="."]
+layout_mode = 0
+offset_left = 830.0
+offset_top = 810.0
+offset_right = 1330.0
+offset_bottom = 880.0
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 44
+theme_override_fonts/font = ExtResource("2")
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+script = ExtResource("3")
+variable_type = 2
+variable_name = "roach_motel_best1_name"
+
+[node name="Value4" type="Label" parent="."]
+layout_mode = 0
+offset_left = 1370.0
+offset_top = 810.0
+offset_right = 1880.0
+offset_bottom = 880.0
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 52
+theme_override_fonts/font = ExtResource("2")
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+script = ExtResource("3")
+variable_type = 2
+variable_name = "roach_motel_best1_value"
+comma_separate = true
+min_digits = 1

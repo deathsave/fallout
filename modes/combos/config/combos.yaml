@@ -1,0 +1,36 @@
+#config_version=6
+##! mode: combos
+#
+# Ramp combos (code/combos.py): a ramp, then a different ramp within 5
+# seconds, and so on. The second ramp of a chain is a 2X combo for 50,000,
+# the third 3X for 75,000, and the fourth and every one after it 4X for
+# 100,000. Off while more than one ball is in play.
+#
+# The same ramp twice ends the chain (the second hit starts a new one).
+# The right ramp's own streak (modes/base) pays for that.
+
+mode:
+    start_events: ball_started
+    priority: 105
+    code: combos.Combos
+
+widget_player:
+    combo_awarded:
+        combo:
+            slide: base_slide
+            priority: 12
+            expire: 1s
+
+sound_player:
+    combo_awarded:
+        hunt_hit:
+            action: play
+            bus: sfx
+
+show_player:
+    combo_awarded:
+        hit_ripple:
+            loops: 0
+            priority: 50
+            show_tokens:
+                color: 00DDFF
