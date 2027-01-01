@@ -160,6 +160,64 @@ Fill all **5 levels** and a **stim pack** is ready (both stim inserts light).
 The stim pack saves the next ball that would end your turn, then the meter
 starts over.
 
+Power Armor
+-----------
+
+Every **right ramp** collects a **fusion core**, and the helmet lights fill up
+a third at a time. Cores carry over from ball to ball. The **3rd core** puts
+you in **POWER ARMOR** for 30 seconds:
+
+- **Every drain is saved.**
+- The **next mode you start** scores **double**: V.A.T.S., a Radstorm, a
+  Creature Hunt, the Deathclaw Alpha, a quest, Mutation Multiball or Vault
+  Multiball. The doubling stops when the armor runs out, even mid-mode.
+- Each right ramp adds **3 seconds**, up to the full 30.
+
+The helmet lights go out one by one as the core runs down. Right ramps don't
+collect cores during Mutation or Vault Multiball.
+
+### Right Ramp Streak
+
+Shoot the right ramp again **within 5 seconds** to start a streak: 10,000 for
+the second ramp in a row, 20,000 for the third and so on, up to **100,000** a
+ramp.
+
+Perks
+-----
+
+Knock down all three **3-bank** drop targets to spin the **perk roulette**. It
+lands on one at random:
+
+| Perk | What it does | Lasts |
+| --- | --- | --- |
+| **Bloody Mess** | Double scoring | 30 seconds |
+| **Fortune Finder** | Double caps | 30 seconds |
+| **Radiation Power** | +10% scoring for each level on your rad meter | 30 seconds |
+| **Ironclad** | Every drain is saved | 15 seconds |
+| **Mysterious Stranger** | 100,000 on the spot | - |
+| **Percepti-Bobble** | Modes are easier to start | Rest of the ball |
+
+A new timed perk replaces the one that's running. Percepti-Bobble runs
+alongside them, and cuts what it takes to start:
+
+| To start | Normally | With Percepti-Bobble |
+| --- | --- | --- |
+| V.A.T.S. | 2 full drops | 1 |
+| Radstorm | 5 left ramps | 3 |
+| Creature Hunt | 30 center spins | 15 |
+| A quest | 3 white crosshairs | 2 |
+| A rad level | 10 right spins | 5 |
+
+Radstorm
+--------
+
+Every **5 left ramps** brings in a **Radstorm**, worth **250,000** and falling
+to 50,000 over 25 seconds. Shoot **any ramp** to collect it before it blows
+over.
+
+The storm also adds a level to your **rad meter** every 5 seconds. Collect it
+early for the points, or wait it out to get closer to Mutation Multiball.
+
 Vault Multiball
 ---------------
 
@@ -167,6 +225,19 @@ Lock balls in the **vault**. The vault lights show how many are locked, and
 locked balls stay put from ball to ball. The main monitor shows **BALL 1
 LOCKED!**, **BALL 2 LOCKED!** and so on as each one goes in. Lock the **3rd
 ball** to start **Vault Multiball** with 3 balls.
+
+### Vault Evacuation
+
+While Vault Multiball runs, get the dwellers out:
+
+1. All **three ramps** flash green. Each one rescues a dweller for the
+   **jackpot**, 50,000 to start, and goes dark.
+2. Rescue all three and the **vault** flashes yellow. Get a ball into it to
+   **seal the vault**: a super jackpot of **twice** the jackpots you just
+   collected.
+
+Then the ramps light again with the jackpot **25,000** higher, round after
+round until the multiball ends.
 
 V.A.T.S.
 --------
@@ -360,6 +431,10 @@ At the end of every ball the bonus counts up on the main monitor:
 Loops, quests, kills and karma are running totals, so they keep counting in the
 bonus on every ball. A tilted ball gets no bonus.
 
+**Dogmeat** multiplies the whole bonus. Every **3 hits** on the **left
+stand-up** raise his multiplier by 1X, up to **5X**. It goes back to 1X at the
+start of every ball.
+
 Match
 -----
 
@@ -395,6 +470,9 @@ Scoring
 | Creature Hunt hit | 20,000-120,000, by creature |
 | Creature Hunt kill | 50,000-300,000 bounty, by creature |
 | Mutation jackpot | 5,000-15,000 per right spinner spin, by level, collected on any ramp |
+| Vault Evacuation jackpot | 50,000, plus 25,000 each round, on each ramp |
+| Seal the vault | twice the jackpots rescued that round |
+| Right ramp streak | 10,000-100,000 a ramp |
 | Mutation super jackpot | 3 times the jackpot just collected |
 | Quests | see [Quests](#quests) |
 | The Great War | 100,000 / 500,000 / 2,000,000 + 250,000 per quest won, times the round |
