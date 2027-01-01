@@ -646,6 +646,9 @@ player_vars:
     vending_message:
         initial_value: ""
         value_type: str
+    # 1 once an EVIL player has tried to rob the machine this ball
+    vending_robbed:
+        initial_value: 0
     # the Rad Roach Motel (modes/roaches, modes/roach_motel): feats toward
     # opening it, whether it's open, games played
     roach_feats:

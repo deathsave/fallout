@@ -49,6 +49,11 @@ What each side pays
 
   `karma_deeds` is a game total, paid 25,000 apiece in the end-of-ball bonus
   (the `karma` entry in `modes/bonus`).
+- **Vending machine**: `GOOD` pays 20% less and `EVIL` can rob it
+  (`modes/vending_store`, see [Vending Machine](vending.md)).
+- **Callouts**: `callout_good_*` and `callout_evil_*` in `modes/callouts`, as
+  the side is chosen, at the start of later balls, and on a quest won, a
+  creature killed, V.A.T.S. finished and an Alpha killed. `NEUTRAL` has none.
 
 Displays
 --------

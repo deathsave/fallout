@@ -47,13 +47,16 @@ On your first ball, while it waits in the shooter lane, the main monitor asks
 you to **choose your karma**. Your flippers decide it for your whole game:
 
 - **Left flipper: GOOD.** Quests and Vault Evacuation score **+50%**, and every
-  quest you win pays **10 extra caps**.
+  quest you win pays **10 extra caps**. Everything at the vending machine is
+  **20% off**.
 - **Right flipper: EVIL.** V.A.T.S., Creature Hunts and the Deathclaw Alpha
   score **+50%**, and every kill pays **10 extra caps**: finishing V.A.T.S.,
-  killing a creature or killing an Alpha.
+  killing a creature or killing an Alpha. You can also **rob** the vending
+  machine.
 - **Both flippers together: NEUTRAL.** Nothing extra, just your skill.
 
-Plunge without pressing and you're NEUTRAL too.
+Plunge without pressing and you're NEUTRAL too. The radio host cheers a GOOD
+player on, and a raider heckles an EVIL one.
 Later balls skip the menu. Your side shows at the top left of the second monitor.
 
 Every good deed done while GOOD, and every kill made while EVIL, also pays
@@ -85,6 +88,12 @@ open for business. Shoot the scoop and the ball is held while the store opens:
 | **Stimpak** | 100 | Saves your next drain (the stim inserts light red) |
 | **Holotape** | 150 | Lights the next quest |
 | **Extra Ball** | 300 | One more ball (once per game) |
+
+With **GOOD** karma you pay 20% less: 80, 80, 120 and 240 caps.
+
+With **EVIL** karma the list ends with **Rob the Machine**. Half the time you
+get away with a free Nuka-Cola, stimpak or holotape. The other half the alarm
+goes off and you're fined **50 caps**. You can try it once per ball.
 
 An item you can't use right now (a second stimpak, a holotape while a quest
 is lit) is refused and costs nothing. Nuka-Cola and the stimpak last until

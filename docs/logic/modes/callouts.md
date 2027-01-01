@@ -22,4 +22,5 @@ Changing the Voice
 The clips are `sounds/voice/callout_*.mp3`. `tools/gen_callouts.sh` makes them
 on a Mac from the lines in the script, with a system voice filtered to sound
 like an old radio. To change a line, edit it there and run the script with its
-name. To use a recording, replace the mp3 under the same name.
+name. The `good_` and `evil_` lines are for that karma, in their own voices
+(`GOOD_VOICE`, `EVIL_VOICE`). To use a recording, replace the mp3 under the same name.

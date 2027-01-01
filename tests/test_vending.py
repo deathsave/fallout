@@ -1,5 +1,7 @@
 """Tests the vending machine: lit at 100 caps, store opens on the scoop."""
 
+from unittest.mock import patch
+
 from tests.test_vault_multiball import BallHelpers
 
 
@@ -262,6 +264,137 @@ class TestVendingItems(BallHelpers):
         self.assertEqual('SOLD OUT', self.player().vending_message)
         self.assertEqual(700, self.player().caps_collected)
         self.assertEqual(1, self.player().extra_balls)
+
+    def test_good_karma_pays_less(self):
+        self.start()
+        self.player().karma = 'GOOD'
+        for item, paid in (('NUKA-COLA', 80), ('STIMPAK', 80),
+                           ('EXTRA BALL', 240), ('HOLOTAPE', 120)):
+            # the holotape last: a lit quest gets the scoop first
+            with self.subTest(item=item):
+                self.buy(caps=1000, item=item)
+                self.assertModeNotRunning('vending_store')
+                self.assertEqual(1000 - paid, self.player().caps_collected)
+                self.assertEqual('%d CAPS (20%% OFF)' % paid,
+                                 self.player().vending_item_price)
+
+    def open_as(self, karma, caps=200):
+        """Open the store, and go back one: the last item in the list."""
+        self.player().karma = karma
+        self.player().caps_collected = caps
+        self.advance_time_and_run(.1)
+        self.machine.default_platform.add_ball_to_device(
+            self.machine.ball_devices.bd_scoop)
+        self.advance_time_and_run(1)
+        self.assertModeRunning('vending_store')
+        self.hit_and_release_switch('s_left_flipper')
+        self.advance_time_and_run(.1)
+
+    def rob(self, works, loot='stimpak', caps=200):
+        self.open_as('EVIL', caps)
+        self.assertEqual('ROB THE MACHINE', self.player().vending_item_name)
+        with patch('random.random', return_value=0 if works else .99), \
+                patch('random.choice', return_value=loot):
+            self.hit_and_release_switch('s_start')
+            self.advance_time_and_run(.5)
+
+    def test_only_evil_can_rob_the_machine(self):
+        self.start()
+        for karma in ('GOOD', 'NEUTRAL'):
+            self.open_as(karma)
+            self.assertEqual('EXTRA BALL', self.player().vending_item_name)
+            self.assertEqual('4 / 4', self.player().vending_item_position)
+            self.post_event('vending_store_exit')
+            self.advance_time_and_run(3)
+        self.open_as('EVIL')
+        self.assertEqual('5 / 5', self.player().vending_item_position)
+
+    def test_evil_pays_full_price(self):
+        self.start()
+        self.player().karma = 'EVIL'
+        self.buy(caps=1000, item='NUKA-COLA')
+        self.assertEqual(900, self.player().caps_collected)
+
+    def test_a_robbery_that_works_gives_a_free_item(self):
+        self.start()
+        self.mock_event('vending_purchased_nuka_cola')
+        self.rob(works=True, loot='nuka_cola')
+        self.assertEqual('NUKA-COLA', self.player().vending_item_name)
+        self.assertEqual('STOLEN', self.player().vending_item_price)
+        # start and the flippers do nothing while the result shows
+        self.hit_and_release_switch('s_right_flipper')
+        self.hit_and_release_switch('s_start')
+        self.advance_time_and_run(.1)
+        self.assertEqual('NUKA-COLA', self.player().vending_item_name)
+        self.assertEqual(0, self.player().nuka_time)
+        self.assertEqual(1, self.machine.ball_devices.bd_scoop.balls)
+        self.advance_time_and_run(3)
+        self.assertModeNotRunning('vending_store')
+        self.assertEqual(1, self._events['vending_purchased_nuka_cola'])
+        self.assertTrue(self.player().nuka_time > 25)
+        self.assertEqual(200, self.player().caps_collected)
+        self.assertEqual(0, self.machine.ball_devices.bd_scoop.balls)
+
+    def test_leaving_early_keeps_the_stolen_item(self):
+        self.start()
+        self.mock_event('vending_purchased_stimpak')
+        self.rob(works=True)
+        self.post_event('vending_store_exit')
+        self.advance_time_and_run(4)
+        self.assertEqual(1, self._events['vending_purchased_stimpak'])
+        self.assertTrue(self.machine.ball_saves['bought_stimpak'].enabled)
+
+    def test_a_ball_ending_mid_robbery_gives_nothing(self):
+        self.start()
+        self.mock_event('vending_purchased_stimpak')
+        self.rob(works=True)
+        self.machine.game.end_ball()
+        self.advance_time_and_run(4)
+        self.assertEventNotCalled('vending_purchased_stimpak')
+
+    def test_a_robbery_that_fails_costs_50_caps(self):
+        self.start()
+        self.rob(works=False, caps=120)     # the fine puts them under 100
+        self.assertEqual(70, self.player().caps_collected)
+        self.assertEqual('BUSTED', self.player().vending_item_name)
+        self.assertEqual(1, self.machine.ball_devices.bd_scoop.balls)
+        self.advance_time_and_run(4)
+        self.assertModeNotRunning('vending_store')
+        self.assertEqual(70, self.player().caps_collected)
+        self.assertEqual(0, self.machine.ball_devices.bd_scoop.balls)
+
+    def test_one_robbery_a_ball(self):
+        self.start()
+        self.rob(works=False)
+        self.advance_time_and_run(4)
+        self.rob(works=True)
+        self.assertEqual('THEY ARE WATCHING YOU NOW',
+                         self.player().vending_message)
+        self.assertEqual(200, self.player().caps_collected)
+        self.assertModeRunning('vending_store')
+        self.post_event('vending_store_exit')
+        self.advance_time_and_run(3)
+        self.drain_ball()
+        self.advance_time_and_run(20)
+        self.assertEqual(2, self.player().ball)
+        self.assertEqual(0, self.player().vending_robbed)
+
+    def test_only_things_they_can_use_are_stolen(self):
+        self.start()
+        self.open_as('EVIL')
+        self.player().quest_lit = 1
+        self.post_event('vending_purchased_stimpak')
+        self.advance_time_and_run(.1)
+        store = self.machine.modes.vending_store
+        self.assertEqual(['nuka_cola'], store._loot_choices())
+
+    def test_a_holotape_doesnt_start_its_quest_in_the_scoop(self):
+        self.start()
+        self.buy(caps=1000, item='HOLOTAPE')
+        self.advance_time_and_run(4)
+        self.assertEqual(1, self.player().quest_lit)
+        self.assertEqual(0, self.player().quest_running)
+        self.assertEqual(0, self.machine.ball_devices.bd_scoop.balls)
 
     def test_store_is_closed_during_a_quest(self):
         self.start()

@@ -90,7 +90,38 @@ class TestCallouts(BallHelpers):
             self.assertEqual(['ten_seconds'], self.after(event, ticks=10))
             self.assertEqual([], self.after(event, ticks=9))
 
+    def test_karma_lines(self):
+        self.start_game_and_plunge()
+        player = self.machine.game.player
+        for event, line in (
+                ('quest_completed', 'quest'),
+                ('hunt_creature_killed', 'hunt'),
+                ('vats_shots_hit_complete', 'vats'),
+                ('alpha_killed', 'alpha')):
+            for karma, said in (('GOOD', ['good_' + line]),
+                                ('EVIL', ['evil_' + line]), ('NEUTRAL', [])):
+                with self.subTest(event=event, karma=karma):
+                    player.karma = karma
+                    self.assertEqual(said, [
+                        name for name in self.after(event)
+                        if name.startswith(('good_', 'evil_'))])
+        self.assertEqual(['evil_robbed'], self.after('vending_robbed'))
+        self.assertEqual(['evil_busted'], self.after('vending_rob_failed'))
+
+    def test_karma_line_on_later_balls(self):
+        self.start_game_and_plunge()
+        self.machine.game.player.karma = 'EVIL'
+        self.advance_time_and_run(16)       # past the ball start save
+
+        def next_ball():
+            self.drain_ball()
+            self.advance_time_and_run(15)
+        self.assertIn('evil_ball', self.said(next_ball))
+        self.assertEqual(2, self.machine.game.player.ball)
+
     def test_karma_menu(self):
         self.hit_and_release_switch('s_start')
         self.advance_time_and_run(4)
         self.assertIn('karma', self.after('slide_base_slide_created'))
+        self.assertEqual(['good_chosen'], self.said(
+            lambda: self.hit_and_release_switch('s_left_flipper')))

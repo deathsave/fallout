@@ -3,7 +3,8 @@
 #
 # Spoken callouts: what to shoot, just as it becomes worth shooting, and
 # ten second warnings. Clips are sounds/voice/callout_*.mp3, made by
-# tools/gen_callouts.sh; replace a file to change a voice.
+# tools/gen_callouts.sh; replace a file to change a voice. The good_ and
+# evil_ lines are for that karma only, each in its own voice.
 #
 # The voice channel says one thing at a time. A callout that comes while
 # it's busy waits up to max_queue_time, then is dropped, so nobody is told
@@ -126,6 +127,78 @@ sound_player:
             action: play
             bus: voice
             max_queue_time: 4s
+    # karma: a kind word for GOOD, a raider's for EVIL, NEUTRAL gets none.
+    # After the mode's own line, if it has one
+    karma_chosen{karma=="GOOD"}:
+        callout_good_chosen:
+            action: play
+            bus: voice
+            max_queue_time: 3s
+    karma_chosen{karma=="EVIL"}:
+        callout_evil_chosen:
+            action: play
+            bus: voice
+            max_queue_time: 3s
+    mode_callouts_started{current_player.ball>1 and current_player.karma=="GOOD"}:
+        callout_good_ball:
+            action: play
+            bus: voice
+            max_queue_time: 3s
+    mode_callouts_started{current_player.ball>1 and current_player.karma=="EVIL"}:
+        callout_evil_ball:
+            action: play
+            bus: voice
+            max_queue_time: 3s
+    quest_completed{current_player.karma=="GOOD"}:
+        callout_good_quest:
+            action: play
+            bus: voice
+            max_queue_time: 3s
+    quest_completed{current_player.karma=="EVIL"}:
+        callout_evil_quest:
+            action: play
+            bus: voice
+            max_queue_time: 3s
+    hunt_creature_killed{current_player.karma=="GOOD"}:
+        callout_good_hunt:
+            action: play
+            bus: voice
+            max_queue_time: 3s
+    hunt_creature_killed{current_player.karma=="EVIL"}:
+        callout_evil_hunt:
+            action: play
+            bus: voice
+            max_queue_time: 3s
+    vats_shots_hit_complete{current_player.karma=="GOOD"}:
+        callout_good_vats:
+            action: play
+            bus: voice
+            max_queue_time: 3s
+    vats_shots_hit_complete{current_player.karma=="EVIL"}:
+        callout_evil_vats:
+            action: play
+            bus: voice
+            max_queue_time: 3s
+    alpha_killed{current_player.karma=="GOOD"}:
+        callout_good_alpha:
+            action: play
+            bus: voice
+            max_queue_time: 3s
+    alpha_killed{current_player.karma=="EVIL"}:
+        callout_evil_alpha:
+            action: play
+            bus: voice
+            max_queue_time: 3s
+    vending_robbed:
+        callout_evil_robbed:
+            action: play
+            bus: voice
+            max_queue_time: 2s
+    vending_rob_failed:
+        callout_evil_busted:
+            action: play
+            bus: voice
+            max_queue_time: 2s
     # ten seconds left. (Settlement Defense's clock is its shortest fuse.)
     timer_vats_timer_tick{ticks==10}:
         callout_ten_seconds:
